@@ -141,7 +141,7 @@ describe('the roster resolves into plan.md §4.2’s frame', () => {
   it.effect('composes every pinned registration and drops none of them', () =>
     Effect.gen(function* () {
       const { game } = yield* composeRoster()
-      expect(game.plan.order).toHaveLength(21)
+      expect(game.plan.order).toHaveLength(22)
       expect([...game.plan.order].sort()).toStrictEqual([...ROSTER_STAGE_IDS].sort())
       expect(game.moduleNames).toStrictEqual([
         'mx-gameplay',
@@ -157,14 +157,15 @@ describe('the roster resolves into plan.md §4.2’s frame', () => {
   it.effect('moves vehicles before interactions and advances brewing before fire', () =>
     Effect.gen(function* () {
       const { game } = yield* composeRoster()
-      expect(game.plan.order.slice(2, 7)).toStrictEqual([
+      expect(game.plan.order.slice(2, 8)).toStrictEqual([
         'sim:physics',
         'gameplay:vehicles',
         'gameplay:interactions',
+        'gameplay:block-state-rules',
         'gameplay:brewing-advance',
         'gameplay:fire',
       ])
-      expect(game.plan.order.slice(16, 19)).toStrictEqual([
+      expect(game.plan.order.slice(17, 20)).toStrictEqual([
         'render:chunk-sync',
         'render:post-fx',
         'render:draw',
@@ -507,8 +508,8 @@ describe('the cross-repository edges — every one of them now binds', () => {
         (edge) => namespaceOf(edge.stage) === namespaceOf(edge.missing),
       )
 
-      expect(declared).toHaveLength(18)
-      expect(intraModule).toHaveLength(12)
+      expect(declared).toHaveLength(19)
+      expect(intraModule).toHaveLength(13)
       expect(crossModule).toHaveLength(6)
       expect(new Set(crossModule.map((edge) => edge.missing))).toStrictEqual(
         new Set(['sim:physics']),
@@ -753,8 +754,8 @@ describe('what the roster does not register', () => {
       ])
       // In the current roster, the two stages fall after the HUD when the
       // network phases are absent, reproducing the ordering defect above.
-      expect(positionIn(game.plan.order, 'multiplayer:inbound')).toBe(19)
-      expect(positionIn(game.plan.order, 'multiplayer:outbound')).toBe(20)
+      expect(positionIn(game.plan.order, 'multiplayer:inbound')).toBe(20)
+      expect(positionIn(game.plan.order, 'multiplayer:outbound')).toBe(21)
 
       // The two defects, stated as orderings rather than as indices.
       expect(

@@ -118,56 +118,62 @@ export const ROSTER: ReadonlyArray<RosterModule> = [
         id: 'gameplay:vehicles',
         after: ['sim:physics'],
         declaredAt: 'mx-gameplay/src/stages/vehicles-stage.ts:44',
-        idAt: 'mx-gameplay/src/stages/stage-ids.ts:45',
+        idAt: 'mx-gameplay/src/stages/stage-ids.ts:46',
       },
       {
         id: 'gameplay:interactions',
         // Binds to mc-sim's registered `sim:physics` stage below.
         after: ['sim:physics'],
-        declaredAt: 'mx-gameplay/src/stages/interactions-stage.ts:3094',
-        idAt: 'mx-gameplay/src/stages/stage-ids.ts:52',
+        declaredAt: 'mx-gameplay/src/stages/interactions-stage.ts:3484',
+        idAt: 'mx-gameplay/src/stages/stage-ids.ts:53',
+      },
+      {
+        id: 'gameplay:block-state-rules',
+        after: ['gameplay:interactions'],
+        declaredAt: 'mx-gameplay/src/stages/block-state-rules-stage.ts:15',
+        idAt: 'mx-gameplay/src/stages/stage-ids.ts:55',
       },
       {
         id: 'gameplay:fire',
         after: ['gameplay:interactions'],
         declaredAt: 'mx-gameplay/src/stages/fire-stage.ts:15',
-        idAt: 'mx-gameplay/src/stages/stage-ids.ts:54',
+        idAt: 'mx-gameplay/src/stages/stage-ids.ts:57',
       },
       {
         id: 'gameplay:survival-hunger',
         after: ['gameplay:fire'],
         declaredAt: 'mx-gameplay/src/stages/survival-hunger-stage.ts:16',
-        idAt: 'mx-gameplay/src/stages/stage-ids.ts:56',
+        idAt: 'mx-gameplay/src/stages/stage-ids.ts:59',
       },
       {
         id: 'gameplay:entities',
         after: ['gameplay:survival-hunger'],
-        declaredAt: 'mx-gameplay/src/stages/entities-stage.ts:2894',
-        idAt: 'mx-gameplay/src/stages/stage-ids.ts:58',
+        declaredAt: 'mx-gameplay/src/stages/entities-stage.ts:2966',
+        idAt: 'mx-gameplay/src/stages/stage-ids.ts:61',
       },
       {
         id: 'gameplay:ender-dragon',
         after: ['gameplay:entities'],
         declaredAt: 'mx-gameplay/src/stages/ender-dragon-stage.ts:14',
-        idAt: 'mx-gameplay/src/stages/stage-ids.ts:60',
+        idAt: 'mx-gameplay/src/stages/stage-ids.ts:63',
       },
       {
         id: 'gameplay:fluids',
         after: ['gameplay:ender-dragon'],
         declaredAt: 'mx-gameplay/src/stages/fluids-stage.ts:23',
-        idAt: 'mx-gameplay/src/stages/stage-ids.ts:62',
+        idAt: 'mx-gameplay/src/stages/stage-ids.ts:65',
       },
       {
         id: 'gameplay:time-weather',
         after: ['gameplay:fluids'],
         declaredAt: 'mx-gameplay/src/stages/time-weather-stage.ts:22',
-        idAt: 'mx-gameplay/src/stages/stage-ids.ts:64',
+        idAt: 'mx-gameplay/src/stages/stage-ids.ts:67',
       },
       {
         id: 'gameplay:brewing-advance',
         after: ['gameplay:interactions'],
         declaredAt: 'mx-gameplay/src/stages/brewing-advance-stage.ts:51',
-        idAt: 'mx-gameplay/src/stages/stage-ids.ts:68',
+        idAt: 'mx-gameplay/src/stages/stage-ids.ts:71',
       },
     ],
   },
@@ -214,31 +220,31 @@ export const ROSTER: ReadonlyArray<RosterModule> = [
         // that lands in the frame is mc-compose's to decide — its skeleton
         // claims the NAME half of this id (`input`) for the first phase."
         after: [],
-        declaredAt: 'mc-render/src/stages/registration.ts:245',
+        declaredAt: 'mc-render/src/stages/registration.ts:248',
         idAt: 'mc-render/src/stages/stage-ids.ts:101',
       },
       {
         id: 'render:camera-mirror',
         after: ['sim:physics'],
-        declaredAt: 'mc-render/src/stages/registration.ts:318',
+        declaredAt: 'mc-render/src/stages/registration.ts:317',
         idAt: 'mc-render/src/stages/stage-ids.ts:91',
       },
       {
         id: 'render:chunk-sync',
         after: ['render:camera-mirror'],
-        declaredAt: 'mc-render/src/stages/registration.ts:339',
+        declaredAt: 'mc-render/src/stages/registration.ts:338',
         idAt: 'mc-render/src/stages/stage-ids.ts:93',
       },
       {
         id: 'render:draw',
         after: ['render:chunk-sync'],
-        declaredAt: 'mc-render/src/stages/registration.ts:350',
+        declaredAt: 'mc-render/src/stages/registration.ts:349',
         idAt: 'mc-render/src/stages/stage-ids.ts:95',
       },
       {
         id: 'render:post-fx',
         after: ['render:chunk-sync'],
-        declaredAt: 'mc-render/src/stages/registration.ts:380',
+        declaredAt: 'mc-render/src/stages/registration.ts:379',
         idAt: 'mc-render/src/stages/stage-ids.ts:110',
       },
     ],
@@ -369,6 +375,7 @@ export const PLAN_4_2_FRAME: ReadonlyArray<string> = [
   'sim:physics', //            simulation:physics
   'gameplay:vehicles', //      simulation:physics
   'gameplay:interactions', //  simulation:interactions
+  'gameplay:block-state-rules', // simulation:interactions
   'gameplay:brewing-advance', // simulation:interactions
   'gameplay:fire', //          simulation:fire
   'gameplay:survival-hunger', // simulation:survival-hunger
@@ -403,6 +410,7 @@ export const PLAN_4_2_FRAME: ReadonlyArray<string> = [
 export const EXPECTED_PHASE_OF: ReadonlyArray<readonly [string, string]> = [
   ['gameplay:vehicles', 'simulation:physics'],
   ['gameplay:interactions', 'simulation:interactions'],
+  ['gameplay:block-state-rules', 'simulation:interactions'],
   ['gameplay:fire', 'simulation:fire'],
   ['gameplay:survival-hunger', 'simulation:survival-hunger'],
   ['gameplay:entities', 'simulation:entities'],

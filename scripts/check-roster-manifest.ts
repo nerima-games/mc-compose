@@ -411,6 +411,18 @@ const returnedExpression = (expression: Expression, read: SourceReader, visited:
     if (expressionKey(branches[0]!) !== expressionKey(branches[1]!)) throw new Error('stage factory branches return different registrations')
     return branches[0]!
   }
+  if (callee.ref.text === 'Effect.map' && args.length === 2) {
+    // `Effect.map(source, (name) => name.property)` projects one property out of what `source` returns.
+    const projection = projectedProperty(args[1]!)
+    if (projection !== undefined) {
+      const resolvedSource = resolveExpression(args[0]!, read, visited)
+      if (resolvedSource === 'StageId') throw new Error('cannot project a property of StageId')
+      const result = factoryResult(resolvedSource, read, visited)
+      const projected = resolveExpression(objectProperty(result, projection, read, visited), read, visited)
+      if (projected === 'StageId') throw new Error('cannot project a stage registration out of StageId')
+      return projected
+    }
+  }
   const fn = callee.ref.text === 'Effect.gen'
     ? args[0]
     : callee.ref.text === 'Effect.map'
@@ -418,6 +430,15 @@ const returnedExpression = (expression: Expression, read: SourceReader, visited:
       : resolveExpression(callee, read, visited)
   if (fn === undefined || fn === 'StageId') throw new Error(`unsupported factory ${callee.ref.text}`)
   return functionReturn(fn)
+}
+
+/** The property name when `callback` is exactly `(name) => name.property`. */
+const projectedProperty = (callback: Expression): string | undefined => {
+  if (kindOf(nodeOf(callback)) !== 'function') return undefined
+  const parameter = /^\(?\s*(\w+)\s*\)?\s*=>/u.exec(callback.ref.text)?.[1]
+  const body = child(callback, 'BODY')
+  if (parameter === undefined || kindOf(nodeOf(body)) !== 'member') return undefined
+  return child(body, 'OBJECT').ref.text === parameter ? child(body, 'PROPERTY').ref.text : undefined
 }
 
 const functionReturn = (fn: Expression): Expression => {

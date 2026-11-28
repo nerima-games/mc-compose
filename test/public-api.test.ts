@@ -195,7 +195,7 @@ describe('the prime directive, as a surface check', () => {
         // breaks that test, which is the point of pinning membership here.
         ['network:inbound', ['inbound']],
         ['simulation:physics', ['physics', 'vehicles']],
-        ['simulation:interactions', ['interactions', 'brewing-advance']],
+        ['simulation:interactions', ['interactions', 'brewing-advance', 'block-state-rules']],
         ['simulation:fire', ['fire']],
         ['simulation:survival-hunger', ['survival-hunger']],
         ['simulation:entities', ['entities']],
@@ -227,7 +227,7 @@ describe('the prime directive, as a surface check', () => {
     Effect.sync(() => {
       const registeredToday = ROSTER_STAGE_IDS
 
-      expect(registeredToday).toHaveLength(21)
+      expect(registeredToday).toHaveLength(22)
 
       for (const stageId of registeredToday) {
         expect(
