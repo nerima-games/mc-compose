@@ -522,19 +522,26 @@ describe('evaluateDods', () => {
       expect(accept(acceptance([...rejectedThenApproved].reverse()))).toBe('pass')
     })
 
-    it('ignores a decision whose time cannot be read, in either order', () => {
-      const unreadable = decision({ decidedAt: 'bad' })
+    it('treats unreadable candidate decision times as stale in either order', () => {
+      const approval = decision({})
       const rejection = decision({ state: 'rejected' })
+      const unreadableApproval = decision({ decidedAt: 'bad' })
+      const unreadableRejection = decision({ decidedAt: 'bad', state: 'rejected' })
       const acceptance = (decisions: ReadonlyArray<AcceptanceDecision>): ReleaseAcceptance => ({
         environment: 'present',
         candidateVersion: VERSION,
         decisions,
       })
-
-      expect(accept(acceptance([unreadable, rejection]))).toBe('fail')
-      expect(accept(acceptance([rejection, unreadable]))).toBe('fail')
-      expect(accept(acceptance([unreadable]))).toBe('missing')
-      expect(resultOf(evaluateDods(input([], { acceptance: acceptance([unreadable]) })), 9).issues).toContainEqual({
+      const cases = [
+        [unreadableApproval], [unreadableRejection],
+        [approval, unreadableRejection], [unreadableApproval, rejection],
+        [unreadableApproval, unreadableRejection],
+      ]
+      for (const decisions of cases) {
+        expect(accept(acceptance(decisions))).toBe('stale')
+        expect(accept(acceptance([...decisions].reverse()))).toBe('stale')
+      }
+      expect(resultOf(evaluateDods(input([], { acceptance: acceptance([unreadableApproval]) })), 9).issues).toContainEqual({
         code: 'unreadable-decision-time',
         version: VERSION,
         decidedBy: 'reviewer',
