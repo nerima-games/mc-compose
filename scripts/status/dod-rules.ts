@@ -269,14 +269,16 @@ const acceptanceResult = (acceptance: ReleaseAcceptance | undefined): DodResult 
     return result('missing', [{ code: 'no-acceptance-environment' }])
   }
   const { candidateVersion, decisions } = acceptance
-  // A decision whose time cannot be read cannot be ordered against the others, so it is set aside
-  // (like an unreadable measurement time, which is stale) and reported instead of deciding by input order.
+  // An unreadable decision time cannot be ordered against other decisions.
   const readable = decisions.filter((decision) => Number.isFinite(timestamp(decision.decidedAt)))
   const unreadable: ReadonlyArray<DodIssue> = decisions
     .filter((decision) => !readable.includes(decision))
     .map((decision) => ({ code: 'unreadable-decision-time', version: decision.version, decidedBy: decision.decidedBy }))
   const outcome = (verdict: DodVerdict, issues: ReadonlyArray<DodIssue>): DodResult => result(verdict, [...issues, ...unreadable])
   if (candidateVersion === undefined) return outcome('missing', [{ code: 'no-candidate-version' }])
+  if (decisions.some((decision) => decision.version === candidateVersion && !Number.isFinite(timestamp(decision.decidedAt)))) {
+    return outcome('stale', [])
+  }
 
   const forCandidate = readable.filter((decision) => decision.version === candidateVersion)
   // The latest decision stands, and a rejection wins a tie: acceptance must not rest on an ordering accident.
