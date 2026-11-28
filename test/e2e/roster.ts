@@ -124,7 +124,7 @@ export const ROSTER: ReadonlyArray<RosterModule> = [
         id: 'gameplay:interactions',
         // Binds to mc-sim's registered `sim:physics` stage below.
         after: ['sim:physics'],
-        declaredAt: 'mx-gameplay/src/stages/interactions-stage.ts:3484',
+        declaredAt: 'mx-gameplay/src/stages/interactions-stage.ts:3694',
         idAt: 'mx-gameplay/src/stages/stage-ids.ts:53',
       },
       {
@@ -148,7 +148,7 @@ export const ROSTER: ReadonlyArray<RosterModule> = [
       {
         id: 'gameplay:entities',
         after: ['gameplay:survival-hunger'],
-        declaredAt: 'mx-gameplay/src/stages/entities-stage.ts:2966',
+        declaredAt: 'mx-gameplay/src/stages/entities-stage.ts:3198',
         idAt: 'mx-gameplay/src/stages/stage-ids.ts:61',
       },
       {
@@ -267,7 +267,7 @@ export const ROSTER: ReadonlyArray<RosterModule> = [
         // Every cross-repository `after` edge in the roster names it, and until
         // it existed all four dangled.
         after: [],
-        declaredAt: 'mc-sim/src/stages/registration.ts:319',
+        declaredAt: 'mc-sim/src/stages/registration.ts:330',
         idAt: 'mc-sim/src/stages/stage-ids.ts:87',
       },
     ],
