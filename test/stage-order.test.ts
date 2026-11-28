@@ -608,6 +608,7 @@ describe('the skeleton constrains a REAL build, not just its own canonical ids',
         // the chain.
         'gameplay:vehicles',
         'sim:physics',
+        'gameplay:block-state-rules',
         'gameplay:brewing-advance',
         'gameplay:interactions',
         'gameplay:fire',
@@ -709,10 +710,11 @@ describe('the skeleton constrains a REAL build, not just its own canonical ids',
       expect(positionIn(resolved, 'ui:hud-sync')).toBeLessThan(
         positionIn(resolved, 'ui:overlay-sync'),
       )
-      expect(resolved.slice(2, 7)).toStrictEqual([
+      expect(resolved.slice(2, 8)).toStrictEqual([
         'sim:physics',
         'gameplay:vehicles',
         'gameplay:interactions',
+        'gameplay:block-state-rules',
         'gameplay:brewing-advance',
         'gameplay:fire',
       ])

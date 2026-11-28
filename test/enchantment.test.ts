@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { Result } from 'effect'
 import { equipmentItem, itemStack } from '@nerima-games/mc-sim'
+import { EnchantmentLevel } from '@nerima-games/mc-kernel'
 
 import {
   armorDamageWithEnchantments,
@@ -26,7 +27,7 @@ describe('enchantment effects', () => {
     const sword = enchantedItem(
       'diamond_sword',
       { current: 1561, max: 1561 },
-      [{ id: 'sharpness', level: 5 }],
+      [{ id: 'sharpness', level: EnchantmentLevel(5) }],
     )
 
     expect(meleeDamageWithEnchantments(7, sword)).toBe(10)
@@ -36,7 +37,7 @@ describe('enchantment effects', () => {
     const bow = enchantedItem(
       'bow',
       { current: 384, max: 384 },
-      [{ id: 'power', level: 1 }],
+      [{ id: 'power', level: EnchantmentLevel(1) }],
     )
 
     expect(bowDamageWithEnchantments(5, bow)).toBe(8)
@@ -46,7 +47,7 @@ describe('enchantment effects', () => {
     const chestplate = enchantedItem(
       'iron_chestplate',
       { current: 240, max: 240 },
-      [{ id: 'protection', level: 4 }],
+      [{ id: 'protection', level: EnchantmentLevel(4) }],
     )
     const armorPoints = armorPointsForEquipment({
       slots: {
@@ -68,7 +69,7 @@ describe('enchantment effects', () => {
     const pickaxe = enchantedItem(
       'diamond_pickaxe',
       { current: 1561, max: 1561 },
-      [{ id: 'efficiency', level: 5 }],
+      [{ id: 'efficiency', level: EnchantmentLevel(5) }],
     )
 
     expect(miningSpeedWithEnchantments(2, pickaxe)).toBe(28)
@@ -78,7 +79,7 @@ describe('enchantment effects', () => {
     const pickaxe = enchantedItem(
       'diamond_pickaxe',
       { current: 1561, max: 1561 },
-      [{ id: 'fortune', level: 3 }],
+      [{ id: 'fortune', level: EnchantmentLevel(3) }],
     )
 
     expect(fortuneDropCountWithEnchantments(2, pickaxe, 0.399999999)).toBe(2)
@@ -93,7 +94,7 @@ describe('enchantment effects', () => {
     const pickaxe = enchantedItem(
       'diamond_pickaxe',
       { current: 1561, max: 1561 },
-      [{ id: 'unbreaking', level: 2 }],
+      [{ id: 'unbreaking', level: EnchantmentLevel(2) }],
     )
 
     expect(durabilityWearWithEnchantments(4, pickaxe, [0, 0.65, 2 / 3, Number.NaN])).toBe(2)
@@ -106,9 +107,9 @@ describe('enchanted item snapshots', () => {
       'diamond_pickaxe',
       { current: 1500, max: 1561 },
       [
-        { id: 'fortune', level: 3 },
-        { id: 'efficiency', level: 5 },
-        { id: 'unbreaking', level: 2 },
+        { id: 'fortune', level: EnchantmentLevel(3) },
+        { id: 'efficiency', level: EnchantmentLevel(5) },
+        { id: 'unbreaking', level: EnchantmentLevel(2) },
       ],
     )
 
@@ -126,9 +127,9 @@ describe('enchanted item snapshots', () => {
         item: 'diamond_pickaxe',
         durability: { current: 1500, max: 1561 },
         enchantments: [
-          { id: 'efficiency', level: 5 },
-          { id: 'fortune', level: 3 },
-          { id: 'unbreaking', level: 2 },
+          { id: 'efficiency', level: EnchantmentLevel(5) },
+          { id: 'fortune', level: EnchantmentLevel(3) },
+          { id: 'unbreaking', level: EnchantmentLevel(2) },
         ],
       },
     })

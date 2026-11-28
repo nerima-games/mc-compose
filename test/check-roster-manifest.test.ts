@@ -470,7 +470,7 @@ describe('finding the checkouts', () => {
     Effect.sync(() => {
       const { problems, stageCount } = run('/nowhere', ioOf({}))
       expect(problems).toHaveLength(ROSTER.length)
-      expect(stageCount).toBe(21)
+      expect(stageCount).toBe(22)
     }),
   )
 })

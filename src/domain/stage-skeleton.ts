@@ -159,11 +159,14 @@ export const STAGE_PHASE_SIM_PHYSICS: StagePhase = stagePhase('simulation:physic
  * Player-initiated actions: mining, placing, item use. mx-gameplay's `gameplay:interactions`.
  * `brewing-advance` follows its declared `after interactions` edge in this phase,
  * because brewing continues the block interaction before the fire phase begins.
+ * `block-state-rules` (door, stair, crop, sapling and bone meal rules) is declared
+ * `after interactions` too, so it shares this phase and runs once interactions have queued its requests.
  */
 export const STAGE_PHASE_SIM_INTERACTIONS: StagePhase = stagePhase(
   'simulation:interactions',
   'interactions',
   'brewing-advance',
+  'block-state-rules',
 )
 
 /** Fire spread and block ignition after player interactions have settled. */
