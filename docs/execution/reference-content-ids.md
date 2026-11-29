@@ -4,7 +4,7 @@ This file is the complete ID inventory used by DoD-2. The source is `takeokunn/t
 
 The count table in source `docs/reference/vanilla-parity.md` is older than its current declarations: it says 108 block types, 122 item types, and 12 biomes. The source schemas below declare 120 block IDs, 124 item IDs, and 13 biome IDs. DoD-2 uses the complete source declarations and the 20-mob roster, not those older counts.
 
-Block and item registration comparisons use `nerima-games/mc-kernel` base commit `d078b92e1d3bfb77d670a60328c7161bb6d496e1` (before PR #91). Item IDs absent there are marked K2 / PR #91. Recipe registration keys follow `nerima-games/mc-kernel` PR #91 head `552514dc018a9a528ed08c5bac3199214c956974`; `not registered` entries remain gaps. Mob rows map each reference entity to its expected `mx-gameplay` key; biome keys retain the source enum value.
+Block registration comparisons use `nerima-games/mc-kernel` base commit `d078b92e1d3bfb77d670a60328c7161bb6d496e1` (before PR #91). Item registration comparisons use mc-kernel v0.19.0. Recipe registration keys follow mc-kernel PR #91 head `552514dc018a9a528ed08c5bac3199214c956974`; `not registered` entries remain gaps at that revision. Mob rows map each reference entity to its expected `mx-gameplay` key; biome keys retain the source enum value.
 
 DoD-2 passes only when every reference ID below resolves to a registered key and the registered recipe covers the source inputs and result. Counts alone do not pass. Extra IDs cannot substitute for a missing reference ID. A shared recipe key counts for multiple reference IDs only if it accepts every listed source recipe shape.
 
@@ -79,7 +79,7 @@ DoD-2 passes only when every reference ID below resolves to a registered key and
 
 `takeokunn/ts-minecraft/packages/core/domain/item-type.ts` → `nerima-games/mc-kernel/src/domain/item/item-type-data.ts`.
 
-| Reference ID | mc-kernel key | Base status | Reference ID | mc-kernel key | Base status |
+| Reference ID | mc-kernel key | v0.19.0 status | Reference ID | mc-kernel key | v0.19.0 status |
 | --- | --- | --- | --- | --- | --- |
 | `STICKS` | `stick` | `present` | `COAL` | `coal` | `present` |
 | `WOODEN_SWORD` | `wooden_sword` | `present` | `STONE_SWORD` | `stone_sword` | `present` |
@@ -90,7 +90,7 @@ DoD-2 passes only when every reference ID below resolves to a registered key and
 | `RAW_GOLD` | `raw_gold` | `present` | `GOLD_INGOT` | `gold_ingot` | `present` |
 | `DIAMOND` | `diamond` | `present` | `REDSTONE_DUST` | `redstone_dust` | `present` |
 | `GLOWSTONE_DUST` | `glowstone_dust` | `present` | `GLASS_BOTTLE` | `glass_bottle` | `present` |
-| `POTION_SWIFTNESS` | `potion_of_swiftness` | `present` | `POTION_HEALING` | `potion_of_healing` | `absent; K2 / PR #91` |
+| `POTION_SWIFTNESS` | `potion_of_swiftness` | `present` | `POTION_HEALING` | `potion_of_healing` | `present` |
 | `LAPIS_LAZULI` | `lapis_lazuli` | `present` | `EMERALD` | `emerald` | `present` |
 | `DIAMOND_PICKAXE` | `diamond_pickaxe` | `present` | `GOLD_PICKAXE` | `gold_pickaxe` | `present` |
 | `ROTTEN_FLESH` | `rotten_flesh` | `present` | `APPLE` | `apple` | `present` |
@@ -108,18 +108,18 @@ DoD-2 passes only when every reference ID below resolves to a registered key and
 | `WOOL` | `wool` | `present` | `GUNPOWDER` | `gunpowder` | `present` |
 | `BONE` | `bone` | `present` | `ARROW` | `arrow` | `present` |
 | `SNOWBALL` | `snowball` | `present` | `FEATHER` | `feather` | `present` |
-| `INK_SAC` | `ink_sac` | `absent; K2 / PR #91` | `PRISMARINE_SHARD` | `prismarine_shard` | `absent; K2 / PR #91` |
+| `INK_SAC` | `ink_sac` | `present` | `PRISMARINE_SHARD` | `prismarine_shard` | `present` |
 | `AMETHYST_SHARD` | `amethyst_shard` | `present` | `STRING` | `string` | `present` |
 | `SPIDER_EYE` | `spider_eye` | `present` | `ENDER_PEARL` | `ender_pearl` | `present` |
 | `BOOK` | `book` | `present` | `PAPER` | `paper` | `present` |
-| `CHORUS_FRUIT` | `chorus_fruit` | `present` | `DRAGON_BREATH` | `dragon_breath` | `absent; K2 / PR #91` |
-| `DRAGON_EGG` | `dragon_egg` | `present` | `ELYTRA` | `elytra` | `absent; K2 / PR #91` |
+| `CHORUS_FRUIT` | `chorus_fruit` | `present` | `DRAGON_BREATH` | `dragon_breath` | `present` |
+| `DRAGON_EGG` | `dragon_egg` | `present` | `ELYTRA` | `elytra` | `present` |
 | `END_CRYSTAL` | `end_crystal` | `present` | `ENDER_EYE` | `eye_of_ender` | `present` |
-| `POPPED_CHORUS_FRUIT` | `popped_chorus_fruit` | `absent; K2 / PR #91` | `SHULKER_SHELL` | `shulker_shell` | `absent; K2 / PR #91` |
+| `POPPED_CHORUS_FRUIT` | `popped_chorus_fruit` | `present` | `SHULKER_SHELL` | `shulker_shell` | `present` |
 | `BOW` | `bow` | `present` | `FISHING_ROD` | `fishing_rod` | `present` |
-| `SHIELD` | `shield` | `present` | `COMPASS` | `compass` | `absent; K2 / PR #91` |
-| `CLOCK` | `clock` | `absent; K2 / PR #91` | `MAP` | `filled_map` | `present` |
-| `SPYGLASS` | `spyglass` | `absent; K2 / PR #91` | `WOODEN_HOE` | `wooden_hoe` | `present` |
+| `SHIELD` | `shield` | `present` | `COMPASS` | `compass` | `present` |
+| `CLOCK` | `clock` | `present` | `MAP` | `map` | `present` |
+| `SPYGLASS` | `spyglass` | `present` | `WOODEN_HOE` | `wooden_hoe` | `present` |
 | `STONE_HOE` | `stone_hoe` | `present` | `IRON_HOE` | `iron_hoe` | `present` |
 | `DIAMOND_HOE` | `diamond_hoe` | `present` | `GOLD_HOE` | `gold_hoe` | `present` |
 | `WOODEN_SHOVEL` | `wooden_shovel` | `present` | `STONE_SHOVEL` | `stone_shovel` | `present` |
@@ -127,24 +127,24 @@ DoD-2 passes only when every reference ID below resolves to a registered key and
 | `GOLD_SHOVEL` | `gold_shovel` | `present` | `WOODEN_AXE` | `wooden_axe` | `present` |
 | `STONE_AXE` | `stone_axe` | `present` | `IRON_AXE` | `iron_axe` | `present` |
 | `DIAMOND_AXE` | `diamond_axe` | `present` | `GOLD_AXE` | `gold_axe` | `present` |
-| `LEATHER_HELMET` | `leather_helmet` | `absent; K2 / PR #91` | `LEATHER_CHESTPLATE` | `leather_chestplate` | `absent; K2 / PR #91` |
-| `LEATHER_LEGGINGS` | `leather_leggings` | `absent; K2 / PR #91` | `LEATHER_BOOTS` | `leather_boots` | `absent; K2 / PR #91` |
+| `LEATHER_HELMET` | `leather_helmet` | `present` | `LEATHER_CHESTPLATE` | `leather_chestplate` | `present` |
+| `LEATHER_LEGGINGS` | `leather_leggings` | `present` | `LEATHER_BOOTS` | `leather_boots` | `present` |
 | `IRON_HELMET` | `iron_helmet` | `present` | `IRON_CHESTPLATE` | `iron_chestplate` | `present` |
 | `IRON_LEGGINGS` | `iron_leggings` | `present` | `IRON_BOOTS` | `iron_boots` | `present` |
-| `GOLD_HELMET` | `gold_helmet` | `absent; K2 / PR #91` | `GOLD_CHESTPLATE` | `gold_chestplate` | `absent; K2 / PR #91` |
-| `GOLD_LEGGINGS` | `gold_leggings` | `absent; K2 / PR #91` | `GOLD_BOOTS` | `gold_boots` | `absent; K2 / PR #91` |
+| `GOLD_HELMET` | `gold_helmet` | `present` | `GOLD_CHESTPLATE` | `gold_chestplate` | `present` |
+| `GOLD_LEGGINGS` | `gold_leggings` | `present` | `GOLD_BOOTS` | `gold_boots` | `present` |
 | `DIAMOND_HELMET` | `diamond_helmet` | `present` | `DIAMOND_CHESTPLATE` | `diamond_chestplate` | `present` |
 | `DIAMOND_LEGGINGS` | `diamond_leggings` | `present` | `DIAMOND_BOOTS` | `diamond_boots` | `present` |
 | `FLINT` | `flint` | `present` | `FLINT_AND_STEEL` | `flint_and_steel` | `present` |
 | `SHEARS` | `shears` | `present` | `BUCKET` | `bucket` | `present` |
 | `WATER_BUCKET` | `water_bucket` | `present` | `LAVA_BUCKET` | `lava_bucket` | `present` |
 | `BOAT` | `oak_boat` | `present` | `MINECART` | `minecart` | `present` |
-| `CHARCOAL` | `charcoal` | `absent; K2 / PR #91` | `BLAZE_ROD` | `blaze_rod` | `absent; K2 / PR #91` |
+| `CHARCOAL` | `charcoal` | `present` | `BLAZE_ROD` | `blaze_rod` | `present` |
 | `BLAZE_POWDER` | `blaze_powder` | `present` | `NETHER_WART` | `nether_wart` | `present` |
-| `POTION_AWKWARD` | `awkward_potion` | `present` | `POTION_SWIFTNESS_II` | `potion_of_swiftness_ii` | `absent; K2 / PR #91` |
-| `POTION_HEALING_II` | `potion_of_healing_ii` | `absent; K2 / PR #91` | `POTION_SWIFTNESS_LONG` | `potion_of_swiftness_long` | `absent; K2 / PR #91` |
+| `POTION_AWKWARD` | `awkward_potion` | `present` | `POTION_SWIFTNESS_II` | `potion_of_swiftness_ii` | `present` |
+| `POTION_HEALING_II` | `potion_of_healing_ii` | `present` | `POTION_SWIFTNESS_LONG` | `potion_of_swiftness_long` | `present` |
 
-The 23 rows marked `absent; K2 / PR #91` are the item IDs added by mc-kernel PR #91. The reference `MAP` maps to existing `filled_map`; it is not a missing item ID.
+The 23 item IDs absent at the base commit are present in mc-kernel v0.19.0.
 
 ## Recipe IDs
 
