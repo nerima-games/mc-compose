@@ -9,7 +9,7 @@
  * with schema.ts); this tool trusts that boundary and just renders.
  */
 import type { Report } from './aggregate'
-import { renderHtml } from './render'
+import { renderHtml, validateReport } from './render'
 
 const readStdin = async (): Promise<string> => {
   const chunks: Buffer[] = []
@@ -39,9 +39,8 @@ const main = async (): Promise<number> => {
     return fail(`stdin が JSON ではありません: ${error instanceof Error ? error.message : String(error)}`)
   }
 
-  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
-    return fail('入力が status レポートのオブジェクトではありません')
-  }
+  const reportError = validateReport(parsed)
+  if (reportError !== undefined) return fail(reportError)
 
   try {
     process.stdout.write(renderHtml(parsed as Report))

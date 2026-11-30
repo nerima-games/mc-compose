@@ -16,9 +16,11 @@
  * repository and workflow names, versions, check IDs — passes through
  * `escapeHtml` at the point it is embedded.
  */
+import { Result } from 'effect'
 import type { Report } from './aggregate'
 import type { DodIssue, DodResult, DodVerdict } from './dod-rules'
 import { DOD_IDS, type DodId } from './registry'
+import { decodeStatusRun } from './schema'
 
 const MC_COMPOSE_REPO = 'nerima-games/mc-compose'
 
@@ -79,8 +81,14 @@ const issueReason = (issue: DodIssue): string => {
   switch (issue.code) {
     case 'absent':
       return `${escapeHtml(issue.id)} の結果がありません`
-    case 'check':
-      return `${escapeHtml(issue.id)} は${VERDICT_DISPLAY[issue.verdict].label}です`
+    case 'check': {
+      const label = VERDICT_DISPLAY[issue.verdict].label
+      const reason =
+        (issue.verdict === 'unmeasurable' || issue.verdict === 'fail') && issue.reason !== undefined
+          ? `（${escapeHtml(issue.reason)}）`
+          : ''
+      return `${escapeHtml(issue.id)} は${label}です${reason}`
+    }
     case 'coverage':
       return `${escapeHtml(issue.prefix)} の結果が ${issue.min} 件に足りません（現在 ${issue.found} 件）`
     case 'qa-state-changes':
@@ -155,10 +163,18 @@ const evidenceItems = (report: Report, result: DodResult): ReadonlyArray<Evidenc
         if (check.id !== id) continue
         const file = check.testRef.file
         const line = check.testRef.line
-        const fileHref = `https://github.com/${run.repo}/blob/${run.commit}/${file}${line === undefined ? '' : `#L${line}`}`
         const fileText = `${file}${line === undefined ? '' : `:${line}`}`
-        push(`file:${fileHref}`, `<a href="${escapeHtml(fileHref)}" rel="noopener">${escapeHtml(fileText)}</a>`)
-        push(`run:${run.runUrl}`, `<a href="${escapeHtml(run.runUrl)}" rel="noopener">${escapeHtml(run.runUrl)}</a>`)
+        if (file.includes('..')) {
+          push(`file:${file}`, `\`${escapeHtml(fileText)}\``)
+        } else {
+          const fileHref = `https://github.com/${run.repo}/blob/${run.commit}/${file}${line === undefined ? '' : `#L${line}`}`
+          push(`file:${fileHref}`, `<a href="${escapeHtml(fileHref)}" rel="noopener">${escapeHtml(fileText)}</a>`)
+        }
+        if (run.runUrl.startsWith('https://')) {
+          push(`run:${run.runUrl}`, `<a href="${escapeHtml(run.runUrl)}" rel="noopener">${escapeHtml(run.runUrl)}</a>`)
+        } else {
+          push(`run:${run.runUrl}`, escapeHtml(run.runUrl))
+        }
         for (const evidence of check.evidence) {
           if (evidence.caption === undefined) continue
           const html = renderCaption(evidence.caption)
@@ -203,6 +219,40 @@ const renderFailures = (title: string, failures: Report['failed']): string => {
   return `<section class="failures"><h2>${escapeHtml(title)} ${failures.length} 件</h2>${body}</section>`
 }
 
+const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+
+/**
+ * Validates a parsed JSON value before it is trusted as a `Report`. The schema
+ * is enforced upstream by `build.ts`; this is the fail-closed check the CLI runs
+ * on whatever it is handed, so a malformed file is refused before rendering.
+ */
+export const validateReport = (value: unknown): string | undefined => {
+  if (!isRecord(value)) return '入力が status レポートのオブジェクトではありません'
+
+  const runs = value['runs']
+  if (!Array.isArray(runs)) return 'runs が配列ではありません'
+  for (let index = 0; index < runs.length; index += 1) {
+    const decoded = decodeStatusRun(runs[index])
+    if (Result.isFailure(decoded)) return `runs[${index}] を検証できませんでした: ${decoded.failure.message}`
+  }
+
+  const dods = value['dods']
+  if (!Array.isArray(dods)) return 'dods が配列ではありません'
+  for (let index = 0; index < dods.length; index += 1) {
+    const item = dods[index]
+    if (!isRecord(item)) return `dods[${index}] がオブジェクトではありません`
+    const dod = item['dod']
+    if (typeof dod !== 'number' || !(DOD_IDS as readonly number[]).includes(dod)) return `dods[${index}].dod が正しくありません`
+    const verdict = item['verdict']
+    if (typeof verdict !== 'string' || !Object.hasOwn(VERDICT_DISPLAY, verdict)) return `dods[${index}].verdict が正しくありません`
+    if (!Array.isArray(item['issues'])) return `dods[${index}].issues が配列ではありません`
+    if (!isRecord(item['counts'])) return `dods[${index}].counts がオブジェクトではありません`
+  }
+
+  return undefined
+}
+
 export const renderHtml = (report: Report): string => {
   const counts = emptyCounts()
   const byDod = new Map<DodId, DodResult>()
@@ -221,7 +271,8 @@ export const renderHtml = (report: Report): string => {
     counts.pass === 13
       ? `リリース条件をすべて満たしています${report.currency.publishedVersion === undefined ? '' : `（v${escapeHtml(report.currency.publishedVersion)}）`}`
       : `リリース条件 13 のうち ${counts.pass} を満たしています`
-  const detail = `不合格 ${counts.fail} · 古い ${counts.stale} · 未実装 ${counts.missing}`
+  const detail = `不合格 ${counts.fail} · 古い ${counts.stale} · 未取得 ${counts.missing}`
+  const conclusionClass = counts.pass === 13 ? 'conclusion--pass' : counts.fail > 0 ? 'conclusion--fail' : 'conclusion--partial'
 
   const cards = DOD_IDS.map((dod) => renderCard(report, byDod.get(dod) ?? { dod, verdict: 'missing', counts: emptyCounts(), total: 0, issues: [] })).join('\n')
 
@@ -250,8 +301,9 @@ export const renderHtml = (report: Report): string => {
     '    .conclusion h2 { margin: 0 0 4px; font-size: 16px; }',
     '    .conclusion p { margin: 0; font-size: 13px; }',
     '    .conclusion--pass { background: #e6f4ea; }',
+    '    .conclusion--fail { background: #fdecea; }',
     '    .conclusion--partial { background: #fef7e0; }',
-    '    @media (prefers-color-scheme: dark) { .conclusion--pass { background: #12261a; } .conclusion--partial { background: #2b2413; } }',
+    '    @media (prefers-color-scheme: dark) { .conclusion--pass { background: #12261a; } .conclusion--fail { background: #2a1215; } .conclusion--partial { background: #2b2413; } }',
     '    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }',
     '    .card { border: 1px solid; border-radius: 8px; padding: 10px; overflow-wrap: anywhere; }',
     '    .card-heading { display: flex; align-items: baseline; gap: 6px; margin: 0 0 6px; font-size: 14px; }',
@@ -290,7 +342,7 @@ export const renderHtml = (report: Report): string => {
     '    <h1>ツミキの大地 — 現状</h1>',
     `    <p class="band-meta"><span>${escapeHtml(now)} 時点</span><span>生成 ${generatedAt}</span><span>main ${escapeHtml(shaShort)}</span><span>公開 ${escapeHtml(published)}</span></p>`,
     '  </header>',
-    `  <section class="conclusion ${counts.pass === 13 ? 'conclusion--pass' : 'conclusion--partial'}"><h2>${escapeHtml(headline)}</h2><p>${escapeHtml(detail)}</p></section>`,
+    `  <section class="conclusion ${conclusionClass}"><h2>${escapeHtml(headline)}</h2><p>${escapeHtml(detail)}</p></section>`,
     '  <main class="grid">',
     cards,
     '  </main>',

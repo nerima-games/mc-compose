@@ -150,6 +150,14 @@ describe('evaluateDods', () => {
     expect(verdictOf(input(runs), 5)).toBe('unmeasurable')
   })
 
+  it('carries the check reason on the issue for fail and unmeasurable', () => {
+    const failing = resultOf(evaluateDods(input(withCheck('ux/1', check('ux/1', { verdict: 'fail', reason: 'broke' })))), 11)
+    expect(failing.issues).toContainEqual({ code: 'check', id: 'ux/1', verdict: 'fail', reason: 'broke' })
+
+    const unmeasurable = resultOf(evaluateDods(input(withCheck('perf/R2', check('perf/R2', { verdict: 'unmeasurable', reason: 'no SwiftShader' })))), 5)
+    expect(unmeasurable.issues).toContainEqual({ code: 'check', id: 'perf/R2', verdict: 'unmeasurable', reason: 'no SwiftShader' })
+  })
+
   it('ranks fail above missing above unmeasurable above stale', () => {
     const stale = check('ux/1', { measuredAt: isoAt(NOW - STALE_AFTER_MS - 1) })
     const unmeasurable = check('ux/2', { verdict: 'unmeasurable', reason: 'x' })

@@ -75,7 +75,7 @@ export type StaleReason = 'age' | 'future' | 'commit' | 'version'
 
 export type DodIssue =
   | { readonly code: 'absent'; readonly id: string }
-  | { readonly code: 'check'; readonly id: string; readonly verdict: Exclude<DodVerdict, 'pass'> }
+  | { readonly code: 'check'; readonly id: string; readonly verdict: Exclude<DodVerdict, 'pass'>; readonly reason?: string }
   | { readonly code: 'coverage'; readonly prefix: string; readonly found: number; readonly min: number }
   | { readonly code: 'qa-state-changes'; readonly id: string; readonly count: number }
   | { readonly code: 'no-video'; readonly id: string }
@@ -228,7 +228,13 @@ const evaluateChecks = (dod: DodId, sifted: Sifted, currency: Currency): DodResu
   for (const entry of contributing) {
     const verdict = displayedVerdict(entry, currency)
     counts[verdict] += 1
-    if (verdict !== 'pass') issues.push({ code: 'check', id: entry.check.id, verdict })
+    if (verdict !== 'pass') {
+      issues.push(
+        entry.check.reason === undefined
+          ? { code: 'check', id: entry.check.id, verdict }
+          : { code: 'check', id: entry.check.id, verdict, reason: entry.check.reason },
+      )
+    }
   }
   for (const id of requirement.requiredIds) {
     if (!latest.has(id)) {
