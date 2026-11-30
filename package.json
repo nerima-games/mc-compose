@@ -51,6 +51,7 @@
     "e2e": "vitest run test/e2e",
     "check:roster": "tsx scripts/check-roster-manifest.ts",
     "status:build": "tsx scripts/status/build.ts",
+    "status:site": "tsx scripts/status/site.ts",
     "verify": "pnpm typecheck && pnpm lint && pnpm test"
   },
   "dependencies": {
