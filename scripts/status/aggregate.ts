@@ -122,25 +122,45 @@ const conformanceCheck = (outcome: Extract<CiOutcome, { readonly kind: 'ok' }>, 
 }
 
 /**
+ * The identity of a synthesized run. On GitHub Actions the real run ID and
+ * repository come from the environment, so the resulting `runUrl` is the real
+ * page of the run that published the file. Outside Actions there is no run, so
+ * the synthetic `/actions/runs/0` page keeps `runUrl` within the `status/v1`
+ * schema without naming a run that never existed.
+ */
+const synthesizedRunIdentity = (): { readonly runId: number; readonly runUrl: string } => {
+  const runIdFromEnv = process.env['GITHUB_RUN_ID']
+  const repository = process.env['GITHUB_REPOSITORY']
+  if (runIdFromEnv !== undefined && repository !== undefined) {
+    const runId = Number(runIdFromEnv)
+    if (Number.isInteger(runId) && runId >= 0) {
+      const serverUrl = process.env['GITHUB_SERVER_URL'] ?? 'https://github.com'
+      return { runId, runUrl: `${serverUrl}/${repository}/actions/runs/${runId}` }
+    }
+  }
+  // Synthetic identity for runs outside Actions; runId 0 satisfies the /actions/runs/{runId} schema.
+  return { runId: 0, runUrl: `https://github.com/${MC_COMPOSE_REPO}/actions/runs/0` }
+}
+
+/**
  * One synthetic `StatusRun` per repository, holding its two `ci/*` checks. The
  * run speaks as mc-compose's `status-site` workflow because the aggregator is
  * the publisher that produced these checks. Its commit is mc-compose's current
- * main so a stale or unknown main shows up through `staleReason`; the run ID
- * and timestamps are synthetic because one `StatusRun` has no GitHub run of its
- * own. The real run's page and completion time are carried by the checks
- * instead (their `evidence` and `measuredAt`).
+ * main so a stale or unknown main shows up through `staleReason`. The run's
+ * identity comes from `synthesizedRunIdentity`; the real CI run's page and
+ * completion time are carried by the checks instead (their `evidence` and
+ * `measuredAt`).
  */
 const synthesizeCiRun = (outcome: Extract<CiOutcome, { readonly kind: 'ok' }>, currency: Currency): StatusRun => {
   const commit = currency.mainCommits[MC_COMPOSE_REPO] ?? '0'.repeat(40)
   const finishedAt = new Date(currency.now).toISOString()
+  const identity = synthesizedRunIdentity()
   return {
     schema: 'status/v1',
     repo: MC_COMPOSE_REPO,
     workflow: 'status-site',
-    // Synthetic: one StatusRun holds both `ci/*` checks but has no single GitHub run of its own.
-    runId: 0,
-    // A real page (the repository's actions list), never a fabricated `/runs/0` run page.
-    runUrl: `https://github.com/${MC_COMPOSE_REPO}/actions`,
+    runId: identity.runId,
+    runUrl: identity.runUrl,
     commit,
     version: currency.publishedVersion ?? '0.0.0',
     startedAt: new Date(currency.now - 1).toISOString(),
@@ -148,6 +168,41 @@ const synthesizeCiRun = (outcome: Extract<CiOutcome, { readonly kind: 'ok' }>, c
     environment: { tier: 'CI', browser: 'chromium' },
     stateChangingQaCommands: 0,
     checks: [mainCheck(outcome, currency), conformanceCheck(outcome, currency)],
+  }
+}
+
+/** A `missing` `ci/*` check standing in for a CI fetch the aggregator could not read. */
+const failedCiCheck = (repository: Repository, kind: 'main' | 'conformance', reason: string, measuredAt: string): Check => {
+  const id = `ci/${repository}/${kind}`
+  const subject = kind === 'main' ? 'latest main CI run' : 'conformance action'
+  return synthesizedCheck(id, 'missing', `${subject} could not be read: ${reason}`, measuredAt, [])
+}
+
+/**
+ * A failed CI fetch still has to speak for its two `ci/*` checks as `missing`
+ * at `now`; otherwise a stale pass from another publisher would let DoD-6 stay
+ * green. The run carries the same identity as the `ok` case.
+ */
+const synthesizeFailedCiRun = (outcome: Extract<CiOutcome, { readonly kind: 'failed' }>, currency: Currency): StatusRun => {
+  const commit = currency.mainCommits[MC_COMPOSE_REPO] ?? '0'.repeat(40)
+  const measuredAt = new Date(currency.now).toISOString()
+  const identity = synthesizedRunIdentity()
+  return {
+    schema: 'status/v1',
+    repo: MC_COMPOSE_REPO,
+    workflow: 'status-site',
+    runId: identity.runId,
+    runUrl: identity.runUrl,
+    commit,
+    version: currency.publishedVersion ?? '0.0.0',
+    startedAt: new Date(currency.now - 1).toISOString(),
+    finishedAt: measuredAt,
+    environment: { tier: 'CI', browser: 'chromium' },
+    stateChangingQaCommands: 0,
+    checks: [
+      failedCiCheck(outcome.repository, 'main', outcome.reason, measuredAt),
+      failedCiCheck(outcome.repository, 'conformance', outcome.reason, measuredAt),
+    ],
   }
 }
 
@@ -188,6 +243,7 @@ export const aggregate = async (ports: AggregatePorts, input: AggregateInput): P
       runs.push(synthesizeCiRun(outcome, currency))
     } else {
       failed.push({ repo: `${ORGANIZATION}/${outcome.repository}`, workflow: 'ci', reason: outcome.reason })
+      runs.push(synthesizeFailedCiRun(outcome, currency))
     }
   }
 

@@ -6,6 +6,7 @@
 import { describe, expect, it } from '@effect/vitest'
 import {
   CI_WORKFLOW_FILES,
+  SHARED_CONFORMANCE_JOB_NAMES,
   conformanceResultFromJobs,
   mainResultFromRun,
   type GithubJob,
@@ -47,6 +48,12 @@ describe('mainResultFromRun', () => {
   })
 })
 
+describe('SHARED_CONFORMANCE_JOB_NAMES', () => {
+  it('is exactly the two job display names of the shared conformance action', () => {
+    expect(SHARED_CONFORMANCE_JOB_NAMES).toEqual(['Shared ast-grep conformance', 'conformance'])
+  })
+})
+
 describe('conformanceResultFromJobs', () => {
   it('maps a successful conformance job to pass', () => {
     expect(conformanceResultFromJobs([job('Shared ast-grep conformance', 'success')], RUN_URL)).toEqual({ verdict: 'pass' })
@@ -66,7 +73,14 @@ describe('conformanceResultFromJobs', () => {
     })
   })
 
-  it('prefers the shared ast-grep conformance job when a run has several conformance jobs', () => {
+  it('maps a run whose only conformance job is the non-shared roster job to not-run', () => {
+    expect(conformanceResultFromJobs([job('Roster manifest conformance', 'success')], RUN_URL)).toEqual({
+      verdict: 'not-run',
+      reason: `no conformance job in the latest CI run (${RUN_URL})`,
+    })
+  })
+
+  it('ignores a non-shared conformance job when the shared one is present', () => {
     expect(
       conformanceResultFromJobs(
         [job('Roster manifest conformance', 'failure'), job('Shared ast-grep conformance', 'success')],

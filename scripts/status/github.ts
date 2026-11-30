@@ -40,6 +40,14 @@ export const CI_WORKFLOW_FILES: Readonly<Record<Repository, string>> = {
   'mc-dev-meta': 'ci.yaml',
 }
 
+/**
+ * The caller-side job display names of the shared
+ * `nerima-games/.github/conformance/ast-grep` action. `Roster manifest
+ * conformance` (mc-compose) runs `pnpm check:roster`, not the shared action, so
+ * it is deliberately excluded.
+ */
+export const SHARED_CONFORMANCE_JOB_NAMES: readonly string[] = ['Shared ast-grep conformance', 'conformance']
+
 /** One workflow run, the fields `build.ts` reads from the GitHub API. */
 export type GithubRun = {
   readonly id: number
@@ -67,16 +75,13 @@ export const mainResultFromRun = (conclusion: string | null, htmlUrl: string): M
 }
 
 /**
- * The shared conformance job, by name. Repos name it differently: mc-host-web
- * uses `conformance`, others `Shared ast-grep conformance`. mc-compose also has
- * a `Roster manifest conformance` job, so when several jobs match, the shared
- * ast-grep one is preferred.
+ * The shared conformance job, by name. Only the job display names that invoke
+ * the shared `nerima-games/.github/conformance/ast-grep` action are accepted,
+ * matched exactly against `SHARED_CONFORMANCE_JOB_NAMES`; other `conformance`
+ * jobs such as `Roster manifest conformance` are ignored.
  */
-const conformanceJob = (jobs: ReadonlyArray<GithubJob>): GithubJob | undefined => {
-  const matches = jobs.filter((job) => /conformance/i.test(job.name))
-  if (matches.length === 0) return undefined
-  return matches.find((job) => /ast-grep/i.test(job.name)) ?? matches[0]
-}
+const conformanceJob = (jobs: ReadonlyArray<GithubJob>): GithubJob | undefined =>
+  jobs.find((job) => SHARED_CONFORMANCE_JOB_NAMES.includes(job.name))
 
 /** The conformance job's conclusion maps to the `ci/<repo>/conformance` verdict. */
 export const conformanceResultFromJobs = (jobs: ReadonlyArray<GithubJob>, htmlUrl: string): ConformanceCiResult => {
