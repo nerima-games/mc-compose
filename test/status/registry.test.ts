@@ -288,6 +288,15 @@ describe('publishersOf', () => {
     expect(publishersOf('perf/R1')).toContainEqual(host('t0'))
   })
 
+  it('lets the status-site aggregator publish ci/* and compose/*, and nothing else', () => {
+    const statusSite = { repo: `${ORGANIZATION}/mc-compose`, workflow: 'status-site' }
+
+    expect(isPublishedBy('ci/mc-kernel/main', statusSite)).toBe(true)
+    expect(isPublishedBy('compose/C01', statusSite)).toBe(true)
+    expect(isPublishedBy('journey/full', statusSite)).toBe(false)
+    expect(isPublishedBy('perf/R1', statusSite)).toBe(false)
+  })
+
   it('leaves the publisher open where 55 §3.1 names none', () => {
     for (const id of ['ledger/perf/fr-2.2', 'content/blocks', 'catalog/S01', 'audit/high-1', 'audio/oscillator/main-path']) {
       expect(publishersOf(id), id).toBeUndefined()
@@ -314,7 +323,9 @@ describe('publishersOf', () => {
     ]
     for (const id of ids) {
       for (const publisher of publishersOf(id) ?? []) {
-        // `ci/*` is built by the aggregator from the API, so its publisher has no file to fetch.
+        // `ci/*` and `compose/*` are built by the aggregator from the API, so their
+        // `status-site` publisher has no file to fetch.
+        if (publisher.workflow === 'status-site') continue
         expect(published(publisher.repo, publisher.workflow), `${id} from ${publisher.repo}#${publisher.workflow}`).toBe(true)
       }
     }

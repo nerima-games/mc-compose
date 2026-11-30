@@ -494,7 +494,9 @@ const PUBLISHER_RULES: ReadonlyArray<PublisherRule> = [
   { matches: under('audio/recording/'), publishers: [host('nightly'), host('release')] },
   { matches: under('audio/bgm/', 'audio/event/', 'audio/license/'), publishers: [{ repo: fullName('mc-audio'), workflow: 'ci' }] },
   { matches: under('progression/'), publishers: [{ repo: fullName('mc-sim'), workflow: 'nightly' }] },
-  { matches: under('ci/', 'compose/'), publishers: [{ repo: fullName('mc-compose'), workflow: 'ci' }, { repo: fullName('mc-compose'), workflow: 'nightly' }] },
+  // `status-site` is the aggregator itself: it synthesizes `ci/*` and `compose/*`
+  // from the GitHub API, so it is the one publisher with no file in `SOURCES`.
+  { matches: under('ci/', 'compose/'), publishers: [{ repo: fullName('mc-compose'), workflow: 'ci' }, { repo: fullName('mc-compose'), workflow: 'nightly' }, { repo: fullName('mc-compose'), workflow: 'status-site' }] },
 ]
 
 /** The sources 55 §3.1 allows to publish `id`, or `undefined` when it leaves the publisher open. */
