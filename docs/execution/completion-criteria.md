@@ -147,6 +147,8 @@ DoD-1 excludes the explicitly labeled `extension/wither` row and extension behav
 
 ### Verification catalog scope
 
+The [verification catalog](./verification-catalog.md) defines the cases and verdict correspondence.
+
 | ID | Coverage |
 |---|---|
 | S01 | Real-input playthrough without injected state |
