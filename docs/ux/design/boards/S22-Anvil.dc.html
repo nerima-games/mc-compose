@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>金床</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#2A2A2E}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+input:focus{outline:3px solid #F2A93B;outline-offset:1px}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #3A3A40 0%, #2A2A2E 100%)">
+<div role="dialog" aria-labelledby="an-title" style="position: absolute; left: 240px; top: 80px; width: 800px; height: 560px; box-sizing: border-box; padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; background: #1C1F26; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #3A404D">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 id="an-title" style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 26px">金床 <span style="font-size: 14px; color: #A9AEB8">修理・合成・名前を付ける</span></h1>
+<a href="S06-HUD.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-size: 14px; color: #C9CDD4; border: 2px solid #3A404D"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; background: #F2EFE6; color: #0F1115; border-bottom: 3px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600">Esc</span>閉じる</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="rename" style="font-size: 13px; color: #C9CDD4">名前（空欄で元の名前）</label>
+<input id="rename" type="text" value="掘りまくりくん" maxlength="50" style="height: 44px; box-sizing: border-box; padding: 0 12px; background: #0C0D11; color: #F2EFE6; border: 2px solid #4A5160; font-family: inherit; font-size: 16px">
+</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 24px; padding: 24px; background: #12141A; border: 2px solid #3A404D">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 12px; color: #C9CDD4">直す物</span>
+<div style="width: 64px; height: 64px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #1C1F26; border: 2px solid #3A404D"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 1h6v1H1zM0 2h2v1H0zM6 2h2v1H6z" fill="#D8D8D8"/><path d="M4 2h1v1H4zM3 3h1v2H3zM2 5h1v2H2z" fill="#6B4A2E"/></svg><div role="meter" aria-label="耐久 22%" aria-valuenow="22" aria-valuemin="0" aria-valuemax="100" style="width: 44px; height: 4px; background: #0A0B0E"><div style="width: 22%; height: 100%; background: #FF6B5E"></div></div></div>
+<span style="font-size: 11px; color: #FF8A80">耐久 22%</span></div>
+<span style="font-family: 'DotGothic16', monospace; font-size: 28px; color: #C9CDD4">＋</span>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 12px; color: #C9CDD4">材料</span>
+<div style="position: relative; width: 64px; height: 64px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #1C1F26; border: 2px solid #3A404D"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 3h6v2H1zM2 2h4v1H2z" fill="#D8D8D8"/></svg><span style="position: absolute; right: 4px; bottom: 1px; font-family: 'DotGothic16', monospace; font-size: 15px; text-shadow: 1px 1px 0 #0A0B0E">2</span></div>
+<span style="font-size: 11px; color: #C9CDD4">鉄インゴット</span></div>
+<svg aria-hidden="true" width="40" height="25" viewBox="0 0 8 5" shape-rendering="crispEdges"><path d="M0 2h5v1H0zM5 0h1v5H5zM6 1h1v3H6zM7 2h1v1H7z" fill="#C9CDD4"/></svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="font-size: 12px; color: #C9CDD4">できあがり</span>
+<button type="button" aria-label="掘りまくりくん（鉄のツルハシ） 耐久 72%。レベル 3 を消費" style="width: 76px; height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #1E2A1C; border: 2px solid #6CC24A; cursor: pointer"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 1h6v1H1zM0 2h2v1H0zM6 2h2v1H6z" fill="#D8D8D8"/><path d="M4 2h1v1H4zM3 3h1v2H3zM2 5h1v2H2z" fill="#6B4A2E"/></svg><span style="display: block; width: 48px; height: 4px; background: #0A0B0E"><span style="display: block; width: 72%; height: 100%; background: #6CC24A"></span></span></button>
+<span style="font-size: 11px; color: #9BE07A">耐久 72%</span></div>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: rgba(108, 194, 74, 0.1); border: 2px solid #6CC24A">
+<span style="font-size: 14px">費用 <b style="font-family: 'DotGothic16', monospace; font-size: 20px; color: #9BE07A">レベル 3</b>（あなたは 8）</span>
+<span style="font-size: 12px; color: #A9AEB8">同じ物を何度も直すと費用が上がります。40 以上は「高すぎます」と表示し、できません。</span>
+</div>
+<div style="font-size: 12px; color: #A9AEB8">金床の状態: 傷んでいない（1 / 3） · 使うたびに 12% の確率で傷み、3 段階目で壊れます</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

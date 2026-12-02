@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>死亡</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#2A0E0E}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #1B2440 0%, #3A3550 46%, #2E4A2A 46%, #24401F 100%)">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(120, 16, 16, 0.55)"></div>
+
+<div role="alertdialog" aria-labelledby="d-title" aria-describedby="d-cause" style="position: absolute; left: 340px; top: 80px; width: 600px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
+<h1 id="d-title" style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 56px; line-height: 64px; text-shadow: 4px 4px 0 #0A0B0E">力尽きました</h1>
+<p id="d-cause" style="margin: 0; font-size: 20px; line-height: 28px; text-shadow: 2px 2px 0 #0A0B0E">{{ cause }}</p>
+
+<div style="width: 100%; box-sizing: border-box; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; background: rgba(12, 10, 12, 0.85); border: 2px solid #0A0B0E; text-align: left">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #C9CDD4">倒れた場所</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 20px">{{ coords }}</span>
+</div>
+<button type="button" style="min-height: 44px; padding: 0 14px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; font-family: inherit; font-size: 14px">座標をコピー</button>
+</div>
+<div style="height: 2px; background: #2A2F3A"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #C9CDD4">持ち物（27個・7種類）はその場に落ちています</span>
+<span style="font-size: 16px; color: #F6C77A">消えるまで <b style="font-family: 'JetBrains Mono', monospace">4:52</b> · 失った経験値 レベル 2</span>
+</div>
+</div>
+<div style="font-size: 13px; line-height: 20px; color: #D6D9E0">リスポーン後、画面上部のコンパスに倒れた場所の方向と距離が表示されます。</div>
+</div>
+
+<div style="width: 100%; display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{ ready }}" hint-placeholder-val="{{ true }}">
+<a href="S06-HUD.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 60px; background: #6CC24A; color: #0F1115; border: 2px solid #0A0B0E; box-shadow: inset 0 -5px 0 #3F8A2A, inset 0 2px 0 #9BE07A; font-family: 'DotGothic16', monospace; font-size: 24px">リスポーン</a>
+</sc-if>
+<sc-if value="{{ notReady }}" hint-placeholder-val="{{ false }}">
+<button type="button" disabled style="min-height: 60px; background: #2A2F3A; color: #A9AEB8; border: 2px solid #0A0B0E; font-family: 'DotGothic16', monospace; font-size: 22px">リスポーン（{{ wait }}）</button>
+</sc-if>
+<a href="S13-Quit.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24, inset 0 2px 0 #4A5160; font-family: 'DotGothic16', monospace; font-size: 19px">保存してタイトルへ</a>
+</div>
+<div style="font-size: 12px; color: #E6C9C5">誤操作を防ぐため、ボタンは1秒後に押せるようになります</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"cause":{"editor":"enum","options":["zombie","fall","drown","starve","lava"],"default":"zombie"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ms: 0 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.state.ms >= 1000) { clearInterval(this.timer); return; }
+      this.setState({ ms: this.state.ms + 100 });
+    }, 100);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const c = this.props.cause ?? 'zombie';
+    const causes = {
+      zombie: 'ゾンビに倒されました',
+      fall: '高いところから落ちました（12ブロック）',
+      drown: 'おぼれました',
+      starve: '空腹で力尽きました',
+      lava: '溶岩に落ちました（持ち物は燃えて消えた可能性があります）'
+    };
+    const ms = this.state.ms;
+    return {
+      cause: causes[c] || causes.zombie,
+      coords: 'X 112 · Y 64 · Z −40',
+      ready: ms >= 1000,
+      notReady: ms < 1000,
+      wait: ((1000 - ms) / 1000).toFixed(1) + '秒'
+    };
+  }
+}
+</script>
+</body>
+</html>

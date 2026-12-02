@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>エンチャント台</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#1B1430}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #2A1F48 0%, #1B1430 100%)">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(8, 10, 14, 0.5)"></div>
+<div role="dialog" aria-labelledby="en-title" style="position: absolute; left: 240px; top: 56px; width: 800px; height: 608px; box-sizing: border-box; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; background: #1C1F26; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #3A404D">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 id="en-title" style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 26px">エンチャント台 <span style="font-size: 14px; color: #A9AEB8">周りの本棚 12 / 15</span></h1>
+<a href="S06-HUD.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-size: 14px; color: #C9CDD4; border: 2px solid #3A404D"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; background: #F2EFE6; color: #0F1115; border-bottom: 3px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600">Esc</span>閉じる</a>
+</div>
+<div style="display: flex; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 12px; width: 180px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #C9CDD4">エンチャントする物</span>
+<div aria-label="鉄のツルハシ" style="width: 64px; height: 64px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #12141A; border: 2px solid #3A404D"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 1h6v1H1zM0 2h2v1H0zM6 2h2v1H6z" fill="#D8D8D8"/><path d="M4 2h1v1H4zM3 3h1v2H3zM2 5h1v2H2z" fill="#6B4A2E"/></svg></div></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: #C9CDD4">ラピスラズリ</span>
+<div aria-label="ラピスラズリ 5個" style="position: relative; width: 64px; height: 64px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #12141A; border: 2px solid #3A404D"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M2 1h4v1h1v4H6v1H2V6H1V2h1z" fill="#2E5BC9"/><path d="M3 2h2v1H3z" fill="#7FA3F0"/></svg><span style="position: absolute; right: 4px; bottom: 1px; font-family: 'DotGothic16', monospace; font-size: 15px; text-shadow: 1px 1px 0 #0A0B0E">5</span></div></div>
+<div style="padding: 8px 10px; background: #12141A; border: 2px solid #2A2F3A; font-size: 13px">あなたのレベル <b style="font-family: 'DotGothic16', monospace; font-size: 20px; color: #9BE07A">8</b></div>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #C9CDD4">選ぶと、ラピスとレベルを使って付与します</span>
+<button type="button" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 8px 14px; text-align: left; background: #20182E; color: #F2EFE6; border: 2px solid #9B7BEA; font-family: inherit; cursor: pointer"><span style="font-family: 'DotGothic16', monospace; font-size: 24px; color: #9BE07A; width: 40px">3</span><span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 16px">効率強化 I …ほか</b><span style="font-size: 12px; color: #C9CDD4">ラピス 1 · レベル 1 を消費（必要レベル 3）</span></span></button>
+<button type="button" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 8px 14px; text-align: left; background: #20182E; color: #F2EFE6; border: 2px solid #9B7BEA; font-family: inherit; cursor: pointer"><span style="font-family: 'DotGothic16', monospace; font-size: 24px; color: #9BE07A; width: 40px">7</span><span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 16px">耐久力 II …ほか</b><span style="font-size: 12px; color: #C9CDD4">ラピス 2 · レベル 2 を消費（必要レベル 7）</span></span></button>
+<button type="button" disabled aria-describedby="why3" style="display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 8px 14px; text-align: left; background: #12141A; color: #A9AEB8; border: 2px dashed #3A404D; font-family: inherit"><span style="font-family: 'DotGothic16', monospace; font-size: 24px; color: #A9AEB8; width: 40px">24</span><span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 16px">？？？</b><span id="why3" style="font-size: 12px; color: #F6C77A">レベルが足りません（必要 24 / 現在 8）</span></span></button>
+<span style="font-size: 12px; line-height: 18px; color: #A9AEB8">「…ほか」は、ほかにも付くことがある印です。表示は確定した1つ目の効果だけです。本棚は台から1ブロック空けて置くと数えられます。</span>
+<span style="padding: 6px 10px; border: 2px solid #3A404D; font-size: 12px; line-height: 18px; color: #C9CDD4">必要レベルの上限: 本棚 0 で 8、15 で 30。本棚 = 板材 6 + 本 3、本 = 紙 3 + 革 1</span>
+</div>
+</div>
+<div style="margin-top: auto; font-size: 12px; color: #A9AEB8">ホットバーと持ち物はこの下に共通部品で表示（チェストと同じ 3×9 + 9）</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

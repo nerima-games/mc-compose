@@ -32,6 +32,7 @@ E2E でしか検証できなくなった。**それが本計画全体の出発�
 | [testing.md](./testing.md) | テスト戦略。公開package境界の実ブラウザ最終ゲート(§3.5) | 実装者・レビュアー |
 | [e2e-triage.md](./e2e-triage.md) | **参照実装 E2E 70 本を 1 本ずつ判定したもの。** compose に残る 25 本 / 降ろす 43 本 / 消える 2 本。公開 package 境界での検証状況と残課題を記録している(§4) | 実装者。E2E に着手するとき |
 | [execution/completion-criteria.md](./execution/completion-criteria.md) | Completion criteria for W6 verification and W7 acceptance | Contributors |
+| [ux/README.md](./ux/README.md) | **全画面・全導線の UX 実装仕様**（S01〜S34、現状サイト V01〜V07）。3 つの状態機械、入力、トークン、a11y、ゲームの規則の導線、決定事項、検証手順、**性能要件（80）**、**現状サイト（55。システムが確かめた結果を GitHub Pages に描画）**、**GitHub Pages での公開（85）**、**全文言 ja/en（90・strings.ja-en.json）**。未決事項 0 件。実装先は mx-ui / mc-host-web で、compose にはコードを足さない | mx-ui・mc-host-web の実装者、検証者 |
 | [versioning.md](./versioning.md) | 0.x → 1.0.0、GitHub Packages、modding API バージョン | リリース担当 |
 
 ## 2. 読む順番

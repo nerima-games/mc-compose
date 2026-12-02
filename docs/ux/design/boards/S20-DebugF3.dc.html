@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>デバッグ情報（F3）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#5E9BDA}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 19px; background: linear-gradient(180deg, #5E9BDA 0%, #A8CBEA 46%, #6E9F55 46%, #5FA03A 100%)">
+<div aria-hidden="true" style="position: absolute; left: 584px; top: 176px; width: 112px; height: 344px; background: repeating-linear-gradient(90deg, #6B4A2E 0 14px, #5A3D25 14px 20px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 584px; top: 304px; width: 112px; height: 112px; box-sizing: border-box; border: 2px solid #0A0B0E"></div>
+<div aria-hidden="true" style="position: absolute; left: 620px; top: 340px; width: 40px; height: 40px">
+<div style="position: absolute; left: 19px; top: 0; width: 2px; height: 20px; background: #3B82F6"></div>
+<div style="position: absolute; left: 20px; top: 19px; width: 20px; height: 2px; background: #EF4444"></div>
+<div style="position: absolute; left: 19px; top: 19px; width: 2px; height: 2px; box-shadow: -10px 10px 0 4px #22C55E"></div>
+</div>
+
+<div role="region" aria-label="デバッグ情報" style="position: absolute; left: 8px; top: 8px; display: flex; flex-direction: column; gap: 2px; align-items: flex-start">
+<sc-for list="{{ left }}" as="l" hint-placeholder-count="18">
+<span style="padding: 0 4px; background: rgba(0,0,0,0.55); color: {{ l.c }}; white-space: pre">{{ l.t }}</span>
+</sc-for>
+</div>
+<div style="position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 2px; align-items: flex-end">
+<sc-for list="{{ right }}" as="l" hint-placeholder-count="12">
+<span style="padding: 0 4px; background: rgba(0,0,0,0.55); color: {{ l.c }}; white-space: pre">{{ l.t }}</span>
+</sc-for>
+</div>
+<div style="position: absolute; left: 8px; bottom: 8px; padding: 4px 8px; background: rgba(0,0,0,0.55); font-family: 'Noto Sans JP', sans-serif; font-size: 12px; color: #C9CDD4">F3 で閉じる · F3+G チャンク境界 · F3+B 当たり判定 · F2 スクリーンショット · 本番ビルドでも表示可（読み取りのみ）</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"target":{"editor":"enum","options":["log","stone","repeater","comparator","wheat","endFrame"],"default":"repeater"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const W = '#F2EFE6', G = '#9BE07A', Y = '#F6C77A', M = '#A9AEB8';
+    const L = (t, c) => ({ t: t, c: c || W });
+    const target = this.props.target ?? 'log';
+    const T = {
+      log: [L('原木（oak_log）'), L('  axis: y'), L('Mining 6/10 · 手で 3.0s · 落ちる: はい', G)],
+      stone: [L('石（stone）'), L('Mining 2/10 · 手で 7.5s'), L('落ちる: いいえ（木のツルハシ以上が必要）', Y)],
+      repeater: [L('リピーター（repeater）'), L('  facing: north  delay: 2 (0.2s)'), L('  powered: true  信号 in 13 → out 15', G)],
+      comparator: [L('コンパレーター（comparator）'), L('  mode: 減算  facing: east'), L('  後ろ 14 · 横 6 → out 8', G)],
+      wheat: [L('小麦（wheat_crop）'), L('  成長 4 / 7'), L('  明るさ 13 · 耕地: 湿っている')],
+      endFrame: [L('エンドポータルの枠（end_portal_frame）'), L('  アイ: あり  facing: south'), L('  この部屋の枠 11 / 12', Y)]
+    };
+    return {
+      left: [
+        L('v0.2.13 · release', M),
+        L('fps 63  (p99 frame 21.4ms)  target 65@rd5', Y),
+        L('session InGame · world #2 · overlay none', G),
+        L('pointer locked · input keyboard+mouse'),
+        L(''),
+        L('XYZ  112.43 / 68.00 / -40.12'),
+        L('Block 112 68 -41  Chunk 7 -3 [0 4 15]'),
+        L('Facing north (-Z)  yaw 182.4  pitch -12.0'),
+        L('Biome 森  Light sky 15 block 0'),
+        L('Time 1日目 13:20  (tick 6,412 / 24,000)'),
+        L('Difficulty ノーマル  Local diff 0.75'),
+        L(''),
+        L('Chunks rendered 169/169  pending 0  mesh q 0'),
+        L('Entities 14 (hostile 0/8)  Particles 32'),
+        L(''),
+        L('Stage time (ms, avg 60f)', M),
+        L(' sim:physics         1.8'),
+        L(' render:chunk-mesh   4.2', Y),
+        L(' render:draw         6.9'),
+        L(' ui:hud              0.4')
+      ],
+      right: [
+        L('JS heap 182 / 512 MB (start 140 MB ×1.30)'),
+        L('WebGL2 · ANGLE (SwiftShader)'),
+        L('Display 1280×720 @1x'),
+        L(''),
+        L('Targeted block 112 68 -41', M)
+      ].concat(T[target] || T.log).concat([
+        L(''),
+        L('Save: last 14:02 · next 14:07', G),
+        L('Autosave every 5m · dirty chunks 3')
+      ])
+    };
+  }
+}
+</script>
+</body>
+</html>

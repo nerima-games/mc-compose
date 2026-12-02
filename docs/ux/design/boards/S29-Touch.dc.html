@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>タッチ操作</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#5E9BDA}
+</style>
+</helmet>
+<div style="position: relative; width: 844px; height: 390px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #5E9BDA 0%, #A8CBEA 46%, #6E9F55 46%, #5FA03A 100%)">
+<div aria-hidden="true" style="position: absolute; left: 380px; top: 80px; width: 84px; height: 200px; background: repeating-linear-gradient(90deg, #6B4A2E 0 10px, #5A3D25 10px 14px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 412px; top: 194px; width: 20px; height: 2px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+<div aria-hidden="true" style="position: absolute; left: 421px; top: 185px; width: 2px; height: 20px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+
+<div role="group" aria-label="移動スティック" style="position: absolute; left: 44px; top: 210px; width: 132px; height: 132px; border-radius: 50%; background: rgba(12,14,18,0.35); border: 2px solid rgba(242,239,230,0.5)"><div style="position: absolute; left: 44px; top: 30px; width: 44px; height: 44px; border-radius: 50%; background: rgba(242,239,230,0.7)"></div></div>
+<button type="button" aria-label="ジャンプ" style="position: absolute; right: 44px; top: 270px; width: 72px; height: 72px; background: rgba(12,14,18,0.45); border: 2px solid rgba(242,239,230,0.6); color: #F2EFE6; font-size: 13px">ジャンプ</button>
+<button type="button" aria-label="しゃがむ" style="position: absolute; right: 128px; top: 290px; width: 56px; height: 52px; background: rgba(12,14,18,0.45); border: 2px solid rgba(242,239,230,0.6); color: #F2EFE6; font-size: 12px">しゃがむ</button>
+<button type="button" aria-label="持ち物" style="position: absolute; right: 44px; top: 16px; width: 52px; height: 52px; background: rgba(12,14,18,0.45); border: 2px solid rgba(242,239,230,0.6); color: #F2EFE6; font-size: 12px">持ち物</button>
+<button type="button" aria-label="一時停止" style="position: absolute; right: 104px; top: 16px; width: 52px; height: 52px; background: rgba(12,14,18,0.45); border: 2px solid rgba(242,239,230,0.6); color: #F2EFE6; font-size: 18px; font-weight: 700">II</button>
+<div aria-hidden="true" style="position: absolute; left: 248px; top: 340px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; width: 348px">
+<div style="height: 36px; background: rgba(12,14,18,0.7); border: 2px solid #F2EFE6; box-sizing: border-box"></div><div style="height: 36px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 36px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 36px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 36px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 36px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 36px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 36px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 36px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div>
+</div>
+<div style="position: absolute; left: 248px; top: 16px; width: 348px; padding: 6px 10px; box-sizing: border-box; background: rgba(0,0,0,0.55); font-size: 12px; line-height: 18px; text-align: center">右半分をドラッグで見回す · 短くタップで置く/使う · 長押しで掘る<br>作業 UI: タップで選ぶ → タップで移す · 長押しで半分 · 2 本指でまとめて移動</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":844,"height":390}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

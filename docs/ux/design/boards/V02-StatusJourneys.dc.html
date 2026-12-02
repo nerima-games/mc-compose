@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>現状 導線</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0B1220}
+a{color:#8CC4FF;text-decoration:none}a:hover{color:#BFDDFF;text-decoration:underline}
+button:focus-visible,a:focus-visible{outline:3px solid #5AA9FF;outline-offset:1px}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 960px; overflow: hidden; box-sizing: border-box; padding: 24px 32px; display: flex; flex-direction: column; gap: 14px; color: #E6EDF7; font-family: system-ui, 'Noto Sans JP', 'Hiragino Sans', sans-serif; font-size: 13px; line-height: 20px; background: #0B1220">
+<nav aria-label="現状サイト" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -24px -32px 0; padding: 10px 32px; background: #081020; border-bottom: 2px solid #1C2A3E; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 18px"><b style="font-size: 15px; color: #E6EDF7">ツミキの大地 — 現状</b><a href="V01-StatusOverview.dc.html" style="padding: 4px 0; color: #9FB3CC">概要</a><span aria-current="page" style="padding: 4px 0; color: #FFFFFF; border-bottom: 3px solid #5AA9FF">導線</span><a href="V03-StatusScreens.dc.html" style="padding: 4px 0; color: #9FB3CC">画面</a><a href="V04-PerfHistory.dc.html" style="padding: 4px 0; color: #9FB3CC">性能</a><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">規則と内容</span><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">音</span><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">進行</span></div>
+<div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px; color: #9FB3CC"><span>2026-11-14 04:12 時点 · main 3f9a2c1 · 公開中 v0.3.0</span><a href="S01-Title.dc.html" style="font-family: system-ui, sans-serif; font-size: 12px">ゲームを開く ↗</a></div>
+</nav>
+<div style="display: grid; grid-template-columns: 400px 1fr; gap: 16px; flex: 1; min-height: 0">
+
+<section aria-label="導線の一覧" style="display: flex; flex-direction: column; gap: 8px; min-height: 0">
+<div role="tablist" aria-label="一覧" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 2px solid #2A3A52">
+<sc-for list="{{ lists }}" as="l" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{ l.selected }}" onClick="{{ l.pick }}" style="{{ l.style }}">{{ l.label }}</button>
+</sc-for>
+</div>
+<span style="font-size: 12px; color: #9FB3CC">{{ listSummary }}</span>
+<div role="listbox" aria-label="{{ listLabel }}" style="display: flex; flex-direction: column; gap: 4px; overflow: hidden">
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+<button type="button" role="option" aria-selected="{{ r.selected }}" onClick="{{ r.pick }}" style="{{ r.style }}"><span style="{{ r.markStyle }}">{{ r.mark }}</span><span style="font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; width: 52px; color: #9FB3CC">{{ r.id }}</span><span style="flex: 1; text-align: left">{{ r.name }}</span><span style="font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px; color: #C7D6EA">{{ r.value }}</span></button>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="dt" style="display: flex; flex-direction: column; gap: 10px; min-height: 0">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 id="dt" style="margin: 0; font-size: 20px; line-height: 28px">{{ dId }} {{ dName }}</h1>
+<span style="font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px; color: #9FB3CC">{{ dMeta }}</span>
+<a href="#" style="font-size: 12px">テストを見る（{{ dTest }}）</a>
+</div>
+<div style="{{ dBadgeStyle }}"><b style="font-size: 16px">{{ dMark }} {{ dVerdict }}</b><span style="font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px">{{ dValue }} / {{ dThreshold }}</span></div>
+</div>
+
+<sc-if value="{{ dHasReason }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 8px 12px; background: #2A1414; border-left: 4px solid #FF6B5E; font-size: 13px">{{ dReason }}</div>
+</sc-if>
+
+<div style="position: relative; height: 300px; background: #05080F; border: 2px solid #2A3A52; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; inset: 8px 8px 44px; background: linear-gradient(180deg, #5E9BDA 0%, #A8CBEA 46%, #6E9F55 46%, #5FA03A 100%); opacity: 0.85"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 40%; width: 0; height: 0; border-left: 26px solid #F2EFE6; border-top: 16px solid transparent; border-bottom: 16px solid transparent; filter: drop-shadow(0 0 6px #000)"></div>
+<span style="position: absolute; left: 16px; top: 14px; padding: 2px 8px; background: rgba(0,0,0,0.7); font-size: 12px">録画 · {{ dVideoLabel }}</span>
+<div style="position: absolute; left: 8px; right: 8px; bottom: 8px; height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 8px; background: #0E1C2E; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px">
+<span>▶</span><div style="position: relative; flex: 1; height: 6px; background: #2A3A52"><div style="{{ dProgress }}"></div></div><span>{{ dVideoTime }}</span><span>字幕: 段階名</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; color: #9FB3CC">段階（押すとその時刻から再生）· 赤は目標を超えた段階</span>
+<sc-for list="{{ dSteps }}" as="s" hint-placeholder-count="6">
+<a href="#" style="display: grid; grid-template-columns: 60px 200px 1fr 120px; gap: 8px; align-items: center; min-height: 26px; color: #E6EDF7; text-decoration: none"><span style="font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px; color: #9FB3CC">{{ s.at }}</span><span>{{ s.title }}</span><div style="position: relative; height: 10px; background: #0E1C2E"><div style="{{ s.bar }}"></div><div style="{{ s.target }}"></div></div><span style="{{ s.numStyle }}">{{ s.num }}</span></a>
+</sc-for>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px">
+<div style="padding: 8px 10px; background: #0E1C2E; border: 2px solid #2A3A52"><span style="color: #9FB3CC">観測した値</span><sc-for list="{{ dValues }}" as="v" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between"><span>{{ v.k }}</span><span style="font-family: ui-monospace, 'JetBrains Mono', monospace">{{ v.v }}</span></div></sc-for></div>
+<div style="padding: 8px 10px; background: #0E1C2E; border: 2px solid #2A3A52"><span style="color: #9FB3CC">前回の合格</span><div>{{ dLastPass }}</div><span style="color: #9FB3CC">状態変更の QA コマンド</span><div style="font-family: ui-monospace, 'JetBrains Mono', monospace">{{ dQa }}</div></div>
+</div>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { list: 'ux', sel: 'UX#5' }; }
+  renderVals() {
+    const V = { pass: ['✓', '合格', '#6CC24A', '#9BE07A'], fail: ['✕', '不合格', '#FF6B5E', '#FFB3AC'], stale: ['◷', '古い', '#F2A93B', '#F6C77A'], missing: ['―', '未実装', '#4A5160', '#9FB3CC'] };
+    const LISTS = {
+      ux: [['UX#1', '1 クリックで新しいワールド', 'pass', '1 個'], ['UX#2', '500 ms 以内に進捗', 'pass', '212 ms'], ['UX#3', '入力前に 5 操作', 'pass', '5 行'], ['UX#4', 'ポインタ解除で停止', 'pass', '1 フレーム'], ['UX#5', '初心者が木のツルハシ', 'fail', '612 秒'], ['UX#6', 'ひび・2 音・2 字幕', 'pass', '2 · 2'], ['UX#7', '最初の夜と警告', 'pass', '492 · 41 秒'], ['UX#8', '内部 ID を出さない', 'pass', '違反 0'], ['UX#9', '死因と回収', 'pass', '138 秒'], ['UX#10', '牛を焼いて食べる', 'pass', '+8'], ['UX#11', '命中の反応', 'pass', '34 ms'], ['UX#12', '保存失敗の通知', 'pass', '2.1 秒']],
+      main: [['full', 'エンドまで通し（DoD-4）', 'fail', 'J12 で停止'], ['J1', '最初の原木', 'pass', '0:24'], ['J3', '木のツルハシ', 'pass', '2:05'], ['J5', '食べ物', 'pass', '6:12'], ['J6', '最初の夜', 'pass', '8:12'], ['J9', 'ネザーへ', 'pass', '1:12:40'], ['J12', '要塞', 'fail', '打ち切り']],
+      feature: [['3.1-03', 'かまどで焼く', 'pass', '10.0 秒'], ['3.2-07', '盾で防ぐ', 'pass', '5 tick'], ['3.4-02', 'ホッパーで送る', 'pass', '0.4 秒'], ['3.6-M4', '再接続', 'stale', 'v0.2.13']],
+      gaps: [['G1', '掘れない理由', 'pass', '表示 1 回'], ['G2', '門の 4 秒', 'pass', '80 tick'], ['G17', '繁殖の待ち', 'missing', '―']]
+    };
+    const DETAIL = {
+      'UX#5': { name: '初心者が 10 分以内に木のツルハシ', v: 'fail', value: '612 秒', threshold: '≤ 600 秒', test: 'e2e/ux/05-novice.e2e.ts:18', meta: 'nightly · v0.3.0 · 3f9a2c1 · 2026-11-14 03:41 · Chromium 131 · 初心者の運転手',
+        reason: '「作業台を置いて右クリックで開く」で 71 秒迷いました（迷った回数 3）。ヒント goal.1.hint.4「地面を見て右クリックで置く」から「開く」操作を読み取れませんでした。',
+        steps: [['0:00', '原木を集める 3/3', 64, 120], ['1:04', '板材を作る', 38, 60], ['1:42', '作業台を作る', 22, 60], ['2:04', '作業台を置いて開く', 168, 60], ['4:52', '棒とツルハシを作る', 320, 120]],
+        values: [['迷った回数', '3'], ['最も迷った目標', 'goal.1.4'], ['使った情報', '画面の文字と役割だけ']], lastPass: '2026-11-12 · v0.2.14（612 → 548 秒）', qa: '0 回', video: '10:12', prog: 100 },
+      'UX#2': { name: '500 ms 以内に進捗', v: 'pass', value: '212 ms', threshold: '≤ 500 ms', test: 'e2e/ux/02-progress.e2e.ts:9', meta: 'ci · v0.3.0 · 3f9a2c1 · 2026-11-14 02:10', reason: '',
+        steps: [['0:00', '作成を押す', 0.2, 0.5], ['0:00', '進捗が出る', 0.2, 0.5], ['0:04', '最初の地形', 4.1, 10]], values: [['途切れ', '0 回'], ['進捗の更新間隔の最大', '180 ms']], lastPass: '—', qa: '0 回', video: '0:05', prog: 40 },
+      full: { name: 'エンドまで通しで遊ぶ（DoD-4）', v: 'fail', value: 'J12 で停止', threshold: 'J16 まで', test: 'e2e/journeys/full.e2e.ts:1', meta: 'release · v0.3.0 · 3f9a2c1 · 2026-11-13 21:00 · 5:00:00 で打ち切り',
+        reason: 'エンダーアイを 12 回投げても要塞の入口に着きませんでした。運転手の掘り進め方が地下の要塞に届かない可能性があります（mc-host-web の運転手）。',
+        steps: [['0:00', 'J1〜J5 最初の日', 380, 420], ['8:12', 'J6 最初の夜', 600, 600], ['42:10', 'J8 ダイヤ', 1800, 2400], ['1:12:40', 'J9 ネザー', 1500, 1800], ['2:31:00', 'J11 エンダーアイ', 2600, 3000], ['3:40:00', 'J12 要塞', 4800, 1800]],
+        values: [['到達した段階', 'J12 / J16'], ['録画', '5:00:00'], ['倒れた回数', '2']], lastPass: 'まだ一度も合格していません', qa: '0 回', video: '3:40:00', prog: 73 }
+    };
+    const list = this.state.list; const sel = this.state.sel;
+    const L = LISTS[list];
+    const rows = L.map(([id, name, v, value]) => ({ id, name, value, mark: V[v][0], selected: sel === id ? 'true' : 'false',
+      pick: () => this.setState({ sel: id }),
+      markStyle: 'width: 16px; font-weight: 700; color: ' + V[v][3],
+      style: 'display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 10px; cursor: pointer; font-family: inherit; font-size: 13px; color: #E6EDF7; background: ' + (sel === id ? '#1A3A5E' : '#0E1C2E') + '; border: 0; border-left: 4px solid ' + V[v][2] }));
+    const lists = [['ux', 'UX 12'], ['main', '主導線'], ['feature', '機能別'], ['gaps', '抜けていた導線']].map(([id, label]) => ({ label, selected: list === id ? 'true' : 'false',
+      pick: () => this.setState({ list: id, sel: LISTS[id][0][0] }),
+      style: 'min-height: 36px; cursor: pointer; border: 0; font-family: inherit; font-size: 12px; color: ' + (list === id ? '#FFFFFF' : '#9FB3CC') + '; background: ' + (list === id ? '#1A3A5E' : 'transparent') }));
+    const row = L.find((r) => r[0] === sel) || L[0];
+    const D0 = DETAIL[sel] || { name: row[1], v: row[2], value: row[3], threshold: '—', test: 'e2e/…', meta: 'nightly · v0.3.0 · 3f9a2c1', reason: row[2] === 'pass' ? '' : (row[2] === 'stale' ? 'v0.2.13 で測った結果です。今の版ではまだ測っていません。' : 'まだ実装されていません（mx-ui）。'), steps: [['0:00', row[1], 1, 2]], values: [['値', row[3]]], lastPass: '—', qa: '0 回', video: '0:30', prog: 30 };
+    const m = V[D0.v];
+    const max = Math.max(...D0.steps.map((s) => Math.max(s[2], s[3])));
+    const fmt = (x) => (x >= 60 ? Math.floor(x / 60) + ':' + String(Math.round(x % 60)).padStart(2, '0') : (x < 10 ? x.toFixed(1) : String(Math.round(x))) + ' 秒');
+    const steps = D0.steps.map(([at, title, val, tgt]) => ({ at, title,
+      bar: 'position: absolute; left: 0; top: 0; bottom: 0; width: ' + (val / max * 100).toFixed(1) + '%; background: ' + (val > tgt ? '#FF6B5E' : '#5AA9FF'),
+      target: 'position: absolute; top: -3px; bottom: -3px; left: ' + (tgt / max * 100).toFixed(1) + '%; border-left: 2px solid #E6EDF7',
+      num: fmt(val) + ' / ' + fmt(tgt), numStyle: 'font-family: ui-monospace, monospace; font-size: 11px; text-align: right; color: ' + (val > tgt ? '#FFB3AC' : '#C7D6EA') }));
+    return {
+      lists, rows, listLabel: lists.find((l) => l.selected === 'true').label,
+      listSummary: L.length + ' 件 · 不合格 ' + L.filter((r) => r[2] === 'fail').length + ' · 古い ' + L.filter((r) => r[2] === 'stale').length,
+      ...Object.fromEntries(Object.entries({ id: sel === 'full' ? '' : sel, name: D0.name, meta: D0.meta, test: D0.test, mark: m[0], verdict: m[1], value: D0.value, threshold: D0.threshold,
+        badgeStyle: 'display: flex; flex-direction: column; align-items: flex-end; padding: 8px 12px; border: 2px solid ' + m[2] + '; color: ' + m[3],
+        hasReason: !!D0.reason, reason: D0.reason, steps, values: D0.values.map(([k, v]) => ({ k, v })), lastPass: D0.lastPass, qa: D0.qa,
+        videoLabel: D0.meta.split(' · ')[0] + ' · Playwright', videoTime: D0.video,
+        progress: 'position: absolute; left: 0; top: 0; bottom: 0; width: ' + D0.prog + '%; background: #5AA9FF' }).map(([k, v]) => ['d' + k[0].toUpperCase() + k.slice(1), v]))
+    };
+  }
+}
+</script>
+</body>
+</html>

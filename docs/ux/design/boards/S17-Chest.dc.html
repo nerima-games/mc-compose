@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>チェスト</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#2C4A3A}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #4A3A2A 0%, #3A2E22 100%)">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(8, 10, 14, 0.55)"></div>
+
+<div role="dialog" aria-labelledby="ch-title" style="position: absolute; left: 272px; top: 40px; width: 736px; height: 640px; box-sizing: border-box; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #1C1F26; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #3A404D, 0 8px 0 rgba(0,0,0,0.35)">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 id="ch-title" style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 26px; line-height: 32px">{{ heading }} <span style="font-size: 15px; color: #A9AEB8">12 / 27 使用</span></h1>
+<a href="S06-HUD.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-size: 14px; color: #C9CDD4; border: 2px solid #3A404D"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; background: #F2EFE6; color: #0F1115; border-bottom: 3px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600">Esc</span>閉じる</a>
+</div>
+<div style="margin-top: -6px; font-size: 13px; line-height: 20px; color: {{ descColor }}">{{ desc }}</div>
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; width: 500px">
+<sc-for list="{{ chest }}" as="it" hint-placeholder-count="27">
+<div aria-label="{{ it.aria }}" style="position: relative; height: 52px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #12141A; border: 2px solid #3A404D"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect width="8" height="8" fill="{{ it.base }}"/><path d="{{ it.d }}" fill="{{ it.c }}"/></svg><span style="position: absolute; right: 3px; bottom: 0; font-family: 'DotGothic16', monospace; font-size: 14px; text-shadow: 1px 1px 0 #0A0B0E">{{ it.n }}</span></div>
+</sc-for>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+<button type="button" style="min-height: 48px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24; font-family: 'DotGothic16', monospace; font-size: 16px">整理する</button>
+<button type="button" style="min-height: 48px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24; font-family: 'DotGothic16', monospace; font-size: 16px">同じ物をしまう</button>
+<button type="button" style="min-height: 48px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24; font-family: 'DotGothic16', monospace; font-size: 16px">すべて取り出す</button>
+<span style="font-size: 12px; line-height: 18px; color: #A9AEB8">「同じ物をしまう」は、チェストにすでにある種類だけを持ち物から移します。</span>
+</div>
+</div>
+<div style="height: 2px; background: #2A2F3A"></div>
+<div style="font-size: 13px; color: #C9CDD4">持ち物</div>
+<div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; width: 500px">
+<sc-for list="{{ inv }}" as="it" hint-placeholder-count="27">
+<div aria-label="{{ it.aria }}" style="position: relative; height: 52px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #12141A; border: 2px solid #3A404D"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect width="8" height="8" fill="{{ it.base }}"/><path d="{{ it.d }}" fill="{{ it.c }}"/></svg><span style="position: absolute; right: 3px; bottom: 0; font-family: 'DotGothic16', monospace; font-size: 14px; text-shadow: 1px 1px 0 #0A0B0E">{{ it.n }}</span></div>
+</sc-for>
+</div>
+<div style="margin-top: auto; font-size: 12px; color: #A9AEB8">Shift+クリックでチェストと持ち物の間を移動 · ダブルクリックで同じ物を集める · 1〜9 でホットバーと入れ替え</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["chest","ender","shulker"],"default":"chest"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = {
+      cobble: ['#7D7D7D', 'M0 3h8v1H0zM3 0h1v3H3zM5 4h1v4H5z', '#5C5C5C', '丸石'],
+      dirt: ['#7A5634', 'M1 1h1v1H1zM5 2h1v1H5zM2 5h1v1H2zM6 6h1v1H6z', '#5C3F24', '土'],
+      log: ['#6B4A2E', 'M1 0h1v8H1zM4 0h1v8H4zM6 0h1v8H6z', '#523720', '原木'],
+      coal: ['none', 'M2 2h4v4H2zM1 3h1v2H1z', '#2A2A2A', '石炭'],
+      iron: ['#7D7D7D', 'M1 1h2v2H1zM5 3h2v2H5zM2 5h2v2H2z', '#D9B38C', '鉄鉱石'],
+      planks: ['#B88A4E', 'M0 2h8v1H0zM0 5h8v1H0z', '#8F6838', '板材'],
+      torch: ['none', 'M3 2h2v6H3z', '#8F6838', 'たいまつ']
+    };
+    const fill = (spec) => Array.from({ length: 27 }, (_, i) => {
+      const e = spec[i];
+      if (!e) return { base: 'none', d: '', c: 'none', n: '', aria: '空きスロット' };
+      const it = I[e[0]];
+      return { base: it[0], d: it[1], c: it[2], n: e[1] > 1 ? String(e[1]) : '', aria: it[3] + ' ' + e[1] + '個' };
+    });
+    const kind = this.props.kind ?? 'chest';
+    const K = {
+      chest: ['チェスト', '隣にもう 1 つ置くと大きいチェスト（54 枚）になります。', '#A9AEB8'],
+      ender: ['エンダーチェスト', '中身はあなた専用です。どのエンダーチェストから開いても同じ中身が出ます（ほかのプレイヤーには見えません）。', '#C9B6F2'],
+      shulker: ['シュルカーボックス', '壊しても中身ごと持ち運べます。シュルカーボックスの中にシュルカーボックスは入れられません。', '#C9B6F2']
+    };
+    const k = K[kind] || K.chest;
+    return {
+      heading: k[0], desc: k[1], descColor: k[2],
+      chest: fill({ 0: ['cobble', 64], 1: ['cobble', 64], 2: ['cobble', 23], 3: ['dirt', 48], 4: ['log', 16], 5: ['coal', 9], 6: ['iron', 4], 9: ['planks', 32], 10: ['torch', 12], 18: ['dirt', 64], 19: ['dirt', 64], 20: ['cobble', 7] }),
+      inv: fill({ 0: ['cobble', 30], 1: ['dirt', 12], 2: ['coal', 3], 9: ['log', 4] })
+    };
+  }
+}
+</script>
+</body>
+</html>

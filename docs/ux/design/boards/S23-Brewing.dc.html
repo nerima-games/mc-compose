@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>醸造台</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#2A1A2A}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #3A223A 0%, #2A1A2A 100%)">
+<div role="dialog" aria-labelledby="br-title" style="position: absolute; left: 240px; top: 64px; width: 800px; height: 592px; box-sizing: border-box; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; background: #1C1F26; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #3A404D">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 id="br-title" style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 26px">醸造台</h1>
+<a href="S06-HUD.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-size: 14px; color: #C9CDD4; border: 2px solid #3A404D"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; background: #F2EFE6; color: #0F1115; border-bottom: 3px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600">Esc</span>閉じる</a>
+</div>
+<div style="display: flex; gap: 24px">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 20px; background: #12141A; border: 2px solid #3A404D">
+<div style="display: flex; align-items: center; gap: 16px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 12px; color: #C9CDD4">燃料（ブレイズパウダー）</span>
+<div style="position: relative; width: 56px; height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #1C1F26; border: 2px solid #3A404D"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M2 2h4v4H2zM3 1h2v1H3zM1 3h1v2H1zM6 3h1v2H6z" fill="#F2A93B"/></svg><span style="position: absolute; right: 3px; bottom: 0; font-family: 'DotGothic16', monospace; font-size: 14px; text-shadow: 1px 1px 0 #0A0B0E">3</span></div>
+<div role="meter" aria-label="燃料 残り 14回" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="width: 56px; height: 6px; background: #0A0B0E"><div style="width: 70%; height: 100%; background: #F2A93B"></div></div></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="font-size: 12px; color: #C9CDD4">材料</span>
+<div style="width: 56px; height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #1C1F26; border: 2px solid #3A404D"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M2 1h4v6H2zM1 2h1v4H1zM6 2h1v4H6z" fill="#B8323A"/></svg></div><span style="font-size: 11px; color: #C9CDD4">ネザーウォート</span></div>
+</div>
+<div role="progressbar" aria-label="醸造の進み具合 45%" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100" style="width: 12px; height: 80px; background: #0A0B0E; display: flex; align-items: flex-end"><div style="width: 100%; height: 45%; background: #F2EFE6"></div></div>
+<div style="display: flex; gap: 20px">
+<sc-for list="{{ bottles }}" as="b" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px"><div style="width: 56px; height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #1C1F26; border: 2px solid #3A404D"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h2v2H3z" fill="#C9CDD4"/><path d="M2 2h4v1h1v4H1V3h1z" fill="{{ b.c }}"/></svg></div><span style="font-size: 11px; color: #C9CDD4">{{ b.label }}</span></div>
+</sc-for>
+</div>
+<span style="font-size: 13px; color: #F2EFE6">残り 11 秒 → 奇妙なポーション ×3</span>
+</div>
+<div style="width: 260px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; color: #C9CDD4">醸造の手引き</span>
+<div style="padding: 10px 12px; background: #12141A; border: 2px solid #2A2F3A; font-size: 13px; line-height: 20px"><b>1. 奇妙なポーション</b><br>水入り瓶 + ネザーウォート</div>
+<div style="padding: 10px 12px; background: #12141A; border: 2px solid #2A2F3A; font-size: 13px; line-height: 20px"><b>2. 効果を付ける</b><br>+ レッドストーン → 俊敏<br>+ グロウストーン → 治癒</div>
+<div style="padding: 10px 12px; background: #12141A; border: 2px solid #2A2F3A; font-size: 13px; line-height: 20px"><b>3. 強化・延長</b><br>俊敏 + グロウストーン → 俊敏 II<br>俊敏 + レッドストーン → 俊敏（長い）<br>治癒 + グロウストーン → 治癒 II</div>
+<span style="font-size: 12px; line-height: 18px; color: #A9AEB8">1 回 20 秒 · ブレイズパウダー 1 で 20 回。効果の名前・時間はカーソルを合わせると表示。閉じても続きます。（参照実装のレシピ。バニラとは異なる）</span>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { bottles: [{ c: '#3B6FD9', label: '水入り瓶' }, { c: '#3B6FD9', label: '水入り瓶' }, { c: '#3B6FD9', label: '水入り瓶' }] };
+  }
+}
+</script>
+</body>
+</html>

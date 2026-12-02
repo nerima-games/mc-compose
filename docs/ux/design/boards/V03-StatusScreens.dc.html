@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>現状 画面</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0B1220}
+a{color:#8CC4FF;text-decoration:none}a:hover{color:#BFDDFF;text-decoration:underline}
+button:focus-visible,a:focus-visible{outline:3px solid #5AA9FF;outline-offset:1px}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 960px; overflow: hidden; box-sizing: border-box; padding: 24px 32px; display: flex; flex-direction: column; gap: 14px; color: #E6EDF7; font-family: system-ui, 'Noto Sans JP', 'Hiragino Sans', sans-serif; font-size: 13px; line-height: 20px; background: #0B1220">
+<nav aria-label="現状サイト" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -24px -32px 0; padding: 10px 32px; background: #081020; border-bottom: 2px solid #1C2A3E; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 18px"><b style="font-size: 15px; color: #E6EDF7">ツミキの大地 — 現状</b><a href="V01-StatusOverview.dc.html" style="padding: 4px 0; color: #9FB3CC">概要</a><a href="V02-StatusJourneys.dc.html" style="padding: 4px 0; color: #9FB3CC">導線</a><span aria-current="page" style="padding: 4px 0; color: #FFFFFF; border-bottom: 3px solid #5AA9FF">画面</span><a href="V04-PerfHistory.dc.html" style="padding: 4px 0; color: #9FB3CC">性能</a><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">規則と内容</span><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">音</span><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">進行</span></div>
+<div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px; color: #9FB3CC"><span>2026-11-14 04:12 時点 · main 3f9a2c1 · 公開中 v0.3.0</span><a href="S01-Title.dc.html" style="font-family: system-ui, sans-serif; font-size: 12px">ゲームを開く ↗</a></div>
+</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<b style="font-size: 15px; margin-right: 8px">画面 1,284 枚 · 基準と一致 1,284 · a11y の違反 0 · 文字のあふれ 2</b>
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+
+<div style="display: grid; grid-template-columns: 560px 1fr; gap: 16px; flex: 1; min-height: 0">
+<div role="listbox" aria-label="撮影した画面" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start">
+<sc-for list="{{ shots }}" as="t" hint-placeholder-count="8">
+<button type="button" role="option" aria-selected="{{ t.selected }}" onClick="{{ t.pick }}" style="{{ t.style }}">
+<div aria-hidden="true" style="{{ t.thumb }}"><div style="{{ t.panel }}"></div></div>
+<span style="display: flex; justify-content: space-between; gap: 6px; font-size: 12px"><span style="text-align: left">{{ t.label }}</span><span style="{{ t.markStyle }}">{{ t.mark }}</span></span>
+</button>
+</sc-for>
+</div>
+
+<section aria-labelledby="sd" style="display: flex; flex-direction: column; gap: 10px; min-height: 0">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 id="sd" style="margin: 0; font-size: 18px">{{ selLabel }}</h1>
+<div role="radiogroup" aria-label="比べ方" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 2px solid #2A3A52">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{ m.checked }}" onClick="{{ m.pick }}" style="{{ m.style }}">{{ m.label }}</button>
+</sc-for>
+</div>
+</div>
+<div aria-label="{{ viewLabel }}" role="img" style="position: relative; height: 360px; background: #05080F; border: 2px solid #2A3A52; overflow: hidden">
+<div aria-hidden="true" style="{{ bigThumb }}"><div style="{{ bigPanel }}"></div></div>
+<sc-if value="{{ isDiff }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(5, 8, 15, 0.82)"></div>
+<div aria-hidden="true" style="{{ diffBox }}"></div>
+</sc-if>
+<span style="position: absolute; left: 10px; top: 8px; padding: 2px 8px; background: rgba(0,0,0,0.7); font-size: 12px">{{ viewCaption }}</span>
+</div>
+<span style="font-size: 12px; color: #9FB3CC">撮った条件: {{ how }} · v0.3.0 · Chromium 131 · 2026-11-14 03:20</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 12px">
+<sc-for list="{{ checks }}" as="k" hint-placeholder-count="6">
+<div style="{{ k.style }}"><span style="{{ k.markStyle }}">{{ k.mark }}</span><span style="flex: 1">{{ k.name }}</span><span style="font-family: ui-monospace, 'JetBrains Mono', monospace; color: #C7D6EA">{{ k.value }}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{ hasOverflow }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 8px 12px; background: #2A1414; border-left: 4px solid #FF6B5E; font-size: 12px">文字のあふれ: <span style="font-family: ui-monospace, monospace">[data-testid="worlds-delete-confirm"]</span> 「Type the world name to confirm」が幅 216 px に対して 248 px（en · 844×390）</div>
+</sc-if>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sel: 1, mode: 'now', lang: 'ja', size: '1280', cvd: false }; }
+  renderVals() {
+    const S = this.state;
+    const SH = [
+      ['S01 タイトル', 'firstRun', ['#0E1630', '#22335C'], 'none', 'pass', 'サイトデータを消して開く'],
+      ['S09 作業台', 'recipeBook', ['#5E9BDA', '#6E9F55'], 'center', 'pass', 'F04 のワールドを開き、作業台を右クリック'],
+      ['S10 かまど', 'cooking', ['#5E9BDA', '#6E9F55'], 'center', 'pass', 'F05 のワールドを開き、かまどを右クリック'],
+      ['S03 ワールド一覧', 'deleteConfirm', ['#0E1630', '#5B4E6E'], 'dialog', 'fail', 'ワールドを 3 つ作り、削除を押す'],
+      ['S06 HUD', 'duskWarning', ['#E7A15E', '#5FA03A'], 'none', 'pass', 'シード 20260728 で 7:30 まで歩く'],
+      ['S11 死亡', 'fall', ['#3A0E0E', '#1A0606'], 'dialog', 'pass', 'F02 で崖から落ちる'],
+      ['S12 設定', 'audio', ['#12141A', '#12141A'], 'full', 'pass', 'タイトル → 設定 → 音'],
+      ['S25 次元移動', 'nether', ['#3A0A0A', '#5A1A0A'], 'none', 'pass', 'F09 で門に入る']
+    ];
+    const V = { pass: ['✓', '#6CC24A', '#9BE07A'], fail: ['✕', '#FF6B5E', '#FFB3AC'] };
+    const panel = (p, big) => {
+      if (p === 'center') return 'position: absolute; left: 22%; top: 14%; width: 56%; height: 70%; background: #1C1F26; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #3A404D';
+      if (p === 'dialog') return 'position: absolute; left: 30%; top: 26%; width: 40%; height: 40%; background: #1C1F26; border: 2px solid #FF6B5E';
+      if (p === 'full') return 'position: absolute; left: 8%; top: 8%; width: 84%; height: 84%; background: #1C1F26; border: 2px solid #3A404D';
+      return 'display: none';
+    };
+    const thumbStyle = (c, h) => 'position: relative; width: 100%; height: ' + h + 'px; background: linear-gradient(180deg, ' + c[0] + ' 0%, ' + c[0] + ' 46%, ' + c[1] + ' 46%, ' + c[1] + ' 100%)';
+    const shots = SH.map((x, i) => ({
+      label: x[0] + ' · ' + x[1] + ' · ' + S.lang + ' · ' + S.size, mark: V[x[4]][0], selected: S.sel === i ? 'true' : 'false',
+      pick: () => this.setState({ sel: i }), thumb: thumbStyle(x[2], 120), panel: panel(x[3], false),
+      markStyle: 'font-weight: 700; color: ' + V[x[4]][2],
+      style: 'display: flex; flex-direction: column; gap: 6px; padding: 6px; cursor: pointer; color: #E6EDF7; font-family: inherit; background: ' + (S.sel === i ? '#1A3A5E' : '#0E1C2E') + '; border: 2px solid ' + (S.sel === i ? '#5AA9FF' : V[x[4]][1])
+    }));
+    const cur = SH[S.sel];
+    const fail = cur[4] === 'fail';
+    const chip = (label, on, pick) => ({ label, on: on ? 'true' : 'false', pick, style: 'min-height: 32px; padding: 0 12px; cursor: pointer; font-family: inherit; font-size: 12px; border: 2px solid ' + (on ? '#5AA9FF' : '#2A3A52') + '; background: ' + (on ? '#1A3A5E' : 'transparent') + '; color: ' + (on ? '#FFFFFF' : '#9FB3CC') });
+    const chips = [
+      chip('日本語', S.lang === 'ja', () => this.setState({ lang: 'ja' })),
+      chip('English', S.lang === 'en', () => this.setState({ lang: 'en' })),
+      chip('1280×720', S.size === '1280', () => this.setState({ size: '1280' })),
+      chip('844×390', S.size === '844', () => this.setState({ size: '844' })),
+      chip('模擬色覚 2 型', S.cvd, () => this.setState({ cvd: !S.cvd }))
+    ];
+    const modes = [['now', '今'], ['base', '基準'], ['diff', '差分']].map(([id, label]) => ({ label, checked: S.mode === id ? 'true' : 'false', pick: () => this.setState({ mode: id }),
+      style: 'min-height: 32px; padding: 0 14px; cursor: pointer; border: 0; font-family: inherit; font-size: 12px; color: ' + (S.mode === id ? '#FFFFFF' : '#9FB3CC') + '; background: ' + (S.mode === id ? '#1A3A5E' : 'transparent') }));
+    const ck = (name, ok, value) => ({ name, value, mark: ok ? '✓' : '✕', markStyle: 'width: 14px; font-weight: 700; color: ' + (ok ? '#9BE07A' : '#FFB3AC'),
+      style: 'display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 10px; background: #0E1C2E; border-left: 4px solid ' + (ok ? '#6CC24A' : '#FF6B5E') });
+    const checks = [
+      ck('基準との差', true, fail ? '0.04%' : '0.00%'),
+      ck('a11y（axe 重大・深刻）', true, '0 件'),
+      ck('文字のあふれ', !fail, fail ? '1 件' : '0 件'),
+      ck('内部 ID', true, '0 件'),
+      ck('要素数', true, cur[3] === 'center' ? '412 / 600' : '96 / 150'),
+      ck('模擬色覚の色差', true, 'ΔE 21.4 ≥ 15')
+    ];
+    const big = thumbStyle(cur[2], 360) + (S.cvd ? '; filter: saturate(0.35) hue-rotate(-18deg)' : '');
+    return {
+      chips, shots, modes, checks,
+      selLabel: cur[0] + ' · ' + cur[1] + ' · ' + S.lang + ' · ' + S.size,
+      bigThumb: big, bigPanel: panel(cur[3], true),
+      isDiff: S.mode === 'diff',
+      diffBox: fail ? 'position: absolute; left: 38%; top: 52%; width: 22%; height: 8%; border: 2px solid #FF6B5E; background: rgba(255, 107, 94, 0.35)' : 'display: none',
+      viewCaption: S.mode === 'now' ? '今（v0.3.0）' : (S.mode === 'base' ? '基準（e2e/screens/__baseline__）' : (fail ? '差分 0.04%（赤が違う画素）' : '差分なし')),
+      viewLabel: cur[0] + 'の撮影画像',
+      how: cur[5], hasOverflow: fail
+    };
+  }
+}
+</script>
+</body>
+</html>

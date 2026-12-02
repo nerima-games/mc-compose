@@ -1,0 +1,2894 @@
+{
+ "schema": "ui-strings/v1",
+ "source": "docs/ux/90-strings.md + docs/ux/70-scope-decisions.md",
+ "strings": {
+  "anvil.cost": {
+   "ja": "費用 レベル {cost}（あなたは {level}）",
+   "en": "Cost: {cost} levels (you have {level})"
+  },
+  "anvil.damage": {
+   "ja": "金床の状態: {stage} / 3 · 使うたびに {pct}% の確率で傷み、3 段階目で壊れます",
+   "en": "Anvil condition: {stage} / 3 · Each use has a {pct}% chance to damage it; it breaks after stage 3"
+  },
+  "anvil.invalid": {
+   "ja": "この組み合わせはできません",
+   "en": "These can't be combined"
+  },
+  "anvil.rename": {
+   "ja": "名前",
+   "en": "Name"
+  },
+  "anvil.renameHint": {
+   "ja": "空欄で元の名前",
+   "en": "Leave blank for the original name"
+  },
+  "anvil.repeatNote": {
+   "ja": "同じ物を何度も直すと費用が上がります",
+   "en": "Repairing the same item repeatedly costs more"
+  },
+  "anvil.stage.1": {
+   "ja": "傷んでいない",
+   "en": "Intact"
+  },
+  "anvil.stage.2": {
+   "ja": "欠けている",
+   "en": "Chipped"
+  },
+  "anvil.stage.3": {
+   "ja": "壊れかけ",
+   "en": "Damaged"
+  },
+  "anvil.title": {
+   "ja": "金床",
+   "en": "Anvil"
+  },
+  "anvil.tooExpensive": {
+   "ja": "高すぎます",
+   "en": "Too expensive"
+  },
+  "app.title": {
+   "ja": "ツミキの大地",
+   "en": "Tsumiki Lands"
+  },
+  "app.titleShort": {
+   "ja": "ツミキの大地",
+   "en": "Tsumiki Lands"
+  },
+  "app.version": {
+   "ja": "版 {version}",
+   "en": "Version {version}"
+  },
+  "brew.fuel": {
+   "ja": "燃料 · あと {n} 回",
+   "en": "Fuel · {n} uses left"
+  },
+  "brew.guide": {
+   "ja": "手引き",
+   "en": "Guide"
+  },
+  "brew.guideStep": {
+   "ja": "{a} + {b} → {result}",
+   "en": "{a} + {b} → {result}"
+  },
+  "brew.keepsGoing": {
+   "ja": "閉じても続きます",
+   "en": "Keeps brewing when closed"
+  },
+  "brew.timeLeft": {
+   "ja": "残り {secs} 秒 → {result} ×{n}",
+   "en": "{secs} s left → {result} ×{n}"
+  },
+  "brew.title": {
+   "ja": "醸造台",
+   "en": "Brewing Stand"
+  },
+  "caption.animalFollow": {
+   "ja": "{animal}が付いてくる",
+   "en": "{animal} is following"
+  },
+  "caption.animalLove": {
+   "ja": "{animal}が恋をしている",
+   "en": "{animal} is in love"
+  },
+  "caption.arrow": {
+   "ja": "矢が飛んできた",
+   "en": "Arrow incoming"
+  },
+  "caption.babyBorn": {
+   "ja": "子どもが生まれた",
+   "en": "A baby was born"
+  },
+  "caption.blockBreak": {
+   "ja": "ブロックが壊れた",
+   "en": "Block broken"
+  },
+  "caption.blockHit": {
+   "ja": "ブロックを叩く",
+   "en": "Block being hit"
+  },
+  "caption.blockPlace": {
+   "ja": "ブロックを置いた",
+   "en": "Block placed"
+  },
+  "caption.bowShoot": {
+   "ja": "矢を放った",
+   "en": "Arrow fired"
+  },
+  "caption.chest": {
+   "ja": "チェストが開いた / 閉じた",
+   "en": "Chest opened / closed"
+  },
+  "caption.creeper": {
+   "ja": "クリーパーがシューという音",
+   "en": "Creeper hisses"
+  },
+  "caption.door": {
+   "ja": "扉が開いた / 閉じた",
+   "en": "Door opened / closed"
+  },
+  "caption.dragon": {
+   "ja": "竜の咆哮",
+   "en": "Dragon roars"
+  },
+  "caption.drink": {
+   "ja": "飲んでいる",
+   "en": "Drinking"
+  },
+  "caption.eat": {
+   "ja": "食べている",
+   "en": "Eating"
+  },
+  "caption.enderman": {
+   "ja": "エンダーマンの声",
+   "en": "Enderman vwoops"
+  },
+  "caption.explosion": {
+   "ja": "爆発",
+   "en": "Explosion"
+  },
+  "caption.fallDamage": {
+   "ja": "落下ダメージ {n}",
+   "en": "Fall damage {n}"
+  },
+  "caption.fishBite": {
+   "ja": "浮きが沈んだ — 今すぐ右クリック",
+   "en": "Bobber dipped — right-click now"
+  },
+  "caption.footsteps": {
+   "ja": "足音",
+   "en": "Footsteps"
+  },
+  "caption.furnace": {
+   "ja": "かまどが燃えている",
+   "en": "Furnace crackling"
+  },
+  "caption.hitConfirmed": {
+   "ja": "攻撃が当たった",
+   "en": "Hit landed"
+  },
+  "caption.hurt": {
+   "ja": "ダメージを受けた",
+   "en": "You took damage"
+  },
+  "caption.lava": {
+   "ja": "溶岩がはねている",
+   "en": "Lava popping"
+  },
+  "caption.levelUp": {
+   "ja": "レベルが上がった",
+   "en": "Level up"
+  },
+  "caption.pickup": {
+   "ja": "アイテムを拾った",
+   "en": "Item picked up"
+  },
+  "caption.pickupCount": {
+   "ja": "{name} ×{n}",
+   "en": "{name} ×{n}"
+  },
+  "caption.portal": {
+   "ja": "門のうなり",
+   "en": "Portal hums"
+  },
+  "caption.sheared": {
+   "ja": "羊の毛を刈った",
+   "en": "Sheep sheared"
+  },
+  "caption.shieldBlock": {
+   "ja": "盾で防いだ",
+   "en": "Blocked with shield"
+  },
+  "caption.skeleton": {
+   "ja": "骨が鳴る音",
+   "en": "Skeleton rattles"
+  },
+  "caption.spider": {
+   "ja": "クモの足音",
+   "en": "Spider skitters"
+  },
+  "caption.thunder": {
+   "ja": "雷",
+   "en": "Thunder"
+  },
+  "caption.water": {
+   "ja": "水が流れている",
+   "en": "Water flowing"
+  },
+  "caption.xp": {
+   "ja": "経験値を拾った",
+   "en": "Experience collected"
+  },
+  "caption.zombie": {
+   "ja": "ゾンビのうめき声",
+   "en": "Zombie groans"
+  },
+  "chat.count": {
+   "ja": "{n}/256",
+   "en": "{n}/256"
+  },
+  "chat.hostChanged": {
+   "ja": "{name} さんが主催を引き継ぎました",
+   "en": "{name} is now the host"
+  },
+  "chat.joined": {
+   "ja": "{name} さんが参加しました",
+   "en": "{name} joined"
+  },
+  "chat.left": {
+   "ja": "{name} さんが抜けました",
+   "en": "{name} left"
+  },
+  "chat.sendFailed": {
+   "ja": "送信できませんでした · 再送",
+   "en": "Not sent · Retry"
+  },
+  "chat.slowDown": {
+   "ja": "少し待ってから送ってください",
+   "en": "Please wait a moment before sending"
+  },
+  "chat.to": {
+   "ja": "全員へ",
+   "en": "To everyone"
+  },
+  "chat.travelled": {
+   "ja": "{name} さんが{dimension}へ移動しました",
+   "en": "{name} went to {dimension}"
+  },
+  "chest.deposit": {
+   "ja": "同じ物をしまう",
+   "en": "Deposit Matching"
+  },
+  "chest.depositDesc": {
+   "ja": "チェストにある種類だけ、持ち物から移します",
+   "en": "Moves only items already in the chest"
+  },
+  "chest.ender.desc": {
+   "ja": "中身はあなた専用です。どのエンダーチェストから開いても同じ中身が出ます。",
+   "en": "Only you can see this. Every ender chest opens the same contents."
+  },
+  "chest.ender.title": {
+   "ja": "エンダーチェスト",
+   "en": "Ender Chest"
+  },
+  "chest.shulker.desc": {
+   "ja": "壊しても中身ごと持ち運べます。中にシュルカーボックスは入れられません。",
+   "en": "Keeps its contents when broken. Can't hold other shulker boxes."
+  },
+  "chest.shulker.title": {
+   "ja": "シュルカーボックス",
+   "en": "Shulker Box"
+  },
+  "chest.sort": {
+   "ja": "整理する",
+   "en": "Sort"
+  },
+  "chest.sortDesc": {
+   "ja": "種類、数の順に並べ替えます",
+   "en": "Sorts by type, then count"
+  },
+  "chest.takeAll": {
+   "ja": "すべて取り出す",
+   "en": "Take All"
+  },
+  "chest.title": {
+   "ja": "チェスト",
+   "en": "Chest"
+  },
+  "chest.titleLarge": {
+   "ja": "大きなチェスト",
+   "en": "Large Chest"
+  },
+  "chest.used": {
+   "ja": "{used} / {total} 使用",
+   "en": "{used} / {total} used"
+  },
+  "common.back": {
+   "ja": "戻る",
+   "en": "Back"
+  },
+  "common.cancel": {
+   "ja": "キャンセル",
+   "en": "Cancel"
+  },
+  "common.close": {
+   "ja": "閉じる",
+   "en": "Close"
+  },
+  "common.coords": {
+   "ja": "X {x} · Y {y} · Z {z}",
+   "en": "X {x} · Y {y} · Z {z}"
+  },
+  "common.copied": {
+   "ja": "コピーしました",
+   "en": "Copied"
+  },
+  "common.copy": {
+   "ja": "コピー",
+   "en": "Copy"
+  },
+  "common.copyCoords": {
+   "ja": "座標をコピー",
+   "en": "Copy Coordinates"
+  },
+  "common.dayTime": {
+   "ja": "{day}日目 {time}",
+   "en": "Day {day}, {time}"
+  },
+  "common.details": {
+   "ja": "くわしく",
+   "en": "Details"
+  },
+  "common.diffEasy": {
+   "ja": "イージー",
+   "en": "Easy"
+  },
+  "common.diffHard": {
+   "ja": "ハード",
+   "en": "Hard"
+  },
+  "common.diffNormal": {
+   "ja": "ノーマル",
+   "en": "Normal"
+  },
+  "common.diffPeaceful": {
+   "ja": "ピース",
+   "en": "Peaceful"
+  },
+  "common.dimEnd": {
+   "ja": "エンド",
+   "en": "the End"
+  },
+  "common.dimNether": {
+   "ja": "ネザー",
+   "en": "the Nether"
+  },
+  "common.dimOverworld": {
+   "ja": "元の世界",
+   "en": "the Overworld"
+  },
+  "common.dirFront": {
+   "ja": "·",
+   "en": "·"
+  },
+  "common.dirLeft": {
+   "ja": "◂",
+   "en": "◂"
+  },
+  "common.dirRight": {
+   "ja": "▸",
+   "en": "▸"
+  },
+  "common.emptySlot": {
+   "ja": "空きスロット",
+   "en": "Empty slot"
+  },
+  "common.keyHintEsc": {
+   "ja": "Esc 戻る · Tab 項目を移動",
+   "en": "Esc Back · Tab Next item"
+  },
+  "common.loading": {
+   "ja": "読み込んでいます…",
+   "en": "Loading…"
+  },
+  "common.modeCreative": {
+   "ja": "クリエイティブ",
+   "en": "Creative"
+  },
+  "common.modeSurvival": {
+   "ja": "サバイバル",
+   "en": "Survival"
+  },
+  "common.noResults": {
+   "ja": "見つかりません",
+   "en": "No results"
+  },
+  "common.off": {
+   "ja": "オフ",
+   "en": "Off"
+  },
+  "common.ok": {
+   "ja": "OK",
+   "en": "OK"
+  },
+  "common.on": {
+   "ja": "オン",
+   "en": "On"
+  },
+  "common.pressKey": {
+   "ja": "キーを押す…",
+   "en": "Press a key…"
+  },
+  "common.resetTab": {
+   "ja": "このタブを初期設定に戻す",
+   "en": "Reset This Tab"
+  },
+  "common.retry": {
+   "ja": "もう一度試す",
+   "en": "Try Again"
+  },
+  "common.saveFailed": {
+   "ja": "保存できませんでした",
+   "en": "Couldn't save"
+  },
+  "common.saved": {
+   "ja": "✓ 保存済み",
+   "en": "✓ Saved"
+  },
+  "common.search": {
+   "ja": "検索",
+   "en": "Search"
+  },
+  "common.slot": {
+   "ja": "{name} {count}個",
+   "en": "{name}, {count}"
+  },
+  "common.technicalDetails": {
+   "ja": "技術的な詳細",
+   "en": "Technical details"
+  },
+  "common.toTitle": {
+   "ja": "タイトルへ",
+   "en": "Back to Title"
+  },
+  "create.advanced": {
+   "ja": "詳細設定（シード・ワールドタイプ・ボーナスチェスト）",
+   "en": "More options (seed, world type, bonus chest)"
+  },
+  "create.bonusChest": {
+   "ja": "ボーナスチェスト",
+   "en": "Bonus chest"
+  },
+  "create.bonusChestDesc": {
+   "ja": "最初の場所の近くに、道具と食べ物の入ったチェストを置きます",
+   "en": "Places a chest with tools and food near the start"
+  },
+  "create.cancel": {
+   "ja": "キャンセル",
+   "en": "Cancel"
+  },
+  "create.diff.creativeNote": {
+   "ja": "クリエイティブでは敵は襲ってきません",
+   "en": "Mobs won't attack in Creative"
+  },
+  "create.diff.easy": {
+   "ja": "イージー: 敵のダメージが少なく、出現数も少なめです。",
+   "en": "Easy: mobs deal less damage and appear less often."
+  },
+  "create.diff.hard": {
+   "ja": "ハード: 敵のダメージ{hardMul}倍。空腹で体力が尽きることがあります。",
+   "en": "Hard: {hardMul}× mob damage. Hunger can be fatal."
+  },
+  "create.diff.normal": {
+   "ja": "ノーマル: 最初の夜は開始から約{firstNightMin}分後。日没{warnSecs}秒前に警告します。",
+   "en": "Normal: first night in about {firstNightMin} minutes. You'll be warned {warnSecs} s before dusk."
+  },
+  "create.diff.peaceful": {
+   "ja": "ピース: 敵は出ず、空腹で体力は減りません。",
+   "en": "Peaceful: no hostile mobs, no hunger damage."
+  },
+  "create.difficulty": {
+   "ja": "難易度",
+   "en": "Difficulty"
+  },
+  "create.mode": {
+   "ja": "ゲームモード",
+   "en": "Game mode"
+  },
+  "create.mode.creative": {
+   "ja": "クリエイティブ",
+   "en": "Creative"
+  },
+  "create.mode.creativeDesc": {
+   "ja": "すべてのブロックを無制限に使える。敵は襲わない",
+   "en": "Unlimited blocks. Mobs won't attack"
+  },
+  "create.mode.survival": {
+   "ja": "サバイバル",
+   "en": "Survival"
+  },
+  "create.mode.survivalDesc": {
+   "ja": "資源を集め、空腹と夜の敵に備える",
+   "en": "Gather resources, stay fed, survive the night"
+  },
+  "create.name": {
+   "ja": "ワールド名",
+   "en": "World name"
+  },
+  "create.nameDefault": {
+   "ja": "新しいワールド",
+   "en": "New World"
+  },
+  "create.nameDefaultN": {
+   "ja": "新しいワールド ({n})",
+   "en": "New World ({n})"
+  },
+  "create.nameEmpty": {
+   "ja": "ワールド名を入れてください",
+   "en": "Enter a world name"
+  },
+  "create.nameTooLong": {
+   "ja": "32 文字までです",
+   "en": "Up to 32 characters"
+  },
+  "create.seed": {
+   "ja": "シード",
+   "en": "Seed"
+  },
+  "create.seedHint": {
+   "ja": "空欄でランダム",
+   "en": "Blank for random"
+  },
+  "create.submit": {
+   "ja": "ワールドを作成",
+   "en": "Create World"
+  },
+  "create.title": {
+   "ja": "新しいワールド",
+   "en": "New World"
+  },
+  "create.worldType": {
+   "ja": "ワールドタイプ",
+   "en": "World type"
+  },
+  "create.worldType.default": {
+   "ja": "標準",
+   "en": "Default"
+  },
+  "create.worldType.flat": {
+   "ja": "平坦",
+   "en": "Flat"
+  },
+  "creative.legend": {
+   "ja": "クリックで 1 つ · Shift+クリックで 64 個 · ホットバーへドラッグ",
+   "en": "Click for one · Shift-click for 64 · Drag to hotbar"
+  },
+  "creative.search": {
+   "ja": "名前で探す（ひらがな・カタカナ・英語）",
+   "en": "Search (kana or English)"
+  },
+  "creative.tab.all": {
+   "ja": "すべて",
+   "en": "All"
+  },
+  "creative.tab.building": {
+   "ja": "建築",
+   "en": "Building"
+  },
+  "creative.tab.colored": {
+   "ja": "色つき",
+   "en": "Colored"
+  },
+  "creative.tab.food": {
+   "ja": "食べ物",
+   "en": "Food"
+  },
+  "creative.tab.functional": {
+   "ja": "機能",
+   "en": "Functional"
+  },
+  "creative.tab.natural": {
+   "ja": "自然",
+   "en": "Natural"
+  },
+  "creative.tab.redstone": {
+   "ja": "レッドストーン",
+   "en": "Redstone"
+  },
+  "creative.tab.tools": {
+   "ja": "道具",
+   "en": "Tools"
+  },
+  "creative.title": {
+   "ja": "すべてのアイテム",
+   "en": "All Items"
+  },
+  "creative.trash": {
+   "ja": "ゴミ箱（置くと消えます）",
+   "en": "Trash (deletes items)"
+  },
+  "credits.hosting": {
+   "ja": "このゲームは GitHub Pages で配信しています。このゲームはプレイの記録を外部に送りません。ワールドと設定はこのブラウザの中だけに保存されます。",
+   "en": "This game is served by GitHub Pages. The game sends no play data anywhere; worlds and settings are stored only in this browser."
+  },
+  "credits.music": {
+   "ja": "音楽: {title} — {composer}（{license}）",
+   "en": "Music: {title} — {composer} ({license})"
+  },
+  "credits.sounds": {
+   "ja": "効果音・環境音: {n} 個のファイル（出典とライセンスの一覧）",
+   "en": "Sound effects and ambience: {n} files (sources and licenses)"
+  },
+  "credits.title": {
+   "ja": "スタッフとライセンス",
+   "en": "Credits & Licenses"
+  },
+  "death.cause.drown": {
+   "ja": "おぼれました",
+   "en": "Drowned"
+  },
+  "death.cause.explosion": {
+   "ja": "爆発に巻き込まれました",
+   "en": "Caught in an explosion"
+  },
+  "death.cause.fall": {
+   "ja": "高いところから落ちました（{h}ブロック）",
+   "en": "Fell from a high place ({h} blocks)"
+  },
+  "death.cause.fire": {
+   "ja": "焼けてしまいました",
+   "en": "Burned"
+  },
+  "death.cause.lava": {
+   "ja": "溶岩に落ちました（持ち物は燃えて消えた可能性があります）",
+   "en": "Fell into lava (items may have burned)"
+  },
+  "death.cause.mob": {
+   "ja": "{mob}に倒されました",
+   "en": "Killed by {mob}"
+  },
+  "death.cause.player": {
+   "ja": "{name} さんに倒されました",
+   "en": "Killed by {name}"
+  },
+  "death.cause.starve": {
+   "ja": "空腹で力尽きました",
+   "en": "Starved"
+  },
+  "death.cause.void": {
+   "ja": "世界の外へ落ちました（持ち物は回収できません）",
+   "en": "Fell out of the world (items can't be recovered)"
+  },
+  "death.expiry": {
+   "ja": "消えるまで {mss} · 失った経験値 レベル {lv}",
+   "en": "Despawns in {mss} · Lost {lv} levels"
+  },
+  "death.items": {
+   "ja": "持ち物（{n}個・{k}種類）はその場に落ちています",
+   "en": "Your items ({n} items, {k} kinds) were dropped there"
+  },
+  "death.markerNote": {
+   "ja": "リスポーン後、画面上部に倒れた場所の方向と距離が表示されます。",
+   "en": "After respawning, the direction and distance to where you fell appear at the top."
+  },
+  "death.respawn": {
+   "ja": "リスポーン",
+   "en": "Respawn"
+  },
+  "death.respawnIn": {
+   "ja": "リスポーン（{s}）",
+   "en": "Respawn ({s})"
+  },
+  "death.saveQuit": {
+   "ja": "保存してタイトルへ",
+   "en": "Save and Quit to Title"
+  },
+  "death.title": {
+   "ja": "力尽きました",
+   "en": "You died"
+  },
+  "death.where": {
+   "ja": "倒れた場所 {coords}",
+   "en": "Where you fell: {coords}"
+  },
+  "dispenser.fired": {
+   "ja": "信号を受けた — 1 個を撃ちました（{name}）",
+   "en": "Powered — dispensed one {name}"
+  },
+  "dispenser.idle": {
+   "ja": "待機中",
+   "en": "Waiting"
+  },
+  "dispenser.rule": {
+   "ja": "信号ごとに 1 つを前に出します。矢は撃ち、水と溶岩のバケツは置き、ほかは落とします。どの枠から出るかは決まっていません。",
+   "en": "Dispenses one item per signal. Shoots arrows, places water and lava, drops anything else. The slot is random."
+  },
+  "dispenser.title": {
+   "ja": "ディスペンサー",
+   "en": "Dispenser"
+  },
+  "enchant.cost": {
+   "ja": "ラピス {a} · レベル {b} を消費（必要レベル {c}）",
+   "en": "Costs {a} lapis · {b} levels (requires level {c})"
+  },
+  "enchant.item": {
+   "ja": "エンチャントする物",
+   "en": "Item"
+  },
+  "enchant.lapis": {
+   "ja": "ラピスラズリ",
+   "en": "Lapis lazuli"
+  },
+  "enchant.level": {
+   "ja": "あなたのレベル {n}",
+   "en": "Your level: {n}"
+  },
+  "enchant.noLapis": {
+   "ja": "ラピスラズリが足りません",
+   "en": "Not enough lapis lazuli"
+  },
+  "enchant.noLevel": {
+   "ja": "レベルが足りません（必要 {c} / 現在 {n}）",
+   "en": "Level too low (need {c}, have {n})"
+  },
+  "enchant.notEnchantable": {
+   "ja": "エンチャントできない物です",
+   "en": "This can't be enchanted"
+  },
+  "enchant.option": {
+   "ja": "{effect} …ほか",
+   "en": "{effect} … and more"
+  },
+  "enchant.shelves": {
+   "ja": "周りの本棚 {n} / 15",
+   "en": "Bookshelves nearby {n} / 15"
+  },
+  "enchant.shelvesHint": {
+   "ja": "本棚は台から 1 ブロック空けて置くと数えられます",
+   "en": "Bookshelves count when placed one block away from the table"
+  },
+  "enchant.title": {
+   "ja": "エンチャント台",
+   "en": "Enchanting Table"
+  },
+  "ending.credits": {
+   "ja": "スタッフとライセンス",
+   "en": "Credits & Licenses"
+  },
+  "ending.heading": {
+   "ja": "竜を倒しました",
+   "en": "The dragon has fallen"
+  },
+  "ending.p1": {
+   "ja": "竜は倒れ、エンドに静けさが戻った。",
+   "en": "The dragon is gone, and the End is quiet again."
+  },
+  "ending.p2": {
+   "ja": "最初の夜を覚えているだろうか。",
+   "en": "Do you remember your first night?"
+  },
+  "ending.p3": {
+   "ja": "原木を三つ握りしめて、暗くなっていく空を見上げていた。",
+   "en": "Three logs in your hands, watching the sky grow dark."
+  },
+  "ending.p4": {
+   "ja": "あれから {days} 日。",
+   "en": "That was {days} days ago."
+  },
+  "ending.p4.one": {
+   "ja": "あれから 1 日。",
+   "en": "That was 1 day ago."
+  },
+  "ending.p5": {
+   "ja": "あなたは山を削り、川を越え、炎の国への門をくぐった。",
+   "en": "Since then you have carved through mountains, crossed rivers, and stepped through a gate into a land of fire."
+  },
+  "ending.p6": {
+   "ja": "この大地は、あなたが積んだブロックの数だけ、あなたの形をしている。",
+   "en": "This land has taken your shape, one block at a time."
+  },
+  "ending.p7": {
+   "ja": "帰ったら、何を作ろう。",
+   "en": "What will you build when you get home?"
+  },
+  "ending.p8": {
+   "ja": "大地はまだ、歩いていける限り続いている。",
+   "en": "The land goes on, as far as you can walk."
+  },
+  "ending.return": {
+   "ja": "元の世界へ戻る",
+   "en": "Return to the Overworld"
+  },
+  "ending.stats": {
+   "ja": "プレイ時間 {time} · {days} 日 · 掘ったブロック {mined} · 倒れた回数 {deaths}",
+   "en": "Played {time} · {days} days · {mined} blocks mined · {deaths} deaths"
+  },
+  "error.contextLost": {
+   "ja": "画面を復元しています…",
+   "en": "Restoring the display…"
+  },
+  "error.crash.body": {
+   "ja": "最後の自動保存（{time}）までのデータは残っています。もう一度開くと、そこから再開できます。",
+   "en": "Everything up to the last autosave ({time}) is kept. Open the world again to continue from there."
+  },
+  "error.crash.copy": {
+   "ja": "詳細をコピー",
+   "en": "Copy Details"
+  },
+  "error.crash.title": {
+   "ja": "問題が起きたため、ゲームを止めました",
+   "en": "The game stopped because of a problem"
+  },
+  "error.framed": {
+   "ja": "このページは直接開いてください（ほかのサイトの中では遊べません）",
+   "en": "Please open this page directly (it can't be played inside another site)"
+  },
+  "error.framedLink": {
+   "ja": "新しいタブで開く",
+   "en": "Open in a New Tab"
+  },
+  "error.notFound.link": {
+   "ja": "ゲームのページへ",
+   "en": "Go to the game"
+  },
+  "error.notFound.title": {
+   "ja": "ページが見つかりません",
+   "en": "Page not found"
+  },
+  "error.outdated.body": {
+   "ja": "保存データはそのまま使えます。",
+   "en": "Your saves will keep working."
+  },
+  "error.outdated.later": {
+   "ja": "あとで",
+   "en": "Later"
+  },
+  "error.outdated.title": {
+   "ja": "新しい版があります",
+   "en": "A new version is available"
+  },
+  "error.outdated.update": {
+   "ja": "今すぐ更新",
+   "en": "Update Now"
+  },
+  "error.portrait": {
+   "ja": "横向きにしてください",
+   "en": "Please rotate to landscape"
+  },
+  "error.software": {
+   "ja": "ソフトウェア描画で動いています。重いときは 設定 › 画面 で描画距離を下げてください。",
+   "en": "Running with software rendering. If it's slow, lower the render distance in Settings › Video."
+  },
+  "error.storage.badge": {
+   "ja": "保存されません",
+   "en": "Not saving"
+  },
+  "error.storage.body": {
+   "ja": "このタブを閉じると進行が消えます。プライベートブラウズを使っているか、ブラウザの設定でサイトの保存が止められています。",
+   "en": "Progress will be lost when you close this tab. You may be in private browsing, or site storage is blocked in your browser settings."
+  },
+  "error.storage.playAnyway": {
+   "ja": "保存なしで遊ぶ",
+   "en": "Play Without Saving"
+  },
+  "error.storage.title": {
+   "ja": "ワールドを保存できない状態です",
+   "en": "Worlds can't be saved right now"
+  },
+  "error.updated.action": {
+   "ja": "保存して読み込み直す",
+   "en": "Save and Reload"
+  },
+  "error.updated.body": {
+   "ja": "続けるには読み込み直す必要があります。保存してから読み込み直します。",
+   "en": "You need to reload to continue. Your world will be saved first."
+  },
+  "error.updated.title": {
+   "ja": "新しい版に入れ替わりました",
+   "en": "The game was updated"
+  },
+  "error.webgl.fix1": {
+   "ja": "ブラウザを最新の版に更新する",
+   "en": "Update your browser to the latest version"
+  },
+  "error.webgl.fix2": {
+   "ja": "ブラウザの設定で「ハードウェアアクセラレーション」をオンにする",
+   "en": "Turn on hardware acceleration in your browser settings"
+  },
+  "error.webgl.fix3": {
+   "ja": "Chrome・Edge・Firefox・Safari の最新版で開く",
+   "en": "Open in the latest Chrome, Edge, Firefox, or Safari"
+  },
+  "error.webgl.title": {
+   "ja": "このブラウザでは3D表示ができません",
+   "en": "This browser can't show 3D graphics"
+  },
+  "f3.baby": {
+   "ja": "子ども · 大人まで {mss}",
+   "en": "Baby · grows up in {mss}"
+  },
+  "f3.biome": {
+   "ja": "バイオーム {biome} · 明るさ 空 {sky} · ブロック {block}",
+   "en": "Biome {biome} · light sky {sky} · block {block}"
+  },
+  "f3.chunk": {
+   "ja": "チャンク {cx} {cz}（内 {lx} {ly} {lz}）",
+   "en": "Chunk {cx} {cz} (in {lx} {ly} {lz})"
+  },
+  "f3.chunks": {
+   "ja": "チャンク 描画 {drawn} · 待ち {pending} · メッシュ待ち {mesh}",
+   "en": "Chunks drawn {drawn} · pending {pending} · meshing {mesh}"
+  },
+  "f3.difficulty": {
+   "ja": "難易度 {d} · 地域 {local}",
+   "en": "Difficulty {d} · local {local}"
+  },
+  "f3.drops.no": {
+   "ja": "落ちない（{tool}以上が必要）",
+   "en": "no drop ({tool} or better needed)"
+  },
+  "f3.drops.yes": {
+   "ja": "落ちる",
+   "en": "drops"
+  },
+  "f3.entities": {
+   "ja": "実体 敵 {h}/{cap} · 動物 {p} · 粒子 {particles}",
+   "en": "Entities hostile {h}/{cap} · passive {p} · particles {particles}"
+  },
+  "f3.facing": {
+   "ja": "向き {dir}（ヨー {yaw} · ピッチ {pitch}）",
+   "en": "Facing {dir} (yaw {yaw} · pitch {pitch})"
+  },
+  "f3.fps": {
+   "ja": "{fps} fps（余力 {headroom}）· p99 {p99} ms · 目標 {target} fps",
+   "en": "{fps} fps (headroom {headroom}) · p99 {p99} ms · target {target} fps"
+  },
+  "f3.heap": {
+   "ja": "ヒープ {now} MB（開始時の {ratio} 倍）",
+   "en": "Heap {now} MB ({ratio}× start)"
+  },
+  "f3.input": {
+   "ja": "入力 {device} · ポインタ {pointer}",
+   "en": "Input {device} · pointer {pointer}"
+  },
+  "f3.keys": {
+   "ja": "F3+G チャンク境界 · F3+B 当たり判定 · F2 スクリーンショット",
+   "en": "F3+G chunk borders · F3+B hitboxes · F2 screenshot"
+  },
+  "f3.mining": {
+   "ja": "採掘 段階 {stage}/10 · {secs} 秒 · {drops}",
+   "en": "Mining stage {stage}/10 · {secs} s · {drops}"
+  },
+  "f3.pos": {
+   "ja": "座標 {coords}",
+   "en": "XYZ {coords}"
+  },
+  "f3.renderer": {
+   "ja": "描画 {renderer}",
+   "en": "Renderer {renderer}"
+  },
+  "f3.save": {
+   "ja": "保存 最終 {time} · 次 {next} · 未保存 {dirty} チャンク",
+   "en": "Save last {time} · next {next} · {dirty} unsaved chunks"
+  },
+  "f3.screen": {
+   "ja": "画面 {w}×{h} · 倍率 {scale}",
+   "en": "Screen {w}×{h} · scale {scale}"
+  },
+  "f3.session": {
+   "ja": "セッション {state} · ワールド #{n} · UI {overlay}",
+   "en": "Session {state} · world #{n} · UI {overlay}"
+  },
+  "f3.stages": {
+   "ja": "stage（60 フレーム平均）",
+   "en": "Stages (60-frame avg)"
+  },
+  "f3.target": {
+   "ja": "対象 {coords} {name}（{id}）",
+   "en": "Target {coords} {name} ({id})"
+  },
+  "f3.time": {
+   "ja": "{day}日目 {time}（tick {tick}）",
+   "en": "Day {day} {time} (tick {tick})"
+  },
+  "f3.version": {
+   "ja": "版 {version}（{build}）",
+   "en": "{version} ({build})"
+  },
+  "f3.woolNone": {
+   "ja": "毛: なし",
+   "en": "Wool: none"
+  },
+  "furnace.fuel": {
+   "ja": "燃料",
+   "en": "Fuel"
+  },
+  "furnace.fuelGuide": {
+   "ja": "原木 1 = {logItems} 個分 · 石炭 1 = {coalItems} 個分",
+   "en": "1 log = {logItems} items · 1 coal = {coalItems} items"
+  },
+  "furnace.fuelLeft": {
+   "ja": "あと {n} 個分",
+   "en": "{n} more items"
+  },
+  "furnace.goalEat": {
+   "ja": "焼いた牛肉を食べる — ホットバーで選び、右ボタンを押し続けると食べられます（満腹度 +{n}）",
+   "en": "Eat the cooked beef — select it on the hotbar and hold the right button (hunger +{n})"
+  },
+  "furnace.input": {
+   "ja": "焼くもの",
+   "en": "Input"
+  },
+  "furnace.keepsGoing": {
+   "ja": "閉じても焼き続けます",
+   "en": "Keeps cooking when closed"
+  },
+  "furnace.noFuel": {
+   "ja": "燃料がありません",
+   "en": "Out of fuel"
+  },
+  "furnace.output": {
+   "ja": "できあがり",
+   "en": "Output"
+  },
+  "furnace.timeLeft": {
+   "ja": "残り {secs} 秒",
+   "en": "{secs} s left"
+  },
+  "furnace.title": {
+   "ja": "かまど",
+   "en": "Furnace"
+  },
+  "goal.1": {
+   "ja": "木のツルハシを作る",
+   "en": "Make a wooden pickaxe"
+  },
+  "goal.1.1": {
+   "ja": "原木を集める {n}/3",
+   "en": "Collect logs {n}/3"
+  },
+  "goal.1.2": {
+   "ja": "板材を作る",
+   "en": "Make planks"
+  },
+  "goal.1.3": {
+   "ja": "作業台を作る",
+   "en": "Make a crafting table"
+  },
+  "goal.1.4": {
+   "ja": "作業台を置いて右クリックで開く",
+   "en": "Place it and right-click to open"
+  },
+  "goal.1.5": {
+   "ja": "棒とツルハシを作る",
+   "en": "Make sticks and a pickaxe"
+  },
+  "goal.1.hint.1": {
+   "ja": "木を長押し",
+   "en": "Hold on a tree"
+  },
+  "goal.1.hint.2": {
+   "ja": "E で持ち物を開く",
+   "en": "Press E for inventory"
+  },
+  "goal.1.hint.3": {
+   "ja": "板材 4 枚",
+   "en": "4 planks"
+  },
+  "goal.1.hint.4": {
+   "ja": "地面を見て右クリックで置く",
+   "en": "Look at the ground and right-click"
+  },
+  "goal.1.hint.5": {
+   "ja": "レシピ帳で選ぶ",
+   "en": "Pick it in the recipe book"
+  },
+  "goal.10": {
+   "ja": "要塞とエンドポータル",
+   "en": "The stronghold"
+  },
+  "goal.10.1": {
+   "ja": "エンダーアイを投げて方向を見る",
+   "en": "Throw an eye to find the way"
+  },
+  "goal.10.2": {
+   "ja": "要塞を見つける",
+   "en": "Find the stronghold"
+  },
+  "goal.10.3": {
+   "ja": "枠にアイをはめる {n}/12",
+   "en": "Fill the frame {n}/12"
+  },
+  "goal.10.4": {
+   "ja": "ポータルに入る",
+   "en": "Enter the portal"
+  },
+  "goal.11": {
+   "ja": "竜を倒す",
+   "en": "Defeat the dragon"
+  },
+  "goal.11.1": {
+   "ja": "塔の上のクリスタルを壊す {n}/{total}",
+   "en": "Destroy the crystals {n}/{total}"
+  },
+  "goal.11.2": {
+   "ja": "竜を倒す",
+   "en": "Defeat the dragon"
+  },
+  "goal.11.3": {
+   "ja": "帰りの門に入る",
+   "en": "Enter the exit portal"
+  },
+  "goal.2": {
+   "ja": "石の道具をそろえる",
+   "en": "Get stone tools"
+  },
+  "goal.2.1": {
+   "ja": "丸石を集める {n}/3",
+   "en": "Collect cobblestone {n}/3"
+  },
+  "goal.2.2": {
+   "ja": "石のツルハシを作る",
+   "en": "Make a stone pickaxe"
+  },
+  "goal.2.3": {
+   "ja": "石の剣を作る",
+   "en": "Make a stone sword"
+  },
+  "goal.2.4": {
+   "ja": "かまどを作る",
+   "en": "Make a furnace"
+  },
+  "goal.3": {
+   "ja": "食べ物を手に入れる",
+   "en": "Find food"
+  },
+  "goal.3.1": {
+   "ja": "動物を見つける",
+   "en": "Find an animal"
+  },
+  "goal.3.2": {
+   "ja": "生肉を手に入れる",
+   "en": "Get raw meat"
+  },
+  "goal.3.3": {
+   "ja": "かまどで焼く",
+   "en": "Cook it in a furnace"
+  },
+  "goal.3.4": {
+   "ja": "食べる（右ボタンを押し続ける）",
+   "en": "Eat it (hold the right button)"
+  },
+  "goal.4": {
+   "ja": "最初の夜を越す",
+   "en": "Survive the first night"
+  },
+  "goal.4.1": {
+   "ja": "たいまつを作る",
+   "en": "Make torches"
+  },
+  "goal.4.2": {
+   "ja": "壁と屋根で囲うか、ベッドを作る",
+   "en": "Build a shelter or a bed"
+  },
+  "goal.4.3": {
+   "ja": "朝を迎える",
+   "en": "Make it to morning"
+  },
+  "goal.5": {
+   "ja": "鉄を手に入れる",
+   "en": "Get iron"
+  },
+  "goal.5.1": {
+   "ja": "鉄鉱石を掘る",
+   "en": "Mine iron ore"
+  },
+  "goal.5.2": {
+   "ja": "かまどで焼く",
+   "en": "Smelt it"
+  },
+  "goal.5.3": {
+   "ja": "鉄のツルハシを作る",
+   "en": "Make an iron pickaxe"
+  },
+  "goal.5.4": {
+   "ja": "バケツを作る",
+   "en": "Make a bucket"
+  },
+  "goal.6": {
+   "ja": "ダイヤと黒曜石",
+   "en": "Diamonds and obsidian"
+  },
+  "goal.6.1": {
+   "ja": "ダイヤを集める {n}/3",
+   "en": "Collect diamonds {n}/3"
+  },
+  "goal.6.2": {
+   "ja": "ダイヤのツルハシを作る",
+   "en": "Make a diamond pickaxe"
+  },
+  "goal.6.3": {
+   "ja": "黒曜石を集める {n}/10",
+   "en": "Collect obsidian {n}/10"
+  },
+  "goal.7": {
+   "ja": "ネザーへ",
+   "en": "Into the Nether"
+  },
+  "goal.7.1": {
+   "ja": "黒曜石で門の枠を作る",
+   "en": "Build a portal frame"
+  },
+  "goal.7.2": {
+   "ja": "火打石と打ち金で火をつける",
+   "en": "Light it with flint and steel"
+  },
+  "goal.7.3": {
+   "ja": "門に入る",
+   "en": "Step through"
+  },
+  "goal.8": {
+   "ja": "ブレイズロッド",
+   "en": "Blaze rods"
+  },
+  "goal.8.1": {
+   "ja": "ネザー要塞を見つける",
+   "en": "Find a Nether fortress"
+  },
+  "goal.8.2": {
+   "ja": "ブレイズを倒す",
+   "en": "Defeat a blaze"
+  },
+  "goal.8.3": {
+   "ja": "ブレイズロッドを集める {n}/6",
+   "en": "Collect blaze rods {n}/6"
+  },
+  "goal.9": {
+   "ja": "エンダーアイ",
+   "en": "Eyes of ender"
+  },
+  "goal.9.1": {
+   "ja": "エンダーパールを集める {n}/12",
+   "en": "Collect ender pearls {n}/12"
+  },
+  "goal.9.2": {
+   "ja": "ブレイズパウダーを作る",
+   "en": "Make blaze powder"
+  },
+  "goal.9.3": {
+   "ja": "エンダーアイを作る {n}/12",
+   "en": "Make eyes of ender {n}/12"
+  },
+  "goal.bonusDone": {
+   "ja": "ボーナスチェストで済み",
+   "en": "Done with the bonus chest"
+  },
+  "held.clock.dawn": {
+   "ja": "明け方",
+   "en": "Dawn"
+  },
+  "held.clock.day": {
+   "ja": "昼",
+   "en": "Day"
+  },
+  "held.clock.dusk": {
+   "ja": "夕方",
+   "en": "Dusk"
+  },
+  "held.clock.night": {
+   "ja": "夜",
+   "en": "Night"
+  },
+  "held.clockLabel": {
+   "ja": "時計: {phase}",
+   "en": "Clock: {phase}"
+  },
+  "held.compassLabel": {
+   "ja": "初期地点は{dir}",
+   "en": "World spawn is to the {dir}"
+  },
+  "held.compassSpinning": {
+   "ja": "コンパスが回り続けています",
+   "en": "The compass is spinning"
+  },
+  "held.dir.back": {
+   "ja": "後ろ",
+   "en": "behind"
+  },
+  "held.dir.e": {
+   "ja": "東",
+   "en": "east"
+  },
+  "held.dir.front": {
+   "ja": "前",
+   "en": "ahead"
+  },
+  "held.dir.left": {
+   "ja": "左",
+   "en": "left"
+  },
+  "held.dir.n": {
+   "ja": "北",
+   "en": "north"
+  },
+  "held.dir.ne": {
+   "ja": "北東",
+   "en": "northeast"
+  },
+  "held.dir.nw": {
+   "ja": "北西",
+   "en": "northwest"
+  },
+  "held.dir.right": {
+   "ja": "右",
+   "en": "right"
+  },
+  "held.dir.s": {
+   "ja": "南",
+   "en": "south"
+  },
+  "held.dir.se": {
+   "ja": "南東",
+   "en": "southeast"
+  },
+  "held.dir.sw": {
+   "ja": "南西",
+   "en": "southwest"
+  },
+  "held.dir.w": {
+   "ja": "西",
+   "en": "west"
+  },
+  "held.mapLabel": {
+   "ja": "地図: 中央が現在地。北が上",
+   "en": "Map: you are at the center, north is up"
+  },
+  "help.animals": {
+   "ja": "好物を持つと動物が付いてきます。好物を 2 頭に与えると子どもが生まれます（親は {breedMin} 分待つ）",
+   "en": "Animals follow you when you hold their favorite food. Feed two to breed them (parents wait {breedMin} minutes)"
+  },
+  "help.firstNight.1": {
+   "ja": "木を長押しして原木を集める",
+   "en": "Collect logs by holding on a tree"
+  },
+  "help.firstNight.2": {
+   "ja": "板材と作業台を作る",
+   "en": "Make planks and a crafting table"
+  },
+  "help.firstNight.3": {
+   "ja": "木のツルハシで石を掘る",
+   "en": "Mine stone with a wooden pickaxe"
+  },
+  "help.firstNight.4": {
+   "ja": "石の道具とかまどを作る",
+   "en": "Make stone tools and a furnace"
+  },
+  "help.firstNight.5": {
+   "ja": "石炭か木炭でたいまつを作る",
+   "en": "Make torches from coal or charcoal"
+  },
+  "help.firstNight.6": {
+   "ja": "日没までに壁と屋根で囲う（日没 {warnSecs} 秒前に警告）",
+   "en": "Build walls and a roof before sunset (warning {warnSecs} s before)"
+  },
+  "help.iframes": {
+   "ja": "攻撃を受けた直後 {iframeSecs} 秒は、続けてダメージを受けません",
+   "en": "After taking a hit, you can't be hurt again for {iframeSecs} s"
+  },
+  "help.key.chat": {
+   "ja": "チャット",
+   "en": "Chat"
+  },
+  "help.key.drop": {
+   "ja": "捨てる",
+   "en": "Drop"
+  },
+  "help.key.hotbar": {
+   "ja": "ホットバー",
+   "en": "Hotbar"
+  },
+  "help.key.hud": {
+   "ja": "HUD を隠す",
+   "en": "Hide HUD"
+  },
+  "help.key.inventory": {
+   "ja": "持ち物",
+   "en": "Inventory"
+  },
+  "help.key.jump": {
+   "ja": "ジャンプ",
+   "en": "Jump"
+  },
+  "help.key.mine": {
+   "ja": "掘る・攻撃",
+   "en": "Mine & attack"
+  },
+  "help.key.move": {
+   "ja": "移動",
+   "en": "Move"
+  },
+  "help.key.pick": {
+   "ja": "ブロックを選ぶ",
+   "en": "Pick block"
+  },
+  "help.key.sneak": {
+   "ja": "しゃがむ",
+   "en": "Sneak"
+  },
+  "help.key.sprint": {
+   "ja": "走る",
+   "en": "Sprint"
+  },
+  "help.key.use": {
+   "ja": "置く・使う",
+   "en": "Place & use"
+  },
+  "help.key.view": {
+   "ja": "視点切替",
+   "en": "Change view"
+  },
+  "help.netherEnd": {
+   "ja": "黒曜石で 4×5 の枠を作り、火をつけるとネザーへの門になります。エンドポータルはエンダーアイ 12 個で開きます",
+   "en": "Build a 4×5 obsidian frame and light it to make a Nether portal. The End portal opens with 12 eyes of ender"
+  },
+  "help.sleepRule": {
+   "ja": "ベッドで {sleepSecs} 秒眠ると朝になります",
+   "en": "Sleep {sleepSecs} seconds in a bed to skip the night"
+  },
+  "help.sprintRule": {
+   "ja": "走れるのは満腹度が {sprintMin} 以上のときだけです",
+   "en": "You can sprint only with {sprintMin}+ hunger"
+  },
+  "help.tab.animals": {
+   "ja": "動物",
+   "en": "Animals"
+  },
+  "help.tab.basics": {
+   "ja": "基本操作",
+   "en": "Basics"
+  },
+  "help.tab.crafting": {
+   "ja": "クラフト",
+   "en": "Crafting"
+  },
+  "help.tab.fighting": {
+   "ja": "戦う",
+   "en": "Fighting"
+  },
+  "help.tab.firstNight": {
+   "ja": "最初の夜まで",
+   "en": "First Night"
+  },
+  "help.tab.netherEnd": {
+   "ja": "ネザーとエンド",
+   "en": "Nether & End"
+  },
+  "help.title": {
+   "ja": "遊び方",
+   "en": "How to Play"
+  },
+  "hopper.active": {
+   "ja": "{target}へ送っています",
+   "en": "Sending to {target}"
+  },
+  "hopper.locked": {
+   "ja": "信号を受けています（止まっています）",
+   "en": "Receiving a signal (stopped)"
+  },
+  "hopper.rule": {
+   "ja": "1 個を {secs} 秒ごとに、向いている先へ送ります。真上のコンテナと落ちた物を吸い込みます。信号を受けている間は止まります。",
+   "en": "Moves one item every {secs} s toward where it points. Pulls from the container above and items on top. Stops while powered."
+  },
+  "hopper.title": {
+   "ja": "ホッパー",
+   "en": "Hopper"
+  },
+  "hud.air": {
+   "ja": "息 {air} / 10",
+   "en": "Air {air} / 10"
+  },
+  "hud.armor": {
+   "ja": "防具 {armor} / 20",
+   "en": "Armor {armor} / 20"
+  },
+  "hud.bossHealth": {
+   "ja": "{name}",
+   "en": "{name}"
+  },
+  "hud.deathMarker": {
+   "ja": "▲ 倒れた場所 {d}m",
+   "en": "▲ Where you fell {d} m"
+  },
+  "hud.dusk.body": {
+   "ja": "暗くなると敵が出ます。屋根と壁で囲うか、ベッドで眠りましょう。",
+   "en": "Mobs come out in the dark. Build walls and a roof, or sleep in a bed."
+  },
+  "hud.dusk.title": {
+   "ja": "日没まで {mss}",
+   "en": "Sunset in {mss}"
+  },
+  "hud.effectTime": {
+   "ja": "{name} {mss}",
+   "en": "{name} {mss}"
+  },
+  "hud.feedback.bow": {
+   "ja": "引き {t} / 1.0 秒",
+   "en": "Draw {t} / 1.0 s"
+  },
+  "hud.feedback.cooldown": {
+   "ja": "まだ繁殖できません（あと {mss}）",
+   "en": "Can't breed yet ({mss} left)"
+  },
+  "hud.feedback.hungerNoSprint": {
+   "ja": "おなかが空いて走れません（満腹度 {max} 以下）",
+   "en": "Too hungry to sprint (hunger {max} or lower)"
+  },
+  "hud.feedback.longMining": {
+   "ja": "{name} · 残り {secs} 秒",
+   "en": "{name} · {secs} s left"
+  },
+  "hud.feedback.noArrows": {
+   "ja": "矢がありません",
+   "en": "No arrows"
+  },
+  "hud.feedback.notFuel": {
+   "ja": "これは燃料になりません",
+   "en": "That isn't fuel"
+  },
+  "hud.feedback.notSmeltable": {
+   "ja": "これは焼けません",
+   "en": "That can't be smelted"
+  },
+  "hud.feedback.riding": {
+   "ja": "Shift で降りる",
+   "en": "Press Shift to get off"
+  },
+  "hud.feedback.shield": {
+   "ja": "構え中",
+   "en": "Blocking"
+  },
+  "hud.feedback.shieldDisabled": {
+   "ja": "盾が弾かれました — {secs} 秒使えません",
+   "en": "Shield knocked away — unusable for {secs} s"
+  },
+  "hud.feedback.takenByOther": {
+   "ja": "ほかの人が先に取りました",
+   "en": "Someone else took it first"
+  },
+  "hud.feedback.wrongTool": {
+   "ja": "この道具では手に入りません（{tool}以上が必要）",
+   "en": "This tool won't get it ({tool} or better needed)"
+  },
+  "hud.food": {
+   "ja": "満腹度 {food} / 20",
+   "en": "Hunger {food} / 20"
+  },
+  "hud.fps": {
+   "ja": "{fps} fps",
+   "en": "{fps} fps"
+  },
+  "hud.goal.done": {
+   "ja": "✓",
+   "en": "✓"
+  },
+  "hud.goal.heading": {
+   "ja": "次の目標",
+   "en": "Next goal"
+  },
+  "hud.goal.progress": {
+   "ja": "{n} / {total}",
+   "en": "{n} / {total}"
+  },
+  "hud.hint.help": {
+   "ja": "遊び方",
+   "en": "How to Play"
+  },
+  "hud.hint.inventory": {
+   "ja": "持ち物",
+   "en": "Inventory"
+  },
+  "hud.hint.pause": {
+   "ja": "一時停止",
+   "en": "Pause"
+  },
+  "hud.hp": {
+   "ja": "体力 {hp} / 20",
+   "en": "Health {hp} / 20"
+  },
+  "hud.hpAbsorb": {
+   "ja": "体力 {hp} / 20 · 衝撃吸収 {n}",
+   "en": "Health {hp} / 20 · Absorption {n}"
+  },
+  "hud.level": {
+   "ja": "レベル {level}",
+   "en": "Level {level}"
+  },
+  "hud.lowHealth": {
+   "ja": "体力が少なくなっています",
+   "en": "Your health is low"
+  },
+  "hud.notSaving": {
+   "ja": "保存されません",
+   "en": "Not saving"
+  },
+  "inv.armorSlot.chest": {
+   "ja": "胴",
+   "en": "Chest"
+  },
+  "inv.armorSlot.feet": {
+   "ja": "足",
+   "en": "Feet"
+  },
+  "inv.armorSlot.head": {
+   "ja": "頭",
+   "en": "Head"
+  },
+  "inv.armorSlot.legs": {
+   "ja": "脚",
+   "en": "Legs"
+  },
+  "inv.canMake": {
+   "ja": "今の持ち物で作れるもの",
+   "en": "What you can make now"
+  },
+  "inv.crafting": {
+   "ja": "クラフト",
+   "en": "Crafting"
+  },
+  "inv.descLegend": {
+   "ja": "クリックで 1 回分 · Shift+クリックで作れるだけ",
+   "en": "Click for one · Shift-click for as many as possible"
+  },
+  "inv.needsTable": {
+   "ja": "作業台で作れます（3×3）",
+   "en": "Needs a crafting table (3×3)"
+  },
+  "inv.nextGoal": {
+   "ja": "次の目標",
+   "en": "Next goal"
+  },
+  "inv.offhand": {
+   "ja": "オフハンド",
+   "en": "Off hand"
+  },
+  "inv.title": {
+   "ja": "持ち物",
+   "en": "Inventory"
+  },
+  "loading.cancel": {
+   "ja": "キャンセルしてタイトルへ",
+   "en": "Cancel and Return to Title"
+  },
+  "loading.chunks": {
+   "ja": "{done} / {total} チャンク",
+   "en": "{done} / {total} chunks"
+  },
+  "loading.clickToStart": {
+   "ja": "クリックして開始",
+   "en": "Click to Start"
+  },
+  "loading.clickToStartSub": {
+   "ja": "マウスで見回せるよう、カーソルを画面に固定します（Esc で解除）",
+   "en": "Locks the cursor so you can look around (Esc to release)"
+  },
+  "loading.connect": {
+   "ja": "サーバに接続",
+   "en": "Connecting to server"
+  },
+  "loading.failed": {
+   "ja": "ワールドを開けませんでした（{stage}）",
+   "en": "Couldn't open the world ({stage})"
+  },
+  "loading.generate": {
+   "ja": "周りの地形を生成",
+   "en": "Generating terrain"
+  },
+  "loading.mesh": {
+   "ja": "地形の形を組み立て",
+   "en": "Building terrain"
+  },
+  "loading.prepare": {
+   "ja": "ワールドを準備",
+   "en": "Preparing world"
+  },
+  "loading.prepareDetail": {
+   "ja": "保存データを確認しています",
+   "en": "Checking saved data"
+  },
+  "loading.receive": {
+   "ja": "ワールドを受信",
+   "en": "Receiving world"
+  },
+  "loading.render": {
+   "ja": "最初の景色を描画",
+   "en": "Drawing the first view"
+  },
+  "loading.slow": {
+   "ja": "時間がかかっています。描画距離を下げると速くなります",
+   "en": "This is taking a while. A lower render distance loads faster"
+  },
+  "loading.tip.1": {
+   "ja": "夜は敵が出ます。日が沈む前に壁と屋根を作りましょう。",
+   "en": "Mobs come out at night. Build walls and a roof before sunset."
+  },
+  "loading.tip.2": {
+   "ja": "石のツルハシがあれば鉄鉱石を掘れます。",
+   "en": "A stone pickaxe can mine iron ore."
+  },
+  "loading.tip.3": {
+   "ja": "かまどで生肉を焼くと、満腹度が多く回復します。",
+   "en": "Cook raw meat in a furnace to restore more hunger."
+  },
+  "loading.tip.4": {
+   "ja": "ベッドで眠るとリスポーン地点が変わります。",
+   "en": "Sleeping in a bed sets your respawn point."
+  },
+  "loading.tip.5": {
+   "ja": "F3 で座標や狙っているブロックの情報が見られます。",
+   "en": "Press F3 to see coordinates and the block you're looking at."
+  },
+  "loading.tip.6": {
+   "ja": "走れるのは満腹度が {sprintMin} 以上のときだけです。",
+   "en": "You can only sprint with at least {sprintMin} hunger."
+  },
+  "loading.tipFirst": {
+   "ja": "木を長押しして原木を集めましょう。原木 → 板材 → 作業台 → 木のツルハシ、の順に作れます。",
+   "en": "Hold the mouse on a tree to collect logs. Logs → planks → crafting table → wooden pickaxe."
+  },
+  "mp.address": {
+   "ja": "サーバのアドレス",
+   "en": "Server address"
+  },
+  "mp.addressHint": {
+   "ja": "例: play.example.net:25565",
+   "en": "e.g. play.example.net:25565"
+  },
+  "mp.displayName": {
+   "ja": "表示名",
+   "en": "Display name"
+  },
+  "mp.displayNameRule": {
+   "ja": "3〜16 文字",
+   "en": "3–16 characters"
+  },
+  "mp.fail.detail": {
+   "ja": "{tag} · protocol {protocol} · 試行 {n} 回目",
+   "en": "{tag} · protocol {protocol} · attempt {n}"
+  },
+  "mp.fail.full": {
+   "ja": "満員です（{n}/{max}）。",
+   "en": "The server is full ({n}/{max})."
+  },
+  "mp.fail.insecure": {
+   "ja": "このページからは暗号化されていない接続（ws://）を使えません。",
+   "en": "This page can't use unencrypted connections (ws://)."
+  },
+  "mp.fail.name": {
+   "ja": "その表示名は使えません: {serverReason}",
+   "en": "That name can't be used: {serverReason}"
+  },
+  "mp.fail.notFound": {
+   "ja": "サーバが見つかりません。アドレスを確認してください。",
+   "en": "Server not found. Check the address."
+  },
+  "mp.fail.origin": {
+   "ja": "サーバがこのページからの参加を許可していません。主催者に確認してください。",
+   "en": "The server doesn't allow joining from this page. Ask the host."
+  },
+  "mp.fail.protocol": {
+   "ja": "バージョンが合いません（サーバ {server} / この版 {client}）。どちらかを更新してください。",
+   "en": "Version mismatch (server {server} / this {client}). One of them needs updating."
+  },
+  "mp.fail.timeout": {
+   "ja": "サーバに接続できませんでした（{secs}秒間応答なし）。アドレスの綴りと、サーバが起動しているかを主催者に確認してください。",
+   "en": "Couldn't connect ({secs} s without a response). Check the address and ask the host if the server is running."
+  },
+  "mp.join": {
+   "ja": "参加する",
+   "en": "Join"
+  },
+  "mp.joinAgain": {
+   "ja": "もう一度参加",
+   "en": "Join Again"
+  },
+  "mp.needServer": {
+   "ja": "マルチプレイには、主催者が用意したサーバのアドレスが必要です。",
+   "en": "Multiplayer needs the address of a server set up by the host."
+  },
+  "mp.noResponse": {
+   "ja": "応答なし",
+   "en": "No response"
+  },
+  "mp.recent": {
+   "ja": "最近のサーバ",
+   "en": "Recent servers"
+  },
+  "mp.recentRow": {
+   "ja": "{name} · {address} · {players}/{max} 人 · {ping} ms",
+   "en": "{name} · {address} · {players}/{max} players · {ping} ms"
+  },
+  "mp.step.connect": {
+   "ja": "サーバに接続",
+   "en": "Connect to server"
+  },
+  "mp.step.receive": {
+   "ja": "ワールドを受信",
+   "en": "Receive world"
+  },
+  "mp.step.version": {
+   "ja": "バージョン確認",
+   "en": "Check version"
+  },
+  "mp.title": {
+   "ja": "マルチプレイ",
+   "en": "Multiplayer"
+  },
+  "mp.versionDiffers": {
+   "ja": "バージョンが異なります（サーバ {server} / この版 {client}）",
+   "en": "Version differs (server {server} / this {client})"
+  },
+  "net.lost.gaveUp": {
+   "ja": "再接続できませんでした",
+   "en": "Couldn't reconnect"
+  },
+  "net.lost.note": {
+   "ja": "あなたの進行はサーバ側に保存されています。この端末には保存されません。",
+   "en": "Your progress is saved on the server, not on this device."
+  },
+  "net.lost.now": {
+   "ja": "今すぐ再接続",
+   "en": "Reconnect Now"
+  },
+  "net.lost.retrying": {
+   "ja": "自動で再接続しています… {k} 回目 / 5 回",
+   "en": "Reconnecting… attempt {k} of 5"
+  },
+  "net.lost.title": {
+   "ja": "サーバとの接続が切れました",
+   "en": "Lost connection to the server"
+  },
+  "net.unstable": {
+   "ja": "接続が不安定です（応答 {ms}ms）。動きが遅れて見えることがあります。",
+   "en": "Unstable connection ({ms} ms). Movement may lag."
+  },
+  "onboarding.count": {
+   "ja": "{n} / 5",
+   "en": "{n} / 5"
+  },
+  "onboarding.done": {
+   "ja": "ばっちり！",
+   "en": "You've got it!"
+  },
+  "onboarding.footer": {
+   "ja": "試した操作にはチェックが付きます。H で遊び方をいつでも開けます（F1 は HUD を隠す）。",
+   "en": "Each control gets a check once you try it. Press H for How to Play anytime (F1 hides the HUD)."
+  },
+  "onboarding.inventory": {
+   "ja": "持ち物とクラフト",
+   "en": "Inventory & crafting"
+  },
+  "onboarding.inventoryHow": {
+   "ja": "インベントリを開く",
+   "en": "Open your inventory"
+  },
+  "onboarding.look": {
+   "ja": "見回す",
+   "en": "Look around"
+  },
+  "onboarding.lookHow": {
+   "ja": "マウスを動かす",
+   "en": "Move the mouse"
+  },
+  "onboarding.mine": {
+   "ja": "掘る・叩く",
+   "en": "Mine & hit"
+  },
+  "onboarding.mineHow": {
+   "ja": "左ボタンを押し続ける",
+   "en": "Hold the left button"
+  },
+  "onboarding.move": {
+   "ja": "歩く",
+   "en": "Walk"
+  },
+  "onboarding.moveHow": {
+   "ja": "{keys} で移動、{jump} でジャンプ",
+   "en": "{keys} to move, {jump} to jump"
+  },
+  "onboarding.pause": {
+   "ja": "一時停止・設定",
+   "en": "Pause & settings"
+  },
+  "onboarding.pauseHow": {
+   "ja": "メニューを開く",
+   "en": "Open the menu"
+  },
+  "onboarding.title": {
+   "ja": "はじめの操作",
+   "en": "Getting started"
+  },
+  "onboarding.touch.look": {
+   "ja": "見回す",
+   "en": "Look around"
+  },
+  "onboarding.touch.lookHow": {
+   "ja": "右半分をドラッグ",
+   "en": "Drag on the right half"
+  },
+  "onboarding.touch.mine": {
+   "ja": "掘る・叩く",
+   "en": "Mine & hit"
+  },
+  "onboarding.touch.mineHow": {
+   "ja": "右半分を長押し",
+   "en": "Press and hold on the right half"
+  },
+  "onboarding.touch.move": {
+   "ja": "歩く",
+   "en": "Walk"
+  },
+  "onboarding.touch.moveHow": {
+   "ja": "左下のスティック",
+   "en": "Use the stick at bottom left"
+  },
+  "pause.clickAnywhere": {
+   "ja": "画面のどこかをクリックで再開",
+   "en": "Click anywhere to resume"
+  },
+  "pause.clickAnywhereLabel": {
+   "ja": "クリックしてゲームに戻る",
+   "en": "Click to return to the game"
+  },
+  "pause.copyAddress": {
+   "ja": "参加用アドレスをコピー",
+   "en": "Copy Join Address"
+  },
+  "pause.disconnect": {
+   "ja": "サーバから切断してタイトルへ",
+   "en": "Disconnect and Quit to Title"
+  },
+  "pause.exportThenQuit": {
+   "ja": "書き出してから終了",
+   "en": "Export, Then Quit"
+  },
+  "pause.howToPlay": {
+   "ja": "遊び方",
+   "en": "How to Play"
+  },
+  "pause.lastSaved": {
+   "ja": "✓ 最後の保存 {relative}（自動保存は 5 秒ごと）",
+   "en": "✓ Last saved {relative} (autosaves every 5 seconds)"
+  },
+  "pause.mpNote": {
+   "ja": "マルチプレイ中は時間が止まりません。敵に注意してください。",
+   "en": "Time doesn't stop in multiplayer. Watch out for mobs."
+  },
+  "pause.quitNoSave": {
+   "ja": "保存せず終了",
+   "en": "Quit Without Saving"
+  },
+  "pause.quitWhileFailing": {
+   "ja": "保存に失敗しています。このまま終了すると {relative} 以降の進行が失われます",
+   "en": "Saving is failing. Quitting now loses progress since {relative}"
+  },
+  "pause.relockFailed": {
+   "ja": "カーソルを固定できませんでした。ブラウザの制限で、Esc の直後は約1秒待つ必要があります。もう一度クリックしてください。",
+   "en": "Couldn't lock the cursor. Browsers require about a second after Esc. Please click again."
+  },
+  "pause.resume": {
+   "ja": "ゲームに戻る",
+   "en": "Back to Game"
+  },
+  "pause.saveQuit": {
+   "ja": "保存してタイトルへ",
+   "en": "Save and Quit to Title"
+  },
+  "pause.settings": {
+   "ja": "設定",
+   "en": "Settings"
+  },
+  "pause.title": {
+   "ja": "一時停止中",
+   "en": "Paused"
+  },
+  "pause.titleMp": {
+   "ja": "メニュー",
+   "en": "Menu"
+  },
+  "players.host": {
+   "ja": "主催",
+   "en": "Host"
+  },
+  "players.lag": {
+   "ja": "遅延",
+   "en": "Lagging"
+  },
+  "players.respawning": {
+   "ja": "リスポーン待ち",
+   "en": "Respawning"
+  },
+  "players.title": {
+   "ja": "{server} · {n} / {max} 人",
+   "en": "{server} · {n} / {max} players"
+  },
+  "players.you": {
+   "ja": "（あなた）",
+   "en": "(you)"
+  },
+  "quit.beforeUnload": {
+   "ja": "保存中です。今閉じると進行が失われることがあります。",
+   "en": "Saving in progress. Closing now may lose progress."
+  },
+  "quit.cleanupFailed": {
+   "ja": "片付けの途中で問題が起きました。保存は完了しています。",
+   "en": "Something went wrong while cleaning up. Your save is complete."
+  },
+  "quit.dontClose": {
+   "ja": "保存が終わるまでタブを閉じないでください。",
+   "en": "Don't close this tab until saving finishes."
+  },
+  "quit.reload": {
+   "ja": "ページを再読み込みしてタイトルへ",
+   "en": "Reload and Return to Title"
+  },
+  "quit.saveFailed": {
+   "ja": "ワールドを保存できませんでした（{reason}）",
+   "en": "Couldn't save the world ({reason})"
+  },
+  "quit.saveFailedLoss": {
+   "ja": "このまま終了すると、最後の保存（{time}）以降の進行が失われます。",
+   "en": "Quitting now loses progress since the last save ({time})."
+  },
+  "quit.step.cleanup": {
+   "ja": "メモリを片付ける",
+   "en": "Free memory"
+  },
+  "quit.step.disconnect": {
+   "ja": "サーバから切断",
+   "en": "Disconnect from server"
+  },
+  "quit.step.player": {
+   "ja": "プレイヤーの状態を保存",
+   "en": "Save player"
+  },
+  "quit.step.stop": {
+   "ja": "時間・敵・自動保存を停止",
+   "en": "Stop time, mobs, and autosave"
+  },
+  "quit.step.world": {
+   "ja": "ワールドを保存",
+   "en": "Save world"
+  },
+  "quit.title": {
+   "ja": "保存して終了しています",
+   "en": "Saving and quitting"
+  },
+  "quit.toTitle": {
+   "ja": "タイトルへ",
+   "en": "Back to Title"
+  },
+  "save.failed.export": {
+   "ja": "ファイルに書き出す",
+   "en": "Export to File"
+  },
+  "save.failed.last": {
+   "ja": "最後に保存できたのは {relative}（{time}）",
+   "en": "Last successful save: {relative} ({time})"
+  },
+  "save.failed.note": {
+   "ja": "保存に成功するまでこの通知は消えません · 次の自動再試行まで {mss}",
+   "en": "This stays until saving succeeds · Next retry in {mss}"
+  },
+  "save.failed.retry": {
+   "ja": "もう一度保存",
+   "en": "Save Again"
+  },
+  "save.failed.title": {
+   "ja": "自動保存に失敗しました",
+   "en": "Autosave failed"
+  },
+  "save.reason.conflict": {
+   "ja": "別のタブがこのワールドを書き換えました。",
+   "en": "Another tab changed this world."
+  },
+  "save.reason.other": {
+   "ja": "保存中に問題が起きました。",
+   "en": "Something went wrong while saving."
+  },
+  "save.reason.permission": {
+   "ja": "ブラウザの設定で保存が止められています。",
+   "en": "Saving is blocked in your browser settings."
+  },
+  "save.reason.quota": {
+   "ja": "このブラウザの保存容量が足りません。",
+   "en": "This browser is out of storage space."
+  },
+  "save.recovered": {
+   "ja": "保存しました（{time}）。この通知は 5 秒で消えます",
+   "en": "Saved ({time}). This closes in 5 seconds"
+  },
+  "save.retrying": {
+   "ja": "保存しています… チャンク {n} / {total}",
+   "en": "Saving… chunk {n} / {total}"
+  },
+  "settings.adaptive": {
+   "ja": "自動で画質を調整",
+   "en": "Adjust graphics automatically"
+  },
+  "settings.adaptiveDesc": {
+   "ja": "動きが重いときに後処理・水の屈折・雲・解像度の順に下げます。描画距離は変えません",
+   "en": "When things slow down, lowers effects, water refraction, clouds, then resolution. Render distance is never changed"
+  },
+  "settings.autosave": {
+   "ja": "自動保存",
+   "en": "Autosave"
+  },
+  "settings.autosaveValue": {
+   "ja": "5 秒ごとに変更分を保存しています",
+   "en": "Saving changes every 5 seconds"
+  },
+  "settings.brightness": {
+   "ja": "明るさ",
+   "en": "Brightness"
+  },
+  "settings.captions": {
+   "ja": "音の字幕",
+   "en": "Subtitles"
+  },
+  "settings.clouds": {
+   "ja": "雲",
+   "en": "Clouds"
+  },
+  "settings.colorblind": {
+   "ja": "色覚の補正",
+   "en": "Color vision"
+  },
+  "settings.colorblind.deutan": {
+   "ja": "2 型",
+   "en": "Deuteranopia"
+  },
+  "settings.colorblind.none": {
+   "ja": "なし",
+   "en": "Off"
+  },
+  "settings.colorblind.protan": {
+   "ja": "1 型",
+   "en": "Protanopia"
+  },
+  "settings.colorblind.tritan": {
+   "ja": "3 型",
+   "en": "Tritanopia"
+  },
+  "settings.deadzone": {
+   "ja": "デッドゾーン",
+   "en": "Dead zone"
+  },
+  "settings.difficulty": {
+   "ja": "難易度（このワールド）",
+   "en": "Difficulty (this world)"
+  },
+  "settings.difficultyHostOnly": {
+   "ja": "難易度は主催者だけが変えられます",
+   "en": "Only the host can change difficulty"
+  },
+  "settings.fov": {
+   "ja": "視野角",
+   "en": "Field of view"
+  },
+  "settings.fullscreen": {
+   "ja": "全画面",
+   "en": "Fullscreen"
+  },
+  "settings.gameTabNote": {
+   "ja": "タイトルから開いた場合、このタブは表示されません（ワールドがないため）。",
+   "en": "This tab isn't shown from the title screen (no world is open)."
+  },
+  "settings.gamepad": {
+   "ja": "ゲームパッド",
+   "en": "Gamepad"
+  },
+  "settings.gamepadNone": {
+   "ja": "ゲームパッドがつながっていません",
+   "en": "No gamepad connected"
+  },
+  "settings.hintsGoals": {
+   "ja": "操作のヒントと目標",
+   "en": "Hints and goals"
+  },
+  "settings.invertY": {
+   "ja": "上下反転",
+   "en": "Invert Y"
+  },
+  "settings.keyConflict": {
+   "ja": "「{a}」と「{b}」が同じキー（{key}）です。どちらかを変えるまで、この割り当ては使われません。",
+   "en": "\"{a}\" and \"{b}\" use the same key ({key}). This binding is off until you change one."
+  },
+  "settings.keyHelp": {
+   "ja": "押して割り当て · Esc で取り消し · Delete で外す",
+   "en": "Click to bind · Esc to cancel · Delete to clear"
+  },
+  "settings.keyUnbound": {
+   "ja": "なし",
+   "en": "None"
+  },
+  "settings.keys": {
+   "ja": "キー割り当て",
+   "en": "Key bindings"
+  },
+  "settings.languageNote": {
+   "ja": "アイテム名・字幕・メニューがすべて切り替わります。セーブデータには影響しません。",
+   "en": "Item names, subtitles, and menus all switch. Saves aren't affected."
+  },
+  "settings.onboarding": {
+   "ja": "はじめの操作ガイド",
+   "en": "Getting started guide"
+  },
+  "settings.onboardingDesc": {
+   "ja": "次にワールドに入ったとき、もう一度表示します",
+   "en": "Shows again next time you enter a world"
+  },
+  "settings.onboardingShow": {
+   "ja": "再表示",
+   "en": "Show Again"
+  },
+  "settings.quality": {
+   "ja": "画質",
+   "en": "Graphics"
+  },
+  "settings.quality.custom": {
+   "ja": "カスタム",
+   "en": "Custom"
+  },
+  "settings.quality.high": {
+   "ja": "高",
+   "en": "High"
+  },
+  "settings.quality.low": {
+   "ja": "低",
+   "en": "Low"
+  },
+  "settings.quality.medium": {
+   "ja": "中",
+   "en": "Medium"
+  },
+  "settings.qualityLoad": {
+   "ja": "負荷 {level}",
+   "en": "Load: {level}"
+  },
+  "settings.reduceFlashing": {
+   "ja": "点滅を抑える",
+   "en": "Reduce flashing"
+  },
+  "settings.reduceMotion": {
+   "ja": "動きを減らす",
+   "en": "Reduce motion"
+  },
+  "settings.renderDistance": {
+   "ja": "描画距離",
+   "en": "Render distance"
+  },
+  "settings.renderDistanceHint": {
+   "ja": "この端末の目安: {n}",
+   "en": "Suggested for this device: {n}"
+  },
+  "settings.renderDistanceValue": {
+   "ja": "{n} チャンク",
+   "en": "{n} chunks"
+  },
+  "settings.renderScale": {
+   "ja": "描画の解像度",
+   "en": "Render resolution"
+  },
+  "settings.search": {
+   "ja": "設定を探す",
+   "en": "Search settings"
+  },
+  "settings.sensitivity": {
+   "ja": "マウス感度",
+   "en": "Mouse sensitivity"
+  },
+  "settings.showFps": {
+   "ja": "フレームレートを表示",
+   "en": "Show frame rate"
+  },
+  "settings.showFpsDesc": {
+   "ja": "右上に fps を表示します（F3 で詳細）",
+   "en": "Shows fps at top right (F3 for details)"
+  },
+  "settings.stickSensitivity": {
+   "ja": "スティック感度",
+   "en": "Stick sensitivity"
+  },
+  "settings.tab.access": {
+   "ja": "アクセシビリティ",
+   "en": "Accessibility"
+  },
+  "settings.tab.audio": {
+   "ja": "音",
+   "en": "Audio"
+  },
+  "settings.tab.controls": {
+   "ja": "操作",
+   "en": "Controls"
+  },
+  "settings.tab.game": {
+   "ja": "ゲーム",
+   "en": "Game"
+  },
+  "settings.tab.language": {
+   "ja": "言語 · Language",
+   "en": "言語 · Language"
+  },
+  "settings.tab.video": {
+   "ja": "画面",
+   "en": "Video"
+  },
+  "settings.title": {
+   "ja": "設定",
+   "en": "Settings"
+  },
+  "settings.uiScale": {
+   "ja": "UI の大きさ",
+   "en": "UI size"
+  },
+  "settings.uiScale.l": {
+   "ja": "大",
+   "en": "Large"
+  },
+  "settings.uiScale.m": {
+   "ja": "標準",
+   "en": "Normal"
+  },
+  "settings.uiScale.s": {
+   "ja": "小",
+   "en": "Small"
+  },
+  "settings.uiScale.xl": {
+   "ja": "特大",
+   "en": "Extra large"
+  },
+  "settings.viewBob": {
+   "ja": "歩くときの画面の揺れ",
+   "en": "View bobbing"
+  },
+  "settings.viewBobDesc": {
+   "ja": "酔いやすい場合はオフに",
+   "en": "Turn off if you get motion sick"
+  },
+  "settings.volAmbient": {
+   "ja": "環境音",
+   "en": "Ambient"
+  },
+  "settings.volMaster": {
+   "ja": "全体",
+   "en": "Master"
+  },
+  "settings.volMusic": {
+   "ja": "音楽",
+   "en": "Music"
+  },
+  "settings.volSfx": {
+   "ja": "効果音",
+   "en": "Sound effects"
+  },
+  "sleep.awake": {
+   "ja": "全員が眠ると朝になります（{names} さんが起きています）",
+   "en": "Morning comes when everyone sleeps ({names} still awake)"
+  },
+  "sleep.count": {
+   "ja": "{n} / {m} 人が眠っています",
+   "en": "{n} / {m} players sleeping"
+  },
+  "sleep.no.dimension": {
+   "ja": "ここではベッドは使えません（爆発します）",
+   "en": "Beds don't work here (they explode)"
+  },
+  "sleep.no.monsters": {
+   "ja": "近くに敵がいるため眠れません（{r} ブロック以内の敵を倒すか、離れてください）",
+   "en": "You can't sleep with monsters nearby (defeat or leave those within {r} blocks)"
+  },
+  "sleep.no.notNight": {
+   "ja": "夜か雷雨のときだけ眠れます",
+   "en": "You can only sleep at night or during thunderstorms"
+  },
+  "sleep.no.obstructed": {
+   "ja": "ベッドの上がふさがっています",
+   "en": "The bed is obstructed"
+  },
+  "sleep.no.tooFar": {
+   "ja": "ベッドが遠すぎます",
+   "en": "The bed is too far away"
+  },
+  "sleep.note": {
+   "ja": "{secs}秒眠ると朝になります · リスポーン地点をこのベッドに設定しました",
+   "en": "Morning comes after {secs} seconds · Respawn point set to this bed"
+  },
+  "sleep.sleeping": {
+   "ja": "眠っています…",
+   "en": "Sleeping…"
+  },
+  "sleep.waiting": {
+   "ja": "ほかのプレイヤーを待っています",
+   "en": "Waiting for other players"
+  },
+  "sleep.wake": {
+   "ja": "起きる",
+   "en": "Leave Bed"
+  },
+  "table.badge.craftable": {
+   "ja": "作れる",
+   "en": "Craftable"
+  },
+  "table.badge.missing": {
+   "ja": "材料不足",
+   "en": "Missing items"
+  },
+  "table.badge.nextGoal": {
+   "ja": "次の目標",
+   "en": "Next goal"
+  },
+  "table.ingredients": {
+   "ja": "{list}",
+   "en": "{list}"
+  },
+  "table.missing": {
+   "ja": "{name}が {n} 足りません",
+   "en": "Need {n} more {name}"
+  },
+  "table.missingJoin": {
+   "ja": "、",
+   "en": ","
+  },
+  "table.recipeBook": {
+   "ja": "レシピ帳",
+   "en": "Recipe Book"
+  },
+  "table.status.noMatch": {
+   "ja": "この並びで作れるものはありません",
+   "en": "Nothing matches this pattern"
+  },
+  "table.status.ok": {
+   "ja": "作れます",
+   "en": "Ready to craft"
+  },
+  "table.tab.all": {
+   "ja": "すべて",
+   "en": "All"
+  },
+  "table.tab.building": {
+   "ja": "建材",
+   "en": "Building"
+  },
+  "table.tab.craftable": {
+   "ja": "作れる",
+   "en": "Craftable"
+  },
+  "table.tab.tools": {
+   "ja": "道具",
+   "en": "Tools"
+  },
+  "table.title": {
+   "ja": "作業台",
+   "en": "Crafting Table"
+  },
+  "title.audioHint": {
+   "ja": "クリックで音が出ます",
+   "en": "Click to enable sound"
+  },
+  "title.continue": {
+   "ja": "続きから",
+   "en": "Continue"
+  },
+  "title.continueRecover": {
+   "ja": "続きから（復元）",
+   "en": "Continue (Recover)"
+  },
+  "title.continueSub": {
+   "ja": "{name} · {mode} · 最終プレイ {relative}",
+   "en": "{name} · {mode} · Played {relative}"
+  },
+  "title.howToPlay": {
+   "ja": "遊び方",
+   "en": "How to Play"
+  },
+  "title.keys": {
+   "ja": "Enter で決定 · ↑↓ で選択",
+   "en": "Enter to select · ↑↓ to move"
+  },
+  "title.language": {
+   "ja": "日本語 · English",
+   "en": "日本語 · English"
+  },
+  "title.lastCrash": {
+   "ja": "前回は「{stage}」で止まりました。描画距離を下げて試してください。",
+   "en": "Last time the game stopped at \"{stage}\". Try a lower render distance."
+  },
+  "title.lockedElsewhere": {
+   "ja": "{name} は別のタブで開かれています",
+   "en": "{name} is open in another tab"
+  },
+  "title.moved": {
+   "ja": "このゲームは {url} に移りました。ここのワールドは「ワールド一覧 › ファイルに書き出す」で保存し、新しい場所で読み込んでください。",
+   "en": "This game has moved to {url}. Export your worlds from Worlds › Export to File, then import them there."
+  },
+  "title.multiplayer": {
+   "ja": "マルチプレイ",
+   "en": "Multiplayer"
+  },
+  "title.newWorld": {
+   "ja": "新しいワールド",
+   "en": "New World"
+  },
+  "title.newWorldSub": {
+   "ja": "サバイバル · ノーマル · すぐに始まります",
+   "en": "Survival · Normal · Starts right away"
+  },
+  "title.recoverSub": {
+   "ja": "前回の終了が完了していません",
+   "en": "The last session didn't close properly"
+  },
+  "title.settings": {
+   "ja": "設定",
+   "en": "Settings"
+  },
+  "title.storageNote": {
+   "ja": "セーブはこのブラウザに保存されます",
+   "en": "Saves are stored in this browser"
+  },
+  "title.tagline": {
+   "ja": "掘って、作って、夜を越える。",
+   "en": "Dig, build, survive the night."
+  },
+  "title.worlds": {
+   "ja": "ワールド一覧",
+   "en": "Worlds"
+  },
+  "toast.advancement": {
+   "ja": "進捗を達成: {name}",
+   "en": "Advancement made: {name}"
+  },
+  "toast.bedMissing": {
+   "ja": "ベッドが見つからないか、ふさがれていました。初期地点で復活しました。",
+   "en": "Your bed was missing or blocked. You respawned at the world spawn."
+  },
+  "toast.dimensionRegenerated": {
+   "ja": "このワールドの{dimension}を新しい地形で作り直しました（手を加えた場所は残しています）",
+   "en": "{dimension} in this world was regenerated with new terrain (places you changed were kept)"
+  },
+  "toast.exported": {
+   "ja": "書き出しました（{file}）",
+   "en": "Exported ({file})"
+  },
+  "toast.inventoryFull": {
+   "ja": "持ち物がいっぱいです",
+   "en": "Your inventory is full"
+  },
+  "toast.levelUp": {
+   "ja": "レベル {level} になりました",
+   "en": "Reached level {level}"
+  },
+  "toast.lowerDistance": {
+   "ja": "描画距離を下げると滑らかになります（設定 › 画面）",
+   "en": "A lower render distance will run smoother (Settings › Video)"
+  },
+  "toast.lowerDistanceOpen": {
+   "ja": "設定を開く",
+   "en": "Open Settings"
+  },
+  "toast.qualityDown": {
+   "ja": "動きが重いので画質を下げました（設定で戻せます）",
+   "en": "Lowered graphics quality to keep things smooth (you can change it in Settings)"
+  },
+  "toast.qualityUp": {
+   "ja": "動きが軽くなったので画質を戻しました",
+   "en": "Graphics quality restored"
+  },
+  "toast.reconnected": {
+   "ja": "再接続しました",
+   "en": "Reconnected"
+  },
+  "toast.saved": {
+   "ja": "保存しました（{time}）",
+   "en": "Saved ({time})"
+  },
+  "toast.screenshot": {
+   "ja": "スクリーンショットを保存しました",
+   "en": "Screenshot saved"
+  },
+  "toast.screenshotOpen": {
+   "ja": "開く",
+   "en": "Open"
+  },
+  "toast.spawnSet": {
+   "ja": "リスポーン地点を設定しました",
+   "en": "Respawn point set"
+  },
+  "toast.travelFailed": {
+   "ja": "移動できませんでした",
+   "en": "Couldn't travel"
+  },
+  "touch.help": {
+   "ja": "右半分をドラッグで見回す · 短くタップで置く/使う · 長押しで掘る",
+   "en": "Drag the right half to look · Tap to place/use · Hold to mine"
+  },
+  "touch.inventory": {
+   "ja": "持ち物",
+   "en": "Inventory"
+  },
+  "touch.jump": {
+   "ja": "ジャンプ",
+   "en": "Jump"
+  },
+  "touch.pause": {
+   "ja": "一時停止",
+   "en": "Pause"
+  },
+  "touch.sneak": {
+   "ja": "しゃがむ",
+   "en": "Sneak"
+  },
+  "touch.stick": {
+   "ja": "移動スティック",
+   "en": "Movement stick"
+  },
+  "trade.bulkConfirm": {
+   "ja": "{give} を渡して {get} を受け取ります",
+   "en": "Give {give} and receive {get}"
+  },
+  "trade.bulkOk": {
+   "ja": "取引する",
+   "en": "Trade"
+  },
+  "trade.canTrade": {
+   "ja": "持っている{name} {have} · 最大 {n} 回取引できます",
+   "en": "You have {have} {name} · Up to {n} trades"
+  },
+  "trade.level": {
+   "ja": "{profession}（{levelName} · {n} / 5）",
+   "en": "{profession} ({levelName} · {n} / 5)"
+  },
+  "trade.level.1": {
+   "ja": "新人",
+   "en": "Novice"
+  },
+  "trade.level.2": {
+   "ja": "見習い",
+   "en": "Apprentice"
+  },
+  "trade.level.3": {
+   "ja": "一人前",
+   "en": "Journeyman"
+  },
+  "trade.level.4": {
+   "ja": "熟練",
+   "en": "Expert"
+  },
+  "trade.level.5": {
+   "ja": "達人",
+   "en": "Master"
+  },
+  "trade.locked": {
+   "ja": "この村人が「{levelName}」になると取引できます",
+   "en": "Unlocks when this villager reaches {levelName}"
+  },
+  "trade.missing": {
+   "ja": "{name}が {n} 足りません",
+   "en": "Need {n} more {name}"
+  },
+  "trade.outOfStock": {
+   "ja": "在庫切れ。村人が仕事場で働くと補充されます",
+   "en": "Out of stock. Restocks when the villager works at their job site"
+  },
+  "trade.stock": {
+   "ja": "残り {n} 回",
+   "en": "{n} left"
+  },
+  "travel.heading": {
+   "ja": "{dimension}へ移動しています",
+   "en": "Travelling to {dimension}"
+  },
+  "travel.note.end1": {
+   "ja": "エンドからは、竜を倒すまで元の世界に戻る門は開きません",
+   "en": "No way back from the End until the dragon is defeated"
+  },
+  "travel.note.end2": {
+   "ja": "ベッドは使えません（爆発します）",
+   "en": "Beds don't work there (they explode)"
+  },
+  "travel.note.nether1": {
+   "ja": "到着予定 X {x} · Z {z}（元の世界の座標 ÷ 8）",
+   "en": "Arriving near X {x} · Z {z} (Overworld coordinates ÷ 8)"
+  },
+  "travel.note.nether2": {
+   "ja": "帰りの門は到着地点に自動で作られます",
+   "en": "A return portal is built where you arrive"
+  },
+  "travel.note.overworld": {
+   "ja": "ベッドで設定したリスポーン地点へ戻ります",
+   "en": "Returning to your bed's respawn point"
+  },
+  "travel.portalWait": {
+   "ja": "{dimension}への門の中",
+   "en": "Inside the portal to {dimension}"
+  },
+  "travel.portalWaitNote": {
+   "ja": "移動まで {secs} 秒 · 門から出ると取り消し",
+   "en": "Travelling in {secs} s · Step out to cancel"
+  },
+  "travel.preparing": {
+   "ja": "周りの地形を準備しています · {n} / {total} チャンク",
+   "en": "Preparing terrain · {n} / {total} chunks"
+  },
+  "travel.safe": {
+   "ja": "読み込み中は時間が止まり、ダメージを受けません（シングルプレイ）",
+   "en": "Time is paused and you can't be hurt while loading (single player)"
+  },
+  "work.closeKey": {
+   "ja": "閉じる {key}",
+   "en": "Close {key}"
+  },
+  "work.hotbar": {
+   "ja": "ホットバー",
+   "en": "Hotbar"
+  },
+  "work.inventory": {
+   "ja": "持ち物",
+   "en": "Inventory"
+  },
+  "work.legend": {
+   "ja": "Shift+クリックで移動 · ダブルクリックで集める · 1〜9 で入れ替え",
+   "en": "Shift-click to move · Double-click to gather · 1–9 to swap"
+  },
+  "work.legendTouch": {
+   "ja": "タップで選ぶ → タップで移す · 長押しで半分 · 2 本指でまとめて移動",
+   "en": "Tap to pick → tap to move · Hold for half · Two-finger tap to move all"
+  },
+  "worlds.convertPlay": {
+   "ja": "変換して遊ぶ",
+   "en": "Convert and Play"
+  },
+  "worlds.delete": {
+   "ja": "削除…",
+   "en": "Delete…"
+  },
+  "worlds.deleteBody": {
+   "ja": "{playTime} の進行が消え、元に戻せません。残したい場合は先に「書き出す」でファイルに保存してください。",
+   "en": "{playTime} of progress will be erased and can't be undone. To keep it, export it to a file first."
+  },
+  "worlds.deleteCancel": {
+   "ja": "やめる",
+   "en": "Keep It"
+  },
+  "worlds.deleteConfirm": {
+   "ja": "削除する",
+   "en": "Delete"
+  },
+  "worlds.deleteConfirmLabel": {
+   "ja": "確認のためワールド名を入力",
+   "en": "Type the world name to confirm"
+  },
+  "worlds.deleteExport": {
+   "ja": "書き出す",
+   "en": "Export"
+  },
+  "worlds.deleteTitle": {
+   "ja": "「{name}」を削除しますか？",
+   "en": "Delete \"{name}\"?"
+  },
+  "worlds.duplicate": {
+   "ja": "複製",
+   "en": "Duplicate"
+  },
+  "worlds.duplicateName": {
+   "ja": "{name} のコピー",
+   "en": "Copy of {name}"
+  },
+  "worlds.empty": {
+   "ja": "まだワールドがありません",
+   "en": "No worlds yet"
+  },
+  "worlds.export": {
+   "ja": "ファイルに書き出す",
+   "en": "Export to File"
+  },
+  "worlds.exported": {
+   "ja": "書き出しました（{file}）",
+   "en": "Exported ({file})"
+  },
+  "worlds.import": {
+   "ja": "ファイルから読み込む",
+   "en": "Import from File"
+  },
+  "worlds.importFailed": {
+   "ja": "このファイルは読み込めません（{reason}）",
+   "en": "Couldn't import this file ({reason})"
+  },
+  "worlds.importReason.broken": {
+   "ja": "ファイルが壊れています",
+   "en": "The file is damaged"
+  },
+  "worlds.importReason.notWorld": {
+   "ja": "ワールドのファイルではありません",
+   "en": "Not a world file"
+  },
+  "worlds.importReason.tooNew": {
+   "ja": "新しい版で作られています",
+   "en": "Made in a newer version"
+  },
+  "worlds.inUse": {
+   "ja": "別のタブで開かれています",
+   "en": "Open in another tab"
+  },
+  "worlds.lastPlayed": {
+   "ja": "最後に遊んだ",
+   "en": "Last played"
+  },
+  "worlds.more": {
+   "ja": "その他",
+   "en": "More"
+  },
+  "worlds.needsRecovery": {
+   "ja": "要確認",
+   "en": "Check"
+  },
+  "worlds.needsRecoveryDesc": {
+   "ja": "前回の終了処理が完了していません。開くと最後の保存から復元します（失われる可能性: 最大 5 秒分）。",
+   "en": "The last session didn't close properly. Opening restores the last save (up to 5 seconds may be lost)."
+  },
+  "worlds.new": {
+   "ja": "新しいワールド",
+   "en": "New World"
+  },
+  "worlds.old": {
+   "ja": "開くと新しい形式に変換します。変換前に自動で書き出します。",
+   "en": "Opening converts it to the new format. A backup file is exported first."
+  },
+  "worlds.persistDenied": {
+   "ja": "ブラウザが容量不足のときにセーブを消す可能性があります。大切なワールドは書き出してください。",
+   "en": "The browser may delete saves when space runs low. Export worlds you care about."
+  },
+  "worlds.play": {
+   "ja": "遊ぶ",
+   "en": "Play"
+  },
+  "worlds.recoverPlay": {
+   "ja": "復元して遊ぶ",
+   "en": "Recover and Play"
+  },
+  "worlds.rename": {
+   "ja": "名前を変える",
+   "en": "Rename"
+  },
+  "worlds.rowDesc": {
+   "ja": "{mode} · {difficulty} · プレイ {playTime} · 最終プレイ {relative} · {days}日目",
+   "en": "{mode} · {difficulty} · Played {playTime} · Last played {relative} · Day {days}"
+  },
+  "worlds.search": {
+   "ja": "名前で探す",
+   "en": "Search by name"
+  },
+  "worlds.storage": {
+   "ja": "保存容量 {used} / {total}（{pct}%）",
+   "en": "Storage {used} / {total} ({pct}%)"
+  },
+  "worlds.storageLow": {
+   "ja": "保存容量の残りが少なくなっています。使わないワールドを書き出してから削除してください。",
+   "en": "Storage is running low. Export and delete worlds you don't need."
+  },
+  "worlds.storageMine": {
+   "ja": "うちこのゲームのワールド {mine}",
+   "en": "Used by this game's worlds: {mine}"
+  },
+  "worlds.storageOrigin": {
+   "ja": "このサイト全体の保存容量 {used} / {total}（{pct}%）",
+   "en": "Storage for this whole site {used} / {total} ({pct}%)"
+  },
+  "worlds.title": {
+   "ja": "ワールド一覧",
+   "en": "Worlds"
+  },
+  "worlds.tooNew": {
+   "ja": "この版では開けません（作成: v{x}）",
+   "en": "Can't open in this version (made in v{x})"
+  }
+ }
+}

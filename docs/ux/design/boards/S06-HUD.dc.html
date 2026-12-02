@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>HUD</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#5E9BDA}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px">
+<div style="{{ skyStyle }}"></div>
+<div style="{{ sunStyle }}"></div>
+<div style="position: absolute; left: 820px; top: 110px; width: 200px; height: 28px; background: #F4F7FA; opacity: {{ cloudOpacity }}"></div>
+<div style="position: absolute; left: 860px; top: 82px; width: 120px; height: 28px; background: #F4F7FA; opacity: {{ cloudOpacity }}"></div>
+<div style="position: absolute; left: 0; top: 330px; width: 1280px; height: 180px; background: {{ farHill }}; clip-path: polygon(0 80px, 160px 80px, 160px 40px, 320px 40px, 320px 80px, 480px 80px, 480px 120px, 640px 120px, 640px 60px, 800px 60px, 800px 20px, 960px 20px, 960px 60px, 1120px 60px, 1120px 100px, 1280px 100px, 1280px 180px, 0 180px)"></div>
+<div style="position: absolute; left: 0; top: 400px; width: 1280px; height: 200px; background: {{ midHill }}; clip-path: polygon(0 60px, 200px 60px, 200px 20px, 360px 20px, 360px 60px, 520px 60px, 520px 100px, 760px 100px, 760px 60px, 920px 60px, 920px 0, 1080px 0, 1080px 40px, 1280px 40px, 1280px 200px, 0 200px)"></div>
+<div style="position: absolute; left: 0; top: 500px; width: 1280px; height: 220px; background-color: {{ ground }}; background-image: linear-gradient(90deg, rgba(0,0,0,0.10) 2px, transparent 2px), linear-gradient(rgba(0,0,0,0.10) 2px, transparent 2px); background-size: 80px 44px"></div>
+<sc-if value="{{ showTree }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 584px; top: 176px; width: 112px; height: 344px; background: repeating-linear-gradient(90deg, #6B4A2E 0 14px, #5A3D25 14px 20px); box-shadow: inset 0 -2px 0 #3E2A1C"></div>
+<div style="position: absolute; left: 440px; top: 0; width: 400px; height: 120px; background: #3F7D33; box-shadow: inset 40px 40px 0 #356B2B"></div>
+<div style="position: absolute; left: 400px; top: 80px; width: 480px; height: 112px; background: #3F7D33; box-shadow: inset -80px -40px 0 #356B2B"></div>
+</sc-if>
+<sc-if value="{{ isMining }}" hint-placeholder-val="{{ true }}">
+<svg width="112" height="112" viewBox="0 0 16 16" shape-rendering="crispEdges" style="position: absolute; left: 584px; top: 304px"><path d="M7 2h1v3H7zM8 5h1v2H8zM9 7h2v1H9zM6 7h2v1H6zM4 8h2v1H4zM3 9h1v2H3zM9 8h1v3H9zM10 11h1v2H10zM11 6h2v1h-2zM6 11h3v1H6zM12 9h1v3h-1z" fill="#1A120B" opacity="0.85"/></svg>
+</sc-if>
+<sc-if value="{{ isCombat }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 540px; top: 306px; width: 240px; height: 128px; background: #EDEDED; box-shadow: inset 60px 0 0 #2B2B2B, inset -40px 40px 0 #EDEDED"></div>
+<div style="position: absolute; left: 640px; top: 330px; width: 64px; height: 48px; background: #2B2B2B"></div>
+<div style="position: absolute; left: 468px; top: 290px; width: 88px; height: 88px; background: #EDEDED; box-shadow: inset 0 -24px 0 #E5A9A0"></div>
+<div style="position: absolute; left: 484px; top: 318px; width: 12px; height: 12px; background: #1A1A1A"></div>
+<div style="position: absolute; left: 556px; top: 434px; width: 28px; height: 72px; background: #D9D9D9"></div>
+<div style="position: absolute; left: 736px; top: 434px; width: 28px; height: 72px; background: #D9D9D9"></div>
+<div style="position: absolute; left: 468px; top: 290px; width: 312px; height: 216px; background: rgba(255, 60, 60, 0.38); clip-path: polygon(0 0, 88px 0, 88px 16px, 312px 16px, 312px 216px, 0 216px)"></div>
+</sc-if>
+</div>
+
+<sc-if value="{{ isCombat }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 620px; top: 340px; width: 40px; height: 40px">
+<div style="position: absolute; left: 0; top: 0; width: 8px; height: 3px; background: #F2A93B; transform: rotate(45deg); transform-origin: left top"></div>
+<div style="position: absolute; right: 0; top: 0; width: 8px; height: 3px; background: #F2A93B; transform: rotate(-45deg); transform-origin: right top"></div>
+<div style="position: absolute; left: 0; bottom: 0; width: 8px; height: 3px; background: #F2A93B; transform: rotate(-45deg); transform-origin: left bottom"></div>
+<div style="position: absolute; right: 0; bottom: 0; width: 8px; height: 3px; background: #F2A93B; transform: rotate(45deg); transform-origin: right bottom"></div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 624px; top: 384px; width: 32px; height: 4px; background: #0A0B0E"><div style="width: 35%; height: 100%; background: #F2EFE6"></div></div>
+</sc-if>
+<div aria-hidden="true" style="position: absolute; left: 630px; top: 359px; width: 20px; height: 2px; background: {{ crossColor }}; box-shadow: 0 0 0 1px #0A0B0E"></div>
+<div aria-hidden="true" style="position: absolute; left: 639px; top: 350px; width: 2px; height: 20px; background: {{ crossColor }}; box-shadow: 0 0 0 1px #0A0B0E"></div>
+
+<section aria-label="次の目標" style="position: absolute; left: 24px; top: 24px; width: 300px; box-sizing: border-box; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; background: rgba(12, 14, 18, 0.72); border: 2px solid #0A0B0E">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12px; color: #C9CDD4">次の目標</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8FD16E">3 / 5</span></div>
+<div style="font-family: 'DotGothic16', monospace; font-size: 20px; line-height: 26px">木のツルハシを作る</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 20px">
+<li style="color: #A9AEB8"><span style="color: #8FD16E; font-weight: 700">✓</span> 原木を集める 5/3</li>
+<li style="color: #A9AEB8"><span style="color: #8FD16E; font-weight: 700">✓</span> 板材を作る</li>
+<li style="color: #A9AEB8"><span style="color: #8FD16E; font-weight: 700">✓</span> 作業台を作る</li>
+<li style="color: #F2EFE6; font-weight: 700">▸ 作業台を置いて<a href="S09-CraftingTable.dc.html" style="color: #F6C77A; text-decoration: underline">右クリックで開く</a></li>
+<li style="color: #A9AEB8">　 棒とツルハシを作る</li>
+</ol>
+</section>
+
+<nav aria-label="操作のヒント" style="position: absolute; right: 24px; top: 24px; display: flex; gap: 8px; font-size: 13px">
+<a href="S08-Inventory.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; background: rgba(12, 14, 18, 0.6); border: 2px solid rgba(10, 11, 14, 0.8)"><span style="display: inline-flex; align-items: center; height: 20px; padding: 0 5px; background: #F2EFE6; color: #0F1115; border-bottom: 2px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600">E</span>持ち物</a>
+<a href="S07-Pause.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; background: rgba(12, 14, 18, 0.6); border: 2px solid rgba(10, 11, 14, 0.8)"><span style="display: inline-flex; align-items: center; height: 20px; padding: 0 5px; background: #F2EFE6; color: #0F1115; border-bottom: 2px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600">Esc</span>一時停止</a>
+<a href="S16-HowToPlay.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; background: rgba(12, 14, 18, 0.6); border: 2px solid rgba(10, 11, 14, 0.8)"><span style="display: inline-flex; align-items: center; height: 20px; padding: 0 5px; background: #F2EFE6; color: #0F1115; border-bottom: 2px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600">H</span>遊び方</a>
+</nav>
+
+<sc-if value="{{ isDusk }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="position: absolute; left: 384px; top: 88px; width: 512px; box-sizing: border-box; padding: 12px 16px; display: flex; gap: 14px; align-items: center; background: rgba(42, 26, 14, 0.9); border: 2px solid #F2A93B">
+<svg aria-hidden="true" width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges" style="flex: none"><path d="M2 4h4v2H2z" fill="#F2A93B"/><path d="M1 6h6v1H1z" fill="#F2A93B"/><path d="M3 1h2v1H3zM0 3h1v1H0zM7 3h1v1H7z" fill="#F6C77A"/></svg>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<b style="font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 20px; line-height: 26px">日没まで 0:45</b>
+<span style="font-size: 13px; line-height: 20px; color: #F3E3C8">暗くなると敵が出ます。屋根と壁で囲うか、ベッドで眠りましょう。</span>
+</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 512px; top: 574px; width: 256px; text-align: center; font-family: 'DotGothic16', monospace; font-size: 18px; text-shadow: 2px 2px 0 #0A0B0E">{{ heldName }}</div>
+
+<div role="log" aria-label="音の字幕" style="position: absolute; right: 24px; top: 470px; width: 260px; display: flex; flex-direction: column; gap: 4px; align-items: stretch">
+<sc-for list="{{ captions }}" as="c" hint-placeholder-count="2">
+<div style="display: flex; justify-content: space-between; gap: 8px; padding: 4px 10px; background: rgba(0, 0, 0, 0.72); font-size: 14px; line-height: 20px; color: {{ c.color }}"><span>{{ c.dir }}</span><span style="flex: 1">{{ c.text }}</span></div>
+</sc-for>
+</div>
+
+<div role="group" aria-label="{{ hpLabel }}" style="position: absolute; left: 372px; top: 604px; display: flex; gap: 2px">
+<sc-for list="{{ hearts }}" as="h" hint-placeholder-count="10">
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="{{ h.fill }}"/></svg>
+</sc-for>
+</div>
+<div role="group" aria-label="{{ foodLabel }}" style="position: absolute; left: 728px; top: 604px; width: 180px; display: flex; gap: 2px; justify-content: flex-end">
+<sc-for list="{{ food }}" as="f" hint-placeholder-count="10">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="{{ f.fill }}"/><path d="M1 6h1v1H1z" fill="#F2EFE6"/></svg>
+</sc-for>
+</div>
+<div role="group" aria-label="経験値 レベル 2" style="position: absolute; left: 372px; top: 626px; width: 536px; height: 8px; background: #0C0D11; border: 2px solid #0A0B0E; box-sizing: border-box"><div style="width: 42%; height: 100%; background: #7FD957"></div></div>
+<div aria-hidden="true" style="position: absolute; left: 620px; top: 614px; width: 40px; text-align: center; font-family: 'DotGothic16', monospace; font-size: 16px; color: #9BE07A; text-shadow: 1px 1px 0 #0A0B0E, -1px -1px 0 #0A0B0E">2</div>
+
+<div role="toolbar" aria-label="ホットバー（選択中: 1 原木）" style="position: absolute; left: 372px; top: 640px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; width: 536px">
+<div style="position: relative; height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: rgba(12, 14, 18, 0.7); border: 3px solid #F2EFE6; box-shadow: 0 0 0 2px #0A0B0E"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C9CDD4">1</span><svg aria-hidden="true" width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect width="8" height="8" fill="#6B4A2E"/><path d="M1 0h1v8H1zM4 0h1v8H4zM6 0h1v8H6z" fill="#523720"/></svg><span style="position: absolute; right: 4px; bottom: 1px; font-family: 'DotGothic16', monospace; font-size: 15px; text-shadow: 1px 1px 0 #0A0B0E">5</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">2</span><svg aria-hidden="true" width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect width="8" height="8" fill="#B88A4E"/><path d="M0 2h8v1H0zM0 5h8v1H0zM3 0h1v2H3zM6 3h1v2H6zM2 6h1v2H2z" fill="#8F6838"/></svg><span style="position: absolute; right: 4px; bottom: 1px; font-family: 'DotGothic16', monospace; font-size: 15px; text-shadow: 1px 1px 0 #0A0B0E">8</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">3</span><svg aria-hidden="true" width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect width="8" height="8" fill="#9A6A3A"/><path d="M0 0h8v2H0z" fill="#C49A5A"/><path d="M1 0h1v2H1zM4 0h1v2H4zM1 3h2v3H1zM5 3h2v3H5z" fill="#6B4A2E"/></svg><span style="position: absolute; right: 4px; bottom: 1px; font-family: 'DotGothic16', monospace; font-size: 15px; text-shadow: 1px 1px 0 #0A0B0E">1</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">4</span><svg aria-hidden="true" width="32" height="32" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M6 1h1v1H6zM5 2h1v1H5zM4 3h1v1H4zM3 4h1v1H3zM2 5h1v1H2zM1 6h1v1H1z" fill="#8F6838"/></svg><span style="position: absolute; right: 4px; bottom: 1px; font-family: 'DotGothic16', monospace; font-size: 15px; text-shadow: 1px 1px 0 #0A0B0E">4</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">5</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">6</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">7</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">8</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">9</span></div>
+</div>
+
+<sc-if value="{{ isDusk }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 24px; top: 200px; padding: 4px 10px; background: rgba(12, 14, 18, 0.72); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #F6C77A">1日目 · 夕方</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scene":{"editor":"enum","options":["mining","combat","dusk"],"default":"mining"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const scene = this.props.scene ?? 'mining';
+    const dusk = scene === 'dusk';
+    const hp = scene === 'combat' ? 17 : 20;
+    const food = dusk ? 13 : 18;
+    const row = (n, full, empty) => Array.from({ length: 10 }, (_, i) => ({ fill: (i + 1) * 2 <= n ? full : ((i * 2 + 1) <= n ? full : empty) }));
+    const caps = {
+      mining: [
+        { dir: '▸', text: '木を叩く音', color: '#F2EFE6' },
+        { dir: '▸', text: 'ブロックが壊れた', color: '#C9CDD4' },
+        { dir: '·', text: 'アイテムを拾った', color: '#A9AEB8' }
+      ],
+      combat: [
+        { dir: '▸', text: '攻撃が当たった', color: '#F2EFE6' },
+        { dir: '▸', text: '牛が痛がっている', color: '#F2EFE6' }
+      ],
+      dusk: [
+        { dir: '◂', text: '遠くでゾンビのうめき声', color: '#F6C77A' }
+      ]
+    };
+    return {
+      skyStyle: 'position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: ' + (dusk ? 'linear-gradient(180deg, #3A2E5C 0%, #C46A4A 62%, #E9A55E 100%)' : 'linear-gradient(180deg, #5E9BDA 0%, #A8CBEA 70%, #CFE0E8 100%)'),
+      sunStyle: dusk ? 'position: absolute; left: 1080px; top: 300px; width: 72px; height: 72px; background: #FFB25C; box-shadow: 0 0 0 12px rgba(255, 178, 92, 0.3)' : 'position: absolute; left: 1040px; top: 60px; width: 64px; height: 64px; background: #FFF1B8; box-shadow: 0 0 0 10px rgba(255, 241, 184, 0.25)',
+      cloudOpacity: dusk ? '0.35' : '1',
+      farHill: dusk ? '#6B4F6E' : '#8FB0C8',
+      midHill: dusk ? '#4A5A3A' : '#6E9F55',
+      ground: dusk ? '#4E7A33' : '#5FA03A',
+      showTree: scene !== 'combat',
+      isMining: scene === 'mining',
+      isCombat: scene === 'combat',
+      isDusk: dusk,
+      crossColor: scene === 'combat' ? '#F2A93B' : '#F2EFE6',
+      heldName: scene === 'mining' ? '原木' : '',
+      captions: caps[scene] || caps.mining,
+      hearts: row(hp, '#FF5A5F', '#3A2224'),
+      food: row(food, '#C9874A', '#3A2E24'),
+      hpLabel: '体力 ' + hp + ' / 20',
+      foodLabel: '満腹度 ' + food + ' / 20'
+    };
+  }
+}
+</script>
+</body>
+</html>

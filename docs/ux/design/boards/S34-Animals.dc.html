@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>動物</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#5E9BDA}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #5E9BDA 0%, #A8CBEA 42%, #6E9F55 42%, #5FA03A 100%)">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 300px; width: 1280px; height: 8px; background: #8F6838"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 280px; width: 1280px; height: 4px; background: #8F6838"></div>
+
+<div aria-hidden="true" style="position: absolute; left: 380px; top: 330px; width: 200px; height: 110px; background: #EDEDED; box-shadow: inset 50px 0 0 #2B2B2B"></div>
+<div aria-hidden="true" style="position: absolute; left: 320px; top: 320px; width: 76px; height: 76px; background: #EDEDED; box-shadow: inset 0 -20px 0 #E5A9A0"></div>
+<div aria-hidden="true" style="position: absolute; left: 396px; top: 440px; width: 24px; height: 60px; background: #D9D9D9"></div>
+<div aria-hidden="true" style="position: absolute; left: 540px; top: 440px; width: 24px; height: 60px; background: #D9D9D9"></div>
+
+<div aria-hidden="true" style="{{ sheepStyle }}"></div>
+<div aria-hidden="true" style="position: absolute; left: 860px; top: 330px; width: 64px; height: 64px; background: #E6D2C2"></div>
+<div aria-hidden="true" style="position: absolute; left: 900px; top: 450px; width: 22px; height: 56px; background: #E6D2C2"></div>
+<div aria-hidden="true" style="position: absolute; left: 1050px; top: 450px; width: 22px; height: 56px; background: #E6D2C2"></div>
+
+<sc-if value="{{ isBaby }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 620px; top: 400px; width: 100px; height: 56px; background: #EDEDED; box-shadow: inset 24px 0 0 #2B2B2B"></div>
+<div aria-hidden="true" style="position: absolute; left: 588px; top: 392px; width: 44px; height: 44px; background: #EDEDED"></div>
+</sc-if>
+
+<sc-if value="{{ showHearts }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 400px; top: 270px; width: 18px; height: 16px; background: #FF5A5F; clip-path: polygon(0 25%, 25% 0, 50% 25%, 75% 0, 100% 25%, 100% 50%, 50% 100%, 0 50%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 460px; top: 250px; width: 18px; height: 16px; background: #FF5A5F; clip-path: polygon(0 25%, 25% 0, 50% 25%, 75% 0, 100% 25%, 100% 50%, 50% 100%, 0 50%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 520px; top: 280px; width: 18px; height: 16px; background: #FF5A5F; clip-path: polygon(0 25%, 25% 0, 50% 25%, 75% 0, 100% 25%, 100% 50%, 50% 100%, 0 50%)"></div>
+</sc-if>
+
+<sc-if value="{{ showWool }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 960px; top: 520px; width: 24px; height: 24px; background: #F4F4F4; box-shadow: 0 0 0 2px #0A0B0E"></div>
+<div aria-hidden="true" style="position: absolute; left: 1010px; top: 540px; width: 24px; height: 24px; background: #F4F4F4; box-shadow: 0 0 0 2px #0A0B0E"></div>
+</sc-if>
+
+<div aria-hidden="true" style="position: absolute; left: 630px; top: 359px; width: 20px; height: 2px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+<div aria-hidden="true" style="position: absolute; left: 639px; top: 350px; width: 2px; height: 20px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+
+<div role="status" style="{{ msgStyle }}">{{ msg }}</div>
+
+<div role="log" aria-label="音の字幕" style="position: absolute; right: 24px; top: 470px; width: 280px; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ captions }}" as="c" hint-placeholder-count="2">
+<div style="display: flex; gap: 8px; padding: 4px 10px; background: rgba(0, 0, 0, 0.72); font-size: 14px; line-height: 20px"><span>{{ c.dir }}</span><span style="flex: 1">{{ c.text }}</span></div>
+</sc-for>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 372px; top: 640px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; width: 536px">
+<div style="position: relative; height: 56px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: rgba(12, 14, 18, 0.7); border: 3px solid #F2EFE6"><span style="font-family: 'DotGothic16', monospace; font-size: 13px; text-align: center; line-height: 16px">{{ held }}</span></div>
+<div style="height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"></div><div style="height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"></div><div style="height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"></div><div style="height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"></div><div style="height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"></div><div style="height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"></div><div style="height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"></div><div style="height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"></div>
+</div>
+
+<aside style="position: absolute; left: 24px; top: 24px; width: 420px; box-sizing: border-box; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; background: rgba(10, 18, 30, 0.9); border: 2px dashed #5AA9FF; font-size: 13px; line-height: 20px; color: #C7D6EA">
+<b style="color: #8CC4FF; font-family: 'JetBrains Mono', monospace">{{ code }}</b>
+<span style="white-space: pre-line">{{ rule }}</span>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["lure","love","cooldown","baby","shear"],"default":"love"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.state ?? 'love';
+    const R = {
+      lure: ['X1 誘う', '', '小麦', [{ dir: '◂', text: '牛が付いてくる' }], '・好物を持つと 10 ブロック以内の動物が付いてくる\n・字幕はワールドで最初の 1 回だけ\n・好物: 牛・羊 = 小麦、豚 = ジャガイモ、鶏 = 小麦の種'],
+      love: ['X1 繁殖', '', '小麦', [{ dir: '◂', text: '牛が恋をしている' }], '・好物を与えると「恋」状態 30 秒（ハート）\n・恋の同種 2 頭が近づくと子ども 1 頭＋経験値 1〜7\n・観測: entity.animals.near().loveTicks'],
+      cooldown: ['G17 繁殖できない', 'まだ繁殖できません（あと 3:20）', '小麦', [], '・繁殖した親は 5 分待つ\n・与えようとしたら理由と残り時間を 3 秒。好物は減らない\n・観測: breedCooldownTicks'],
+      baby: ['X1 子ども', '', '小麦', [{ dir: '◂', text: '子どもが生まれた' }, { dir: '·', text: '経験値を拾った' }], '・子どもは 20 分で大人。好物で残りが 10% 縮む\n・F3 の対象に「子ども · 大人まで m:ss」\n・子どもは何も落とさない'],
+      shear: ['X1 毛刈り', '', 'ハサミ', [{ dir: '▸', text: '羊の毛を刈った' }, { dir: '·', text: '羊毛 ×2' }], '・ハサミで羊毛 1〜3。刈った羊は F3 で「毛: なし」\n・草を食べると毛が戻る（草ブロックが土になる）\n・観測: sheared']
+    };
+    const r = R[s] || R.love;
+    const sheared = s === 'shear';
+    return {
+      code: r[0], msg: r[1], held: r[2], captions: r[3], rule: r[4],
+      msgStyle: r[1] ? 'position: absolute; left: 440px; top: 400px; width: 400px; box-sizing: border-box; padding: 8px 12px; text-align: center; background: rgba(12, 14, 18, 0.8); border: 2px solid #F2A93B; font-size: 15px' : 'display: none',
+      showHearts: s === 'love',
+      isBaby: s === 'baby',
+      showWool: sheared,
+      sheepStyle: 'position: absolute; left: 900px; top: 340px; width: 180px; height: 110px; background: ' + (sheared ? '#E6D2C2' : '#F4F4F4') + '; box-shadow: inset 0 0 0 ' + (sheared ? '0' : '6px') + ' #DADADA'
+    };
+  }
+}
+</script>
+</body>
+</html>

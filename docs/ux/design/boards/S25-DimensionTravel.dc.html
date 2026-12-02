@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>次元の移動</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#2A0E3A}
+</style>
+</helmet>
+<div style="{{ rootStyle }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background-image: linear-gradient(90deg, rgba(255,255,255,0.05) 50%, transparent 50%), linear-gradient(rgba(255,255,255,0.05) 50%, transparent 50%); background-size: 48px 48px, 48px 48px"></div>
+<sc-if value="{{ isWait }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 400px; width: 1280px; height: 320px; background: #4A1E1A"></div>
+<div aria-hidden="true" style="position: absolute; left: 240px; top: 40px; width: 800px; height: 640px; background: #1A0E24; box-shadow: inset 0 0 0 64px #24142E"></div>
+<div aria-hidden="true" style="{{ swirlStyle }}"></div>
+<div role="status" style="position: absolute; left: 440px; top: 260px; width: 400px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+<div style="font-family: 'DotGothic16', monospace; font-size: 30px; text-shadow: 3px 3px 0 #0A0B0E">ネザーへの門の中</div>
+<div role="progressbar" aria-label="移動まで" aria-valuemin="0" aria-valuemax="4" aria-valuenow="{{ waitSec }}" style="width: 320px; height: 14px; box-sizing: border-box; background: #0C0D11; border: 2px solid #0A0B0E; padding: 2px"><div style="{{ waitBar }}"></div></div>
+<span style="font-size: 16px; text-shadow: 2px 2px 0 #0A0B0E">移動まで {{ waitLeft }} 秒 · 門から出ると取り消し</span>
+<span style="font-size: 12px; color: #E6D6F2; text-shadow: 1px 1px 0 #0A0B0E">サバイバルは 4 秒、クリエイティブはすぐに移動。「動きを減らす」では揺らぎを止める</span>
+</div>
+</sc-if>
+<sc-if value="{{ isTravel }}" hint-placeholder-val="{{ true }}">
+<div role="status" style="position: absolute; left: 340px; top: 200px; width: 600px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<h1 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 40px; line-height: 48px; text-shadow: 3px 3px 0 #0A0B0E">{{ title }}</h1>
+<div role="progressbar" aria-label="移動先の読み込み" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" style="width: 480px; height: 22px; box-sizing: border-box; background: #0C0D11; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #4A5160; padding: 3px"><div style="height: 100%; width: 64%; background: {{ accent }}"></div></div>
+<span style="font-size: 15px; color: #E6E1F0">周りの地形を準備しています · 108 / 169 チャンク</span>
+<div style="padding: 12px 16px; background: rgba(12, 10, 18, 0.8); border: 2px solid #0A0B0E; font-size: 14px; line-height: 22px; color: #E6E1F0; text-align: center">{{ note }}</div>
+<span style="font-size: 12px; color: #C9C2DA">読み込み中は時間が止まり、ダメージを受けません（シングルプレイ）</span>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"phase":{"editor":"enum","options":["portalWait","travel"],"default":"portalWait"},"destination":{"editor":"enum","options":["nether","end","overworld"],"default":"nether"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { t: 0 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ t: this.state.t >= 40 ? 0 : this.state.t + 1 }), 100);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const d = this.props.destination ?? 'nether';
+    const wait = (this.props.phase ?? 'travel') === 'portalWait';
+    const t = this.state.t;
+    const bg = { nether: '#3A0E1E', end: '#0E0E1A', overworld: '#1A2A3A' };
+    const T = {
+      nether: ['ネザーへ移動しています', '#C24A8A', '到着予定 X 14 · Z −5（元の世界の座標 ÷ 8）\n帰りの門は到着地点に自動で作られます'],
+      end: ['エンドへ移動しています', '#9B7BEA', 'エンドからは、竜を倒すまで元の世界に戻る門は開きません\nベッドは使えません（爆発します）'],
+      overworld: ['元の世界へ戻っています', '#6CC24A', 'ベッドで設定したリスポーン地点へ戻ります']
+    };
+    const tt = T[d] || T.nether;
+    return {
+      isWait: wait, isTravel: !wait,
+      waitSec: (t / 10).toFixed(1),
+      waitLeft: ((40 - t) / 10).toFixed(1),
+      waitBar: 'height: 100%; width: ' + (t / 40 * 100) + '%; background: #C24A8A',
+      swirlStyle: 'position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(140, 60, 200, ' + (0.15 + t / 40 * 0.55).toFixed(2) + ')',
+      rootStyle: 'position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: Noto Sans JP, Hiragino Sans, sans-serif; background: ' + bg[d],
+      title: tt[0], accent: tt[1], note: tt[2].split('\n').join(' / ')
+    };
+  }
+}
+</script>
+</body>
+</html>

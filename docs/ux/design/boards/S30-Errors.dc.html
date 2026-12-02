@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>起動できないとき</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#12141A}
+a{color:#8CC4FF}a:hover{color:#BFDDFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: #12141A">
+<div role="alert" style="position: absolute; left: 290px; top: 120px; width: 700px; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; background: #1C1F26; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px {{ accent }}">
+<h1 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 28px; line-height: 36px">{{ title }}</h1>
+<p style="margin: 0; font-size: 15px; line-height: 24px; color: #D6D9E0">{{ body }}</p>
+<ul style="margin: 0; padding-left: 20px; font-size: 14px; line-height: 24px; color: #C9CDD4">
+<sc-for list="{{ tips }}" as="t" hint-placeholder-count="3"><li>{{ t.text }}</li></sc-for>
+</ul>
+<div style="display: flex; gap: 10px">
+<button type="button" style="min-height: 48px; padding: 0 22px; background: #6CC24A; color: #0F1115; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #3F8A2A; font-family: 'DotGothic16', monospace; font-size: 18px">{{ primary }}</button>
+<sc-if value="{{ hasSecondary }}" hint-placeholder-val="{{ true }}"><button type="button" style="min-height: 48px; padding: 0 22px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; font-family: 'DotGothic16', monospace; font-size: 18px">{{ secondary }}</button></sc-if>
+</div>
+<details style="font-size: 13px; color: #A9AEB8"><summary style="cursor: pointer; min-height: 32px">技術的な詳細（報告用にコピー）</summary><pre style="margin: 8px 0 0; padding: 10px; background: #0C0D11; border: 2px solid #2A2F3A; font-family: 'JetBrains Mono', monospace; font-size: 12px; white-space: pre-wrap; color: #C9CDD4">{{ detail }}</pre></details>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["webgl","storage","crash","outdated","updated","framed"],"default":"webgl"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const k = this.props.kind ?? 'webgl';
+    const K = {
+      webgl: { accent: '#FF6B5E', title: 'このブラウザでは3D表示ができません', body: 'WebGL2 が使えないため、ゲームを始められません。', tips: ['Chrome・Edge・Firefox・Safari の最新版で開いてください', 'ブラウザの設定で「ハードウェアアクセラレーション」をオンにしてください', '会社のPCでは、管理者が無効にしている場合があります'], primary: 'もう一度試す', secondary: '', detail: 'WebGL2RenderingContext unavailable\nUA: [user agent]\nbuild: v0.2.13' },
+      storage: { accent: '#F2A93B', title: 'ワールドを保存できない状態です', body: 'プライベートブラウズ、またはサイトデータの保存が禁止されているため、このタブを閉じると進行が消えます。', tips: ['通常のウィンドウで開くと保存できます', 'このまま遊ぶ場合、終了時に「ファイルに書き出す」で残せます'], primary: '保存なしで遊ぶ', secondary: 'くわしく', detail: 'IndexedDB open failed: SecurityError\nbuild: v0.2.13' },
+      crash: { accent: '#FF6B5E', title: '問題が起きたため、ゲームを止めました', body: '最後の自動保存（14:02）までのデータは残っています。もう一度開くと、そこから再開できます。', tips: ['同じ操作で繰り返し起きる場合は、下の詳細を添えて報告してください'], primary: 'タイトルへ戻る', secondary: '詳細をコピー', detail: 'Fiber failure in stage render:chunk-mesh\nsession: InGame → Unloading (forced)\nbuild: v0.2.13 · seed 4172' },
+      outdated: { accent: '#5AA9FF', title: '新しい版があります', body: '保存データは新しい版でもそのまま使えます。読み込み直すと更新されます。', tips: ['配信から届くまで最大約 10 分かかることがあります（GitHub Pages のキャッシュ）'], primary: '今すぐ更新', secondary: 'あとで', detail: 'version.json v0.3.1 · running v0.3.0' },
+      updated: { accent: '#5AA9FF', title: '新しい版に入れ替わりました', body: '続けるには読み込み直す必要があります。保存してから読み込み直します。', tips: ['プレイ中なら「保存して終了」の保存段階を通ってから読み込み直します'], primary: '保存して読み込み直す', secondary: '', detail: 'dynamic import 404: assets/audio-3f9a2c.js\nrunning v0.3.0 · live v0.3.1' },
+      framed: { accent: '#F2A93B', title: 'このページは直接開いてください', body: 'ほかのサイトの中では、カーソルの固定と保存が安定しないため遊べません。', tips: ['nerima-games.github.io/mc-host-web/ を新しいタブで開いてください'], primary: '新しいタブで開く', secondary: '', detail: 'window.top !== window.self' }
+    };
+    const c = K[k] || K.webgl;
+    return { accent: c.accent, title: c.title, body: c.body, tips: c.tips.map((t) => ({ text: t })), primary: c.primary, secondary: c.secondary, hasSecondary: !!c.secondary, detail: c.detail };
+  }
+}
+</script>
+</body>
+</html>

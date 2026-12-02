@@ -12,8 +12,8 @@ now live in [mc-server](https://github.com/nerima-games/mc-server) ([PR #1](http
 
 | Status | Rows |
 |---|---:|
-| implemented | 26 |
-| partial | 60 |
+| implemented | 25 |
+| partial | 61 |
 | missing | 5 |
 | runtime-only | 7 |
 | unaudited | 0 |
@@ -132,18 +132,20 @@ Each item below must pass before release acceptance. The performance targets use
 | DoD-1 | Complete the 98-row parity inventory. Extension behavior and `perf/fr-4.5`/`perf/fr-4.6` are excluded from this gate. | Run each in-scope package test and host end-to-end test; review the parity inventory. | 100% of in-scope rows are `implemented`, and every row has its package test and host end-to-end test. |
 | DoD-2 | Match or exceed reference content counts and IDs. | Count registered blocks, items, recipes, effect-bearing enchantments, mobs, biomes, and texture-atlas tiles; compare the block, item, recipe, mob, and biome reference ID sets with [the full inventory and registration crosswalk](./reference-content-ids.md). | Blocks ≥120; items ≥124; recipes ≥112; effect-bearing enchantments ≥24; mobs ≥20; biomes ≥13; texture tiles ≥140. Every reference block, item, recipe, mob, and biome ID resolves to a registered key through the crosswalk, and every recipe has matching inputs and result. Extra IDs and counts cannot substitute for missing reference IDs. |
 | DoD-3 | Clear the verification catalog. | Run all catalog cases S01–S17 against the browser host and classify each result as `missing`, `defect`, or pass. | `missing` = 0; high- and medium-severity `defect` = 0. |
-| DoD-4 | Complete the End journey with real input and without QA state changes. | Record one real-input playthrough from the start through defeating the End dragon and returning. | 1 completed journey; 0 state-changing QA commands; 1 recording. |
+| DoD-4 | Complete the End journey with real input and without QA state changes. | Have the real-input driver (Playwright keyboard and mouse events, no QA state changes) play one run from the start through defeating the End dragon and returning, and record it. The status site shows the recording ([ux/55](../ux/55-status-site.md)). | 1 completed journey; 0 state-changing QA commands; 1 recording. |
 | DoD-5 | Meet the performance thresholds. | Measure on SwiftShader at render distances 5 and 8; record frame-time p99; move 200 blocks and measure the time until the surrounding visible ring is fully rendered; compare memory after a two-hour session. | At distance 5: ≥65 fps. At distance 8: ≥41.7 fps. Frame-time p99: ≤50 ms. Rendering after a 200-block move: ≤5 seconds. Memory after 2 hours: ≤1.5× start. |
 | DoD-6 | Keep every repository CI green and enforce the shared conformance action. | Inspect the latest CI run for each repository and verify the action ran with its result. | Failed repository CI runs = 0; missing action runs = 0; `core` violations = 0; `effect3` violations = 0. |
 | DoD-7 | Sustain a two-hour play session without runtime or save failures. | Play continuously for 2 hours; inspect errors, crashes, and saved-world integrity afterward. | Duration = 7,200 seconds; errors = 0; crashes = 0; corrupt saves = 0. |
 | DoD-8 | Make the release playable at its public URL. | Open the published URL in a browser and complete a start-to-play smoke session. | 1 of 1 release URLs is publicly reachable and playable. |
-| DoD-9 | Obtain user acceptance. | Give the user the human-judgment package and record the decision. | 1 recorded acceptance decision is `accepted`; unresolved blocking findings = 0. The judgment remains human. |
-| DoD-10 | Deliver complete, licensed, scene-aware audio. | Check FR-A01–A05; record game output, compare event fingerprints, inspect spectra and BGM timing, count oscillator nodes, and prepare the listening package for human review. | Tracks cover all 8 scenes; each BGM track is ≥60 seconds and has multiple instruments and melodic development; every event maps to its intended audio file; all files have a recorded source and license; main-path `OscillatorNode` count = 0; the 30-minute recording and human review pass. |
-| DoD-11 | Pass the 12 UX acceptance scenarios in the next section. | Exercise real input with Playwright and complete a human playtest. | 12/12 scenarios pass. |
+| DoD-9 | Obtain acceptance. | Each repository publishes its `status/v1` results in the Pages `latest.json` or as a release attachment, and the aggregation fetches them anonymously without a personal token; the status site ([ux/55](../ux/55-status-site.md)) renders them. Hand the status site to the orchestrator and record the acceptance as an approval of the GitHub Environment `release`. The user delegated the judgment to the orchestrator on 2026-11-22, under conditions that include the independent verification cross-check. | 1 recorded acceptance decision is `accepted`; unresolved blocking findings = 0. The orchestrator makes the acceptance decision under the delegated conditions (2026-11-22), including the independent verification cross-check, and records it. |
+| DoD-10 | Deliver complete, licensed, scene-aware audio. | Check FR-A01–A05; record game output, compare event fingerprints, inspect spectra and BGM timing, count oscillator nodes, and publish the recordings and analysis on the status site. | Tracks cover all 8 scenes; each BGM track is ≥60 seconds and has multiple instruments and melodic development; every event maps to its intended audio file; all files have a recorded source and license; main-path `OscillatorNode` count = 0; the 30-minute recording passes the automated analysis (loudness, clipping, scene changes; [ux/55 §6](../ux/55-status-site.md#6-音の自動判定dod-10-の聴取の置き換え)). |
+| DoD-11 | Pass the 12 UX acceptance scenarios in the next section. | Exercise real input with Playwright. Scenario 5 uses the novice driver, which plays from on-screen text and roles only ([ux/50 §2.1](../ux/50-verification.md#21-初心者の運転手ux5)). | 12/12 scenarios pass. |
 | DoD-12 | Meet the progression targets in the next section. | Run a 10,000-seed simulation and 20 full bot playthroughs; compare both reports against every progression target. | 10,000 seeds and 20 bot runs complete; measured timing and probability outcomes meet every listed target. |
-| DoD-13 | Resolve every audit item rated high for appearance or feel. | Confirm all corresponding work units in plan v2 §4 are complete and review screenshots. | High-rated items resolved = 100%; incomplete assigned work units = 0; screenshot judgments passed = 100%. |
+| DoD-13 | Resolve every audit item rated high for appearance or feel. | Confirm all corresponding work units in plan v2 §4 are complete and compare every screen capture with its approved baseline image; baseline updates are approved through pull request review. | High-rated items resolved = 100%; incomplete assigned work units = 0; screen captures matching their baselines = 100%. |
 
 DoD-1 excludes the explicitly labeled `extension/wither` row and extension behavior that decision D9 assigns to carrots and beetroot. This document does not infer additional extension exclusions.
+
+DoD-1 exception (I-41): the following rows are not observable in the host end-to-end run and are covered by package tests and the status site instead: `content/item-types`, `content/recipes`, `perf/fr-1.1`, `perf/fr-2.2`, `perf/fr-4.2`, `performance/test-suite-count`. All other in-scope rows require a host end-to-end test.
 
 ### Verification catalog scope
 
@@ -167,9 +169,11 @@ The [verification catalog](./verification-catalog.md) defines the cases and verd
 | S14 | Audio fingerprints, spectra, 30-minute BGM timeline, and oscillator count |
 | S15 | Performance, runtime environment, and three-browser rerun |
 | S16 | Random actions, invariants, and two-hour soak |
-| S17 | Sensory proxy metrics and preparation of human-review evidence |
+| S17 | Sensory proxy metrics, published on the status site |
 
 ### Audio requirements for DoD-10
+
+BGM uses the 9 generated tracks that mc-audio 0.7.0 ships (R-ART-1, I-44); no external BGM is commissioned.
 
 | ID | Requirement |
 |---|---|
@@ -185,7 +189,7 @@ The [verification catalog](./verification-catalog.md) defines the cases and verd
 | Spectrum analysis | Measure spectral flatness, harmonic count, and change over time. Reject a single unchanging oscillator peak. |
 | BGM timeline | Record 30 minutes. Record scene changes, gaps between tracks, scene mismatches, and gain changes after volume adjustments. |
 | Oscillator monitoring | Count created `OscillatorNode` instances during play. Main-path count is 0; record any fallback use. |
-| Human review | Provide recordings of BGM by scene and all sound effects. The user accepts the listening package. |
+| Automated review | Analyze the 30-minute recording (loudness, clipping, scene changes) and publish the recordings and analysis on the status site. No human listening review (I-44). |
 
 ## Decisions D1–D16
 
@@ -196,7 +200,7 @@ The [verification catalog](./verification-catalog.md) defines the cases and verd
 | D3 | Let the simulation tick service return the number of ticks for a frame; each stage runs that many ticks. | This preserves the rule that compose's `runFrame` adds no behavior ([`docs/responsibility.md`](../responsibility.md) §2.2). |
 | D4 | Regenerate old Nether and End chunks only when they match same-seed surface-generated chunks and have no edits. Retain edited chunks and notify the world. | Preserve player-built content. |
 | D5 | Move the 230-line `browser-preview.ts` from the kit into `mc-host-web`; kit 0.5 is outside the required completion path. | The ownership map assigns this work to W5, the integration and wiring wave. |
-| D6 | Use original CC0 or CC-BY sound effects, textures, and icons; commission BGM. Keep procedural synthesis only as an audio-load fallback. Do not use original-game assets or derivatives. | Meet the quality target and avoid rights issues. |
+| D6 | Use original CC0 or CC-BY sound effects, textures, and icons. Use the 9 generated BGM tracks that mc-audio 0.7.0 ships (R-ART-1, I-44); do not commission external BGM. Keep procedural synthesis only as an audio-load fallback. Do not use original-game assets or derivatives. | Meet the quality target and avoid rights issues. |
 | D7 | Set performance targets to 65 fps at distance 5, 41.7 fps at distance 8, p99 frame time ≤50 ms, visible rendering ≤5 seconds after movement, and memory ≤1.5× after two hours. | These retain the prior measurements and provisional thresholds. |
 | D8 | Publish to GitHub Pages and private Terraform; the operator runs `apply`. | Match the previous release plan. |
 | D9 | Keep the authoritative-command applier in multiplayer; validate crops and environmental damage on the server. Treat carrots and beetroot as extensions. Set the coverage threshold after migration. | The dedicated server composes the same game modules as the browser host. |
@@ -253,7 +257,7 @@ The balance values in this table are targets. W6 compares the measured game agai
 
 ## UX acceptance scenarios
 
-Each scenario passes only when the stated behavior and timing are observed during a real-input Playwright run and human playtest.
+Each scenario passes only when the stated behavior and timing are observed during a real-input Playwright run.
 
 | # | Scenario | Pass criterion |
 |---:|---|---|
