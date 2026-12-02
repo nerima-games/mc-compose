@@ -150,7 +150,7 @@ type Check = {
 
 | DoD | 合格の条件（check から計算） | 主な check |
 |---|---|---|
-| DoD-1 | 範囲内の `ledger/*` がすべて `pass`（実装済み・パッケージのテストと host の E2E がある） | `ledger/*` |
+| DoD-1 | 範囲内の `ledger/*` がすべて `pass`（実装済み・パッケージのテストと host の E2E がある）。ただし、`content/item-types`、`content/recipes`、`perf/fr-1.1`、`perf/fr-2.2`、`perf/fr-4.2`、`performance/test-suite-count` の 6 行はパッケージのテストと状況サイトで代える（I-41） | `ledger/*` |
 | DoD-2 | `content/*`（登録数と ID の照合）がすべて `pass` | `content/*` |
 | DoD-3 | `catalog/S01〜S17` に `missing` 0、重大・中の不合格 0 | `catalog/*` |
 | DoD-4 | `journey/full` が `pass`、その run の `stateChangingQaCommands` = 0、動画がある | `journey/full` |

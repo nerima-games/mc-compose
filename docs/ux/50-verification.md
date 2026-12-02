@@ -17,7 +17,7 @@ V01〜V04 の番号は現状サイトのページに振り直した（55 §2）�
 | 合成した実ブラウザ | Playwright（**実入力の運転手**。40 §7） | **mc-host-web** `e2e/` | UX#1〜12、主導線 J1〜J16、40 の 54 行、2 周目、ポインタ、保存失敗、切断 |
 | 画面の撮影 | Playwright（全画面 × 全状態 × ja/en × 2 サイズ） | mc-host-web `e2e/screens/` | 55 の「画面」ページ、DoD-13、UX#8、a11y（axe） |
 | 音 | 録音と解析（55 §6） | mc-audio・mc-host-web | DoD-10 |
-| 進行 | 1 万シードのシミュレーションと 20 回のボット | mc-sim | DoD-12 |
+| 進行 | 1 万シードのシミュレーションと 20 回のボット | mx-gameplay `apps/balance-simulation` | DoD-12 |
 | 性能 | 80 §6 のシナリオ、compose のベンチ | mc-host-web・mc-compose | DoD-5 |
 | 公開 | 公開 URL への煙テスト | mc-host-web | DoD-8 |
 
