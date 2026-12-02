@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>村人との取引</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#3A3A2A}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #5E9BDA 0%, #A8CBEA 46%, #C9B37A 46%, #A88F58 100%)">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(8, 10, 14, 0.6)"></div>
+<div role="dialog" aria-labelledby="tr-title" style="position: absolute; left: 176px; top: 56px; width: 928px; height: 608px; box-sizing: border-box; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; background: #1C1F26; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #3A404D">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 id="tr-title" style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 26px">農家 <span style="font-size: 14px; color: #A9AEB8">見習い（2 / 5）</span></h1>
+<div role="meter" aria-label="村人の経験 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 240px; height: 6px; background: #0A0B0E"><div style="width: 60%; height: 100%; background: #6CC24A"></div></div>
+</div>
+<a href="S06-HUD.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-size: 14px; color: #C9CDD4; border: 2px solid #3A404D"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; background: #F2EFE6; color: #0F1115; border-bottom: 3px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600">Esc</span>閉じる</a>
+</div>
+<div style="display: flex; gap: 24px; flex: 1; min-height: 0">
+<div role="listbox" aria-label="取引の一覧" style="width: 400px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ offers }}" as="o" hint-placeholder-count="5">
+<button type="button" role="option" aria-selected="{{ o.selected }}" onClick="{{ o.pick }}" style="{{ o.style }}"><span style="flex: 1; text-align: left">{{ o.give }}</span><span aria-hidden="true" style="color: #A9AEB8">→</span><span style="flex: 1; text-align: right">{{ o.get }}</span><span style="font-size: 11px; color: {{ o.stockColor }}; width: 72px; text-align: right">{{ o.stock }}</span></button>
+</sc-for>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 18px; padding: 24px; background: #12141A; border: 2px solid #3A404D">
+<div style="width: 64px; height: 64px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #1C1F26; border: 2px solid #3A404D; font-family: 'DotGothic16', monospace; font-size: 13px; text-align: center">{{ cur.give }}</div>
+<svg aria-hidden="true" width="40" height="25" viewBox="0 0 8 5" shape-rendering="crispEdges"><path d="M0 2h5v1H0zM5 0h1v5H5zM6 1h1v3H6zM7 2h1v1H7z" fill="#C9CDD4"/></svg>
+<button type="button" style="width: 76px; height: 76px; background: #1E2A1C; color: #F2EFE6; border: 2px solid #6CC24A; font-family: 'DotGothic16', monospace; font-size: 13px">{{ cur.get }}</button>
+</div>
+<div style="font-size: 14px; line-height: 22px; color: #D6D9E0">{{ cur.note }}</div>
+<div style="font-size: 12px; line-height: 18px; color: #A9AEB8">一覧で選ぶと、持ち物から必要な物を自動で置きます。Shift+クリックで、持っている分だけまとめて取引します。在庫は村人が仕事場で働くと1日2回まで補充されます。</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 0 };
+  }
+  renderVals() {
+    const O = [
+      { give: '小麦 ×20', get: 'エメラルド ×1', stock: 'あと 12回', ok: true, note: '持っている小麦 34 · 最大 1 回取引できます' },
+      { give: 'ジャガイモ ×26', get: 'エメラルド ×1', stock: 'あと 16回', ok: true, note: 'ジャガイモが 26 足りません' },
+      { give: 'エメラルド ×1', get: 'パン ×6', stock: 'あと 4回', ok: true, note: '持っているエメラルド 2 · 最大 2 回' },
+      { give: 'エメラルド ×1', get: '焼いた鶏肉 ×8', stock: '在庫切れ', ok: false, note: '在庫切れ。村人が仕事場で働くと 1 日 2 回まで補充されます（品目は mx-gameplay の取引表が正）' },
+      { give: 'エメラルド ×1', get: 'リンゴ ×4', stock: 'レベル 3 で解放', ok: false, note: 'この村人が「一人前」になると取引できます' }
+    ];
+    const sel = this.state.sel;
+    const offers = O.map((o, i) => ({
+      give: o.give, get: o.get, stock: o.stock,
+      stockColor: o.ok ? '#9BE07A' : '#F6C77A',
+      selected: sel === i ? 'true' : 'false',
+      style: 'display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 12px; cursor: pointer; font-family: inherit; font-size: 14px; color: ' + (o.ok ? '#F2EFE6' : '#A9AEB8') + '; background: ' + (sel === i ? '#2A3324' : '#12141A') + '; border: 2px ' + (o.ok ? 'solid ' : 'dashed ') + (sel === i ? '#F2EFE6' : '#3A404D'),
+      pick: () => this.setState({ sel: i })
+    }));
+    return { offers: offers, cur: O[sel] };
+  }
+}
+</script>
+</body>
+</html>

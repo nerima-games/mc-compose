@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>現状 性能</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#0B1220}
+a{color:#8CC4FF;text-decoration:none}a:hover{color:#BFDDFF;text-decoration:underline}
+button:focus-visible{outline:3px solid #5AA9FF;outline-offset:1px}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 960px; overflow: hidden; box-sizing: border-box; padding: 24px 32px; display: flex; flex-direction: column; gap: 12px; color: #E6EDF7; font-family: system-ui, 'Noto Sans JP', 'Hiragino Sans', sans-serif; font-size: 13px; line-height: 20px; background: #0B1220">
+<nav aria-label="現状サイト" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -24px -32px 0; padding: 10px 32px; background: #081020; border-bottom: 2px solid #1C2A3E; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 18px"><b style="font-size: 15px; color: #E6EDF7">ツミキの大地 — 現状</b><a href="V01-StatusOverview.dc.html" style="padding: 4px 0; color: #9FB3CC">概要</a><a href="V02-StatusJourneys.dc.html" style="padding: 4px 0; color: #9FB3CC">導線</a><a href="V03-StatusScreens.dc.html" style="padding: 4px 0; color: #9FB3CC">画面</a><span aria-current="page" style="padding: 4px 0; color: #FFFFFF; border-bottom: 3px solid #5AA9FF">性能</span><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">規則と内容</span><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">音</span><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">進行</span></div>
+<div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px; color: #9FB3CC"><span>2026-11-14 04:12 時点 · main 3f9a2c1 · 公開中 v0.3.0</span><a href="S01-Title.dc.html" style="font-family: system-ui, sans-serif; font-size: 12px">ゲームを開く ↗</a></div>
+</nav>
+<header style="display: flex; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 26px; line-height: 34px">性能</h1>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #9FB3CC">nightly #31 · 2026-11-14 03:12 · T0 · v0.3.0 · 3f9a2c1</span>
+<span style="font-size: 12px; color: #9BE07A">✓ 公開 nerima-games.github.io/mc-host-web/ · v0.3.0 · 煙テスト 合格 · タイトルまで 1.9 秒（光回線相当）/ 4.2 秒（モバイル相当）</span>
+</div>
+<div role="radiogroup" aria-label="表示する範囲" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 2px solid #2A3A52">
+<sc-for list="{{ scopes }}" as="s" hint-placeholder-count="2">
+<button type="button" role="radio" aria-checked="{{ s.checked }}" onClick="{{ s.pick }}" style="{{ s.style }}">{{ s.label }}</button>
+</sc-for>
+</div>
+</header>
+
+<div role="status" style="{{ bandStyle }}"><b style="font-size: 15px">{{ band }}</b><span style="color: #C7D6EA">{{ bandSub }}</span></div>
+
+<sc-if value="{{ isGame }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: 560px 1fr; gap: 16px; flex: 1; min-height: 0">
+<section aria-labelledby="crit" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="crit" style="margin: 0; font-size: 15px">リリース条件（D7 / DoD-5 / DoD-7）</h2>
+<table style="border-collapse: collapse; font-size: 12px">
+<thead><tr style="color: #9FB3CC; text-align: left"><th style="padding: 6px 8px; border-bottom: 2px solid #2A3A52">条件</th><th style="padding: 6px 8px; border-bottom: 2px solid #2A3A52">しきい値</th><th style="padding: 6px 8px; border-bottom: 2px solid #2A3A52">最新値</th><th style="padding: 6px 8px; border-bottom: 2px solid #2A3A52">5 回の範囲</th><th style="padding: 6px 8px; border-bottom: 2px solid #2A3A52">判定</th></tr></thead>
+<tbody>
+<sc-for list="{{ crit }}" as="c" hint-placeholder-count="6">
+<tr><td style="padding: 6px 8px; border-bottom: 1px solid #1C2A3E">{{ c.name }}</td><td style="padding: 6px 8px; border-bottom: 1px solid #1C2A3E; font-family: 'JetBrains Mono', monospace">{{ c.th }}</td><td style="padding: 6px 8px; border-bottom: 1px solid #1C2A3E; font-family: 'JetBrains Mono', monospace">{{ c.v }}</td><td style="padding: 6px 8px; border-bottom: 1px solid #1C2A3E; font-family: 'JetBrains Mono', monospace; color: #9FB3CC">{{ c.r }}</td><td style="padding: 6px 8px; border-bottom: 1px solid #1C2A3E"><span style="{{ c.vs }}">{{ c.verdict }}</span></td></tr>
+</sc-for>
+</tbody>
+</table>
+<h2 style="margin: 8px 0 0; font-size: 15px">回帰</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="padding: 8px 10px; background: #2A1E10; border-left: 4px solid #F2A93B; font-size: 12px">P05 走って読み込む の p99 が 38.0 → 46.9 ms（+23%）。疑わしい変更: mc-meshing 1.8.1 → 1.8.2</div>
+</div>
+<h2 style="margin: 8px 0 0; font-size: 15px">測れなかったもの</h2>
+<span style="font-size: 12px; color: #9FB3CC">GPU タイマーが使えません（SwiftShader）· Firefox・Safari ではヒープを測れません · 2 回目の計測は負荷が高すぎたため捨てました（1 分平均 34.2）</span>
+</section>
+
+<section aria-labelledby="trend" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="trend" style="margin: 0; font-size: 15px">推移（直近 30 回）· 点線は依存の版が変わった回</h2>
+<sc-for list="{{ charts }}" as="ch" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; background: #0E1C2E; border: 2px solid #2A3A52">
+<div style="display: flex; justify-content: space-between; font-size: 12px"><b>{{ ch.title }}</b><span style="font-family: 'JetBrains Mono', monospace; color: #9FB3CC">{{ ch.latest }}</span></div>
+<svg viewBox="0 0 600 90" width="600" height="90" role="img" aria-label="{{ ch.aria }}">
+<line x1="0" x2="600" y1="{{ ch.thY }}" y2="{{ ch.thY }}" stroke="#FF6B5E" stroke-dasharray="4 3" stroke-width="1"/>
+<line x1="{{ ch.depX }}" x2="{{ ch.depX }}" y1="0" y2="90" stroke="#9FB3CC" stroke-dasharray="2 3" stroke-width="1"/>
+<text x="{{ ch.depTx }}" y="12" fill="#9FB3CC" font-size="10" font-family="JetBrains Mono, monospace">{{ ch.dep }}</text>
+<polyline points="{{ ch.pts }}" fill="none" stroke="#5AA9FF" stroke-width="2"/>
+<text x="4" y="{{ ch.thTy }}" fill="#FF9A90" font-size="10" font-family="JetBrains Mono, monospace">{{ ch.th }}</text>
+</svg>
+</div>
+</sc-for>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ isCompose }}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="cmp" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="cmp" style="margin: 0; font-size: 15px">この repo（mc-compose）· pnpm perf:compose / perf:suite</h2>
+<table style="border-collapse: collapse; font-size: 12px; width: 100%">
+<thead><tr style="color: #9FB3CC; text-align: left"><th style="padding: 6px 8px; border-bottom: 2px solid #2A3A52">項目</th><th style="padding: 6px 8px; border-bottom: 2px solid #2A3A52">計測値</th><th style="padding: 6px 8px; border-bottom: 2px solid #2A3A52">上限</th><th style="padding: 6px 8px; border-bottom: 2px solid #2A3A52">直近 30 回</th><th style="padding: 6px 8px; border-bottom: 2px solid #2A3A52">判定</th></tr></thead>
+<tbody>
+<sc-for list="{{ comp }}" as="c" hint-placeholder-count="9">
+<tr><td style="padding: 6px 8px; border-bottom: 1px solid #1C2A3E">{{ c.name }}</td><td style="padding: 6px 8px; border-bottom: 1px solid #1C2A3E; font-family: 'JetBrains Mono', monospace">{{ c.v }}</td><td style="padding: 6px 8px; border-bottom: 1px solid #1C2A3E; font-family: 'JetBrains Mono', monospace">{{ c.th }}</td><td style="padding: 6px 8px; border-bottom: 1px solid #1C2A3E"><svg viewBox="0 0 160 20" width="160" height="20" aria-hidden="true"><polyline points="{{ c.spark }}" fill="none" stroke="#5AA9FF" stroke-width="1.5"/></svg></td><td style="padding: 6px 8px; border-bottom: 1px solid #1C2A3E"><span style="{{ c.vs }}">{{ c.verdict }}</span></td></tr>
+</sc-for>
+</tbody>
+</table>
+<div style="padding: 10px 12px; background: #0E1C2E; border: 2px solid #2A3A52; font-size: 12px; color: #C7D6EA">C02（フレームの編成）が上限を超えたら compose のバグ。それ以外の遅さは、ゲームの推移で版が変わった依存パッケージから疑う。PR の説明には <span style="font-family: 'JetBrains Mono', monospace">pnpm perf:compose</span> の出力を貼る。</div>
+<h2 style="margin: 8px 0 0; font-size: 15px">依存の版の変化（直近 5 回）</h2>
+<div style="display: flex; flex-direction: column; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<span>#31 2026-11-14  mc-meshing 1.8.1 → 1.8.2</span>
+<span>#29 2026-11-12  mx-ui 0.8.4 → 0.9.0</span>
+<span>#27 2026-11-10  compose（stage 41 → 42: ui:overlay-sync）</span>
+</div>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scope":{"editor":"enum","options":["game","compose"],"default":"game"},"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { scope: null }; }
+  renderVals() {
+    const scope = this.state.scope || this.props.scope || 'game';
+    const ok = 'padding: 1px 8px; border: 2px solid #6CC24A; color: #9BE07A';
+    const ng = 'padding: 1px 8px; border: 2px solid #FF6B5E; color: #FFB3AC';
+    const na = 'padding: 1px 8px; border: 2px solid #4A5160; color: #9FB3CC';
+    const crit = [
+      ['R1 描画距離 5 の fps', '≥ 65', '66.2', '65.4–67.0', ok, '✓ 合格'],
+      ['R2 描画距離 8 の fps', '≥ 41.7', '43.0', '42.1–43.8', ok, '✓ 合格'],
+      ['R3 フレーム時間 p99', '≤ 50 ms', '46.9', '44.0–49.2', ok, '✓ 合格'],
+      ['R4 200 ブロック移動', '≤ 5 s', '3.8', '3.5–4.4', ok, '✓ 合格'],
+      ['R5 2 時間後のメモリ', '≤ 1.5 倍', '1.31', 'v0.2.13', 'padding: 1px 8px; border: 2px solid #F2A93B; color: #F6C77A', '◷ 古い'],
+      ['R6 2 時間のエラー', '0', '0', 'v0.2.13', 'padding: 1px 8px; border: 2px solid #F2A93B; color: #F6C77A', '◷ 古い']
+    ].map(([name, th, v, r, vs, verdict]) => ({ name, th, v, r, vs, verdict }));
+    const series = (base, amp, n, bump) => { const a = []; for (let i = 0; i < n; i++) a.push(base + Math.sin(i * 1.3) * amp + (i >= bump ? amp * 2.2 : 0)); return a; };
+    const chart = (title, vals, th, lo, hi, unit, latest, dep, depAt) => {
+      const y = (v) => 85 - (v - lo) / (hi - lo) * 80;
+      const pts = vals.map((v, i) => (i * 600 / (vals.length - 1)).toFixed(1) + ',' + y(v).toFixed(1)).join(' ');
+      const depX = (depAt * 600 / (vals.length - 1)).toFixed(1);
+      return { title, pts, thY: y(th).toFixed(1), thTy: (y(th) - 3).toFixed(1), th: 'しきい値 ' + th + ' ' + unit, latest, dep, depX, depTx: (Number(depX) + 4).toFixed(1), aria: title + '。最新 ' + latest };
+    };
+    const charts = [
+      chart('R1 描画距離 5 の fps', series(66.5, 0.6, 30, 99), 65, 60, 70, 'fps', '66.2 fps', 'mx-ui 0.9.0', 27),
+      chart('R2 描画距離 8 の fps', series(43, 0.5, 30, 99), 41.7, 38, 48, 'fps', '43.0 fps', 'mx-ui 0.9.0', 27),
+      chart('P05 走って読み込む · p99', series(38, 1.2, 30, 29), 50, 20, 60, 'ms', '46.9 ms ↑', 'mc-meshing 1.8.2', 29),
+      chart('R4 200 ブロック移動', series(3.9, 0.2, 30, 99), 5, 2, 6, 's', '3.8 s', 'mx-ui 0.9.0', 27)
+    ];
+    const spark = (base, amp) => { const a = []; for (let i = 0; i < 30; i++) a.push((i * 160 / 29).toFixed(1) + ',' + (10 - Math.sin(i * 1.7) * amp - base).toFixed(1)); return a.join(' '); };
+    const comp = [
+      ['C01 合成の組み立て', '12.4 ms', '50 ms', ok, '✓ 合格'],
+      ['C02 フレームの編成（40 stage）', '8.1 µs', '20 µs', ok, '✓ 合格'],
+      ['C03 tick の配分', '回数一致 · 2.0 µs/tick', 'ずれ 0 · 5 µs', ok, '✓ 合格'],
+      ['C04 セッションの遷移', '0.3 µs/件', '1 µs', ok, '✓ 合格'],
+      ['C05 保存して終了（S13）', '1.15 s', '3 s', ok, '✓ 合格'],
+      ['C06 QA レジストリのマージ', '1.8 ms', '5 ms', ok, '✓ 合格'],
+      ['C07 単体テスト', '61 ファイル · 802 件 · 41 s', '時間 +25% まで', ok, '✓ 合格'],
+      ['C08 型検査 / 出力', '22 s / 14 KB', '60 s / 20 KB', ok, '✓ 合格'],
+      ['C09 依存の版', '14 パッケージ', '—', na, '記録']
+    ].map(([name, v, th, vs, verdict], i) => ({ name, v, th, vs, verdict, spark: spark(0, 3 + (i % 3)) }));
+    const scopes = [['game', 'ゲーム'], ['compose', 'この repo（compose）']].map(([id, label]) => ({
+      label, checked: scope === id ? 'true' : 'false',
+      style: 'min-height: 40px; padding: 0 14px; cursor: pointer; border: 0; font-family: inherit; font-size: 13px; color: ' + (scope === id ? '#FFFFFF' : '#9FB3CC') + '; background: ' + (scope === id ? '#1A3A5E' : 'transparent'),
+      pick: () => this.setState({ scope: id })
+    }));
+    return {
+      scopes, isGame: scope === 'game', isCompose: scope === 'compose', crit, charts, comp,
+      band: 'リリース条件 R1〜R6: 4 / 6 合格 · 古い 2 · 回帰 1 件',
+      bandSub: 'R5・R6 は v0.2.13 のリリースで測った値（2 時間の計測はリリースのジョブだけで行う）。回帰は担当（mc-meshing）に通知済み',
+      bandStyle: 'display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; background: #2A1E10; border: 2px solid #F2A93B'
+    };
+  }
+}
+</script>
+</body>
+</html>

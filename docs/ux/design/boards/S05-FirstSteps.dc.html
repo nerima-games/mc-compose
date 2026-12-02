@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>はじめの操作</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#5E9BDA}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: linear-gradient(180deg, #5E9BDA 0%, #A8CBEA 70%, #CFE0E8 100%)">
+<div style="position: absolute; left: 1040px; top: 60px; width: 64px; height: 64px; background: #FFF1B8; box-shadow: 0 0 0 10px rgba(255, 241, 184, 0.25)"></div>
+<div style="position: absolute; left: 820px; top: 110px; width: 200px; height: 28px; background: #F4F7FA"></div>
+<div style="position: absolute; left: 860px; top: 82px; width: 120px; height: 28px; background: #F4F7FA"></div>
+<div style="position: absolute; left: 260px; top: 150px; width: 160px; height: 24px; background: #EEF3F7"></div>
+<div style="position: absolute; left: 0; top: 330px; width: 1280px; height: 180px; background: #8FB0C8; clip-path: polygon(0 80px, 160px 80px, 160px 40px, 320px 40px, 320px 80px, 480px 80px, 480px 120px, 640px 120px, 640px 60px, 800px 60px, 800px 20px, 960px 20px, 960px 60px, 1120px 60px, 1120px 100px, 1280px 100px, 1280px 180px, 0 180px)"></div>
+<div style="position: absolute; left: 0; top: 400px; width: 1280px; height: 200px; background: #6E9F55; clip-path: polygon(0 60px, 200px 60px, 200px 20px, 360px 20px, 360px 60px, 520px 60px, 520px 100px, 760px 100px, 760px 60px, 920px 60px, 920px 0, 1080px 0, 1080px 40px, 1280px 40px, 1280px 200px, 0 200px)"></div>
+<div style="position: absolute; left: 0; top: 500px; width: 1280px; height: 220px; background-color: #5FA03A; background-image: linear-gradient(90deg, rgba(0,0,0,0.10) 2px, transparent 2px), linear-gradient(rgba(0,0,0,0.10) 2px, transparent 2px); background-size: 80px 44px"></div>
+<div style="position: absolute; left: 584px; top: 176px; width: 112px; height: 344px; background: repeating-linear-gradient(90deg, #6B4A2E 0 14px, #5A3D25 14px 20px); box-shadow: inset 0 -2px 0 #3E2A1C"></div>
+<div style="position: absolute; left: 440px; top: 0; width: 400px; height: 120px; background: #3F7D33; box-shadow: inset 40px 40px 0 #356B2B"></div>
+<div style="position: absolute; left: 400px; top: 80px; width: 480px; height: 112px; background: #3F7D33; box-shadow: inset -80px -40px 0 #356B2B"></div>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 630px; top: 359px; width: 20px; height: 2px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+<div aria-hidden="true" style="position: absolute; left: 639px; top: 350px; width: 2px; height: 20px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+
+<section aria-label="はじめの操作" style="position: absolute; left: 32px; top: 104px; width: 388px; box-sizing: border-box; padding: 18px; display: flex; flex-direction: column; gap: 10px; background: rgba(12, 14, 18, 0.82); border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #3A404D">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h2 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 22px">はじめの操作</h2>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #8FD16E">{{ doneCount }} / 5</span>
+</div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+<button type="button" onClick="{{ r.toggle }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}">
+<span style="{{ r.checkStyle }}">{{ r.mark }}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-size: 16px; line-height: 22px; font-weight: 700">{{ r.label }}</span><span style="font-size: 13px; line-height: 18px; color: #C9CDD4">{{ r.how }}</span></span>
+<span style="display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 28px; padding: 0 8px; box-sizing: border-box; background: #F2EFE6; color: #0F1115; border-bottom: 3px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600">{{ r.key }}</span>
+</button>
+</sc-for>
+<sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}">
+<a href="S06-HUD.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 48px; background: #6CC24A; color: #0F1115; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #3F8A2A; font-family: 'DotGothic16', monospace; font-size: 18px">ばっちり！ ガイドをしまう</a>
+</sc-if>
+<div style="font-size: 12px; line-height: 18px; color: #C9CDD4">試した操作にはチェックが付きます。<span style="font-family: 'JetBrains Mono', monospace">H</span> で遊び方をいつでも開けます（<span style="font-family: 'JetBrains Mono', monospace">F1</span> は HUD を隠す）。</div>
+</section>
+
+<div role="group" aria-label="体力 20 / 20" style="position: absolute; left: 372px; top: 604px; display: flex; gap: 2px">
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+</div>
+<div role="group" aria-label="満腹度 20 / 20" style="position: absolute; left: 728px; top: 604px; width: 180px; display: flex; gap: 2px; justify-content: flex-end">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="#C9874A"/><path d="M1 6h1v1H1z" fill="#F2EFE6"/></svg>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="#C9874A"/><path d="M1 6h1v1H1z" fill="#F2EFE6"/></svg>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="#C9874A"/><path d="M1 6h1v1H1z" fill="#F2EFE6"/></svg>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="#C9874A"/><path d="M1 6h1v1H1z" fill="#F2EFE6"/></svg>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="#C9874A"/><path d="M1 6h1v1H1z" fill="#F2EFE6"/></svg>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="#C9874A"/><path d="M1 6h1v1H1z" fill="#F2EFE6"/></svg>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="#C9874A"/><path d="M1 6h1v1H1z" fill="#F2EFE6"/></svg>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="#C9874A"/><path d="M1 6h1v1H1z" fill="#F2EFE6"/></svg>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="#C9874A"/><path d="M1 6h1v1H1z" fill="#F2EFE6"/></svg>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="#C9874A"/><path d="M1 6h1v1H1z" fill="#F2EFE6"/></svg>
+</div>
+<div role="group" aria-label="経験値 レベル 0" style="position: absolute; left: 372px; top: 626px; width: 536px; height: 8px; background: #0C0D11; border: 2px solid #0A0B0E; box-sizing: border-box"></div>
+
+<div role="toolbar" aria-label="ホットバー（選択中: 1）" style="position: absolute; left: 372px; top: 640px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; width: 536px">
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.7); border: 3px solid #F2EFE6; box-shadow: 0 0 0 2px #0A0B0E"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #C9CDD4">1</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">2</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">3</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">4</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">5</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">6</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">7</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">8</span></div>
+<div style="position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160"><span style="position: absolute; left: 4px; top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9AEB8">9</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { done: {} };
+  }
+  renderVals() {
+    const done = this.state.done;
+    const defs = [
+      { id: 'look', label: '見回す', how: 'マウスを動かす', key: 'マウス' },
+      { id: 'move', label: '歩く', how: 'W A S D で移動、Space でジャンプ', key: 'WASD' },
+      { id: 'mine', label: '掘る・叩く', how: '左ボタンを押し続ける', key: '左' },
+      { id: 'inv', label: '持ち物とクラフト', how: 'インベントリを開く', key: 'E' },
+      { id: 'pause', label: '一時停止・設定', how: 'メニューを開く', key: 'Esc' }
+    ];
+    const rows = defs.map((d) => {
+      const on = !!done[d.id];
+      return {
+        label: d.label, how: d.how, key: d.key,
+        pressed: on ? 'true' : 'false',
+        mark: on ? '✓' : '',
+        style: 'display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 10px; cursor: pointer; font-family: inherit; color: #F2EFE6; ' + (on ? 'background: rgba(108, 194, 74, 0.16); border: 2px solid #6CC24A' : 'background: rgba(28, 31, 38, 0.9); border: 2px solid #3A404D'),
+        checkStyle: 'flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; font-size: 16px; font-weight: 700; color: #0F1115; border: 2px solid ' + (on ? '#6CC24A; background: #6CC24A' : '#6B7280; background: transparent'),
+        toggle: () => this.setState({ done: { ...done, [d.id]: !on } })
+      };
+    });
+    const doneCount = defs.filter((d) => done[d.id]).length;
+    return { rows: rows, doneCount: doneCount, allDone: doneCount === 5 };
+  }
+}
+</script>
+</body>
+</html>

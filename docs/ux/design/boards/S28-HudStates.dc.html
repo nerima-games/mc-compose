@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>HUDの通知と状態</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#1A3A5A}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #2A5A8A 0%, #1A3A5A 100%)">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; box-shadow: inset 0 0 120px 30px rgba(200, 20, 20, 0.55)"></div>
+<div aria-hidden="true" style="position: absolute; left: 630px; top: 359px; width: 20px; height: 2px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+<div aria-hidden="true" style="position: absolute; left: 639px; top: 350px; width: 2px; height: 20px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+
+<div role="group" aria-label="エンドの竜 体力 48%" style="position: absolute; left: 440px; top: 16px; width: 400px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<span style="font-family: 'DotGothic16', monospace; font-size: 16px; text-shadow: 2px 2px 0 #0A0B0E">エンドの竜</span>
+<div style="width: 400px; height: 10px; background: #0A0B0E; border: 2px solid #0A0B0E; box-sizing: border-box"><div style="width: 48%; height: 100%; background: #D15BD1"></div></div>
+</div>
+<div style="position: absolute; left: 540px; top: 64px; width: 200px; display: flex; justify-content: center; gap: 8px; padding: 4px 8px; background: rgba(0,0,0,0.55); font-size: 14px"><span aria-hidden="true" style="color: #FF8A80">▲</span>倒れた場所 84m</div>
+
+<div style="position: absolute; right: 16px; top: 16px; width: 340px; display: flex; flex-direction: column; gap: 8px">
+<div role="status" style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; background: rgba(18, 20, 26, 0.94); border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #F2A93B"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M1 1h6v1H1zM0 2h2v1H0zM6 2h2v1H6z" fill="#9A9A9A"/><path d="M4 2h1v1H4zM3 3h1v2H3zM2 5h1v2H2z" fill="#6B4A2E"/></svg><div style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #F6C77A">進捗を達成</span><b style="font-size: 15px">石器時代 — 石のツルハシを作る</b></div></div>
+<div role="status" style="display: flex; gap: 12px; align-items: center; padding: 10px 12px; background: rgba(18, 20, 26, 0.94); border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #5AA9FF"><div style="display: flex; flex-direction: column; flex: 1"><span style="font-size: 12px; color: #8CC4FF">スクリーンショットを保存しました</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C9CDD4">2026-11-13_14-32-05.png</span></div><button type="button" style="min-height: 36px; padding: 0 10px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; font-family: inherit; font-size: 13px">開く</button></div>
+<sc-if value="{{ isDefault }}" hint-placeholder-val="{{ true }}"><div role="status" style="padding: 8px 12px; background: rgba(18, 20, 26, 0.94); border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #6CC24A; font-size: 14px">レベルアップ！ <b style="font-family: 'DotGothic16', monospace; color: #9BE07A">レベル 5</b></div></sc-if>
+<sc-if value="{{ isSystem }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 8px 12px; background: rgba(18, 20, 26, 0.94); border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #F2A93B; font-size: 14px">持ち物がいっぱいです — 拾えなかった物は 5 分で消えます</div><div role="status" style="padding: 8px 12px; background: rgba(18, 20, 26, 0.94); border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #F2A93B; font-size: 14px">ベッドが見つからないか、ふさがれていました — 初期地点に戻りました</div></sc-if>
+</div>
+
+<div role="list" aria-label="効果" style="position: absolute; left: 16px; top: 16px; display: flex; flex-direction: column; gap: 6px">
+<div role="listitem" style="display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: rgba(0,0,0,0.55); font-size: 14px"><span style="width: 20px; height: 20px; background: #7CC7E8"></span>俊敏 II <span style="font-family: 'JetBrains Mono', monospace; color: #C9CDD4">2:41</span></div>
+<div role="listitem" style="display: flex; align-items: center; gap: 8px; padding: 4px 8px; background: rgba(0,0,0,0.55); font-size: 14px; border-left: 4px solid #FF6B5E"><span style="width: 20px; height: 20px; background: #5E9A3A"></span>毒 <span style="font-family: 'JetBrains Mono', monospace; color: #FF8A80">0:08</span></div>
+</div>
+
+<div role="group" aria-label="防具 6 / 20" style="position: absolute; left: 372px; top: 562px; display: flex; gap: 2px">
+<span style="width: 16px; height: 16px; background: #C9CDD4; border: 2px solid #0A0B0E; box-sizing: border-box"></span><span style="width: 16px; height: 16px; background: #C9CDD4; border: 2px solid #0A0B0E; box-sizing: border-box"></span><span style="width: 16px; height: 16px; background: #C9CDD4; border: 2px solid #0A0B0E; box-sizing: border-box"></span><span style="width: 16px; height: 16px; background: #3A3F4B; border: 2px solid #0A0B0E; box-sizing: border-box"></span><span style="width: 16px; height: 16px; background: #3A3F4B; border: 2px solid #0A0B0E; box-sizing: border-box"></span>
+</div>
+<div role="group" aria-label="息 4 / 10" style="position: absolute; left: 728px; top: 582px; width: 180px; display: flex; gap: 2px; justify-content: flex-end">
+<span style="width: 14px; height: 14px; border-radius: 50%; background: #8CC4FF; border: 2px solid #0A0B0E; box-sizing: border-box"></span><span style="width: 14px; height: 14px; border-radius: 50%; background: #8CC4FF; border: 2px solid #0A0B0E; box-sizing: border-box"></span><span style="width: 14px; height: 14px; border-radius: 50%; background: #8CC4FF; border: 2px solid #0A0B0E; box-sizing: border-box"></span><span style="width: 14px; height: 14px; border-radius: 50%; background: #8CC4FF; border: 2px solid #0A0B0E; box-sizing: border-box"></span>
+</div>
+<div role="group" aria-label="体力 3 / 20（危険）" style="position: absolute; left: 372px; top: 604px; display: flex; gap: 2px">
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h1v3H5v1H4V6H3V5H2V4H1z" fill="#FF5A5F"/></svg>
+<span style="margin-left: 6px; font-size: 13px; color: #FF8A80; text-shadow: 1px 1px 0 #0A0B0E">体力が少なくなっています</span>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 372px; top: 640px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; width: 536px">
+<div style="height: 56px; background: rgba(12,14,18,0.7); border: 3px solid #F2EFE6; box-sizing: border-box"></div><div style="height: 56px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 56px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 56px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 56px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 56px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 56px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 56px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div><div style="height: 56px; background: rgba(12,14,18,0.55); border: 2px solid #4A5160; box-sizing: border-box"></div>
+</div>
+
+<div style="position: absolute; left: 16px; top: 420px; width: 300px; box-sizing: border-box; padding: 10px 12px; background: rgba(10, 18, 30, 0.92); border: 2px dashed #5AA9FF; font-size: 12px; line-height: 18px; color: #C7D6EA">この画面は HUD の部品の一覧です（同時に出ることは少ない）。<br>· 通知は右上に最大3つ、古い順に消える（5秒）<br>· ボス体力は上中央、その下に倒れた場所の方角<br>· 低体力（≤4）の赤い縁は「動きを減らす」でも静止表示<br>· クリエイティブでは体力・満腹度・防具・息を出さない</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"toasts":{"editor":"enum","options":["default","system"],"default":"default"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const t = this.props.toasts ?? 'default';
+    return { isDefault: t === 'default', isSystem: t === 'system' };
+  }
+}
+</script>
+</body>
+</html>

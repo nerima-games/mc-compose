@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ワールド一覧</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#0E1630}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; background: linear-gradient(180deg, #0E1630 0%, #22335C 55%, #5B4E6E 100%); color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(8, 10, 14, 0.6)"></div>
+
+<div style="position: absolute; left: 120px; top: 32px; width: 1040px; height: 656px; box-sizing: border-box; padding: 24px 32px; display: flex; flex-direction: column; gap: 16px; background: rgba(18, 20, 26, 0.95); border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #3A404D">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<h1 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 32px; line-height: 40px">ワールド一覧</h1>
+<div style="display: flex; gap: 12px; align-items: center">
+<label for="q" style="font-size: 13px; color: #C9CDD4">検索</label>
+<input id="q" type="search" placeholder="ワールド名" style="width: 220px; height: 44px; box-sizing: border-box; padding: 0 12px; background: #0C0D11; color: #F2EFE6; border: 2px solid #4A5160; font-family: 'Noto Sans JP', sans-serif; font-size: 15px">
+<a href="S01-Title.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-size: 14px; color: #C9CDD4; border: 2px solid #3A404D"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; background: #F2EFE6; color: #0F1115; border-bottom: 3px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600">Esc</span>戻る</a>
+</div>
+</div>
+
+<div role="list" style="display: flex; flex-direction: column; gap: 8px">
+<div role="listitem" style="display: flex; align-items: center; gap: 16px; padding: 12px; background: #1E2A1C; border: 2px solid #6CC24A">
+<div aria-hidden="true" style="position: relative; width: 120px; height: 68px; flex: none; background: #8EB9E3; overflow: hidden; border: 2px solid #0A0B0E"><div style="position: absolute; left: 0; bottom: 0; width: 120px; height: 28px; background: #5FA03A; box-shadow: inset 0 -16px 0 #6B4A2E"></div><div style="position: absolute; left: 70px; top: 18px; width: 24px; height: 24px; background: #2F6B2A"></div></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: baseline; gap: 12px"><span style="font-family: 'DotGothic16', monospace; font-size: 22px; line-height: 28px">森の拠点</span><span style="font-size: 12px; padding: 1px 8px; background: #6CC24A; color: #0F1115; font-weight: 700">最後に遊んだ</span></div>
+<div style="font-size: 13px; line-height: 20px; color: #C9CDD4">サバイバル · ノーマル · 4時間12分 · 昨日 21:14 · 3日目の朝</div>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="S04-Loading.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-width: 112px; min-height: 52px; background: #6CC24A; color: #0F1115; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #3F8A2A, inset 0 2px 0 #9BE07A; font-family: 'DotGothic16', monospace; font-size: 20px">遊ぶ</a>
+<button type="button" aria-label="森の拠点のその他の操作" style="min-width: 52px; min-height: 52px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24; font-size: 20px; letter-spacing: 2px">···</button>
+</div>
+</div>
+
+<div role="listitem" style="display: flex; align-items: center; gap: 16px; padding: 12px; background: #1C1F26; border: 2px solid #3A404D">
+<div aria-hidden="true" style="position: relative; width: 120px; height: 68px; flex: none; background: #D9C9A0; overflow: hidden; border: 2px solid #0A0B0E"><div style="position: absolute; left: 0; bottom: 0; width: 120px; height: 30px; background: #E3CF8E; box-shadow: inset 0 -12px 0 #C9AE68"></div><div style="position: absolute; left: 20px; top: 26px; width: 8px; height: 16px; background: #5E8F3A"></div></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'DotGothic16', monospace; font-size: 22px; line-height: 28px">砂漠の塔</span>
+<div style="font-size: 13px; line-height: 20px; color: #C9CDD4">クリエイティブ · 52分 · 11月9日</div>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="S04-Loading.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-width: 112px; min-height: 52px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24, inset 0 2px 0 #4A5160; font-family: 'DotGothic16', monospace; font-size: 20px">遊ぶ</a>
+<button type="button" aria-label="砂漠の塔のその他の操作" style="min-width: 52px; min-height: 52px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24; font-size: 20px; letter-spacing: 2px">···</button>
+</div>
+</div>
+
+<div role="listitem" style="display: flex; align-items: center; gap: 16px; padding: 12px; background: #1C1F26; border: 2px solid #3A404D">
+<div aria-hidden="true" style="position: relative; width: 120px; height: 68px; flex: none; background: #CFE3F2; overflow: hidden; border: 2px solid #0A0B0E"><div style="position: absolute; left: 0; bottom: 0; width: 120px; height: 26px; background: #F4F7FA; box-shadow: inset 0 -12px 0 #8C9BA8"></div></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: baseline; gap: 12px"><span style="font-family: 'DotGothic16', monospace; font-size: 22px; line-height: 28px">雪原のテスト</span><span style="font-size: 12px; padding: 1px 8px; background: #F2A93B; color: #0F1115; font-weight: 700">要確認</span></div>
+<div style="font-size: 13px; line-height: 20px; color: #F6C77A">前回の終了処理が完了していません。開くと最後の保存から復元します（失われる可能性: 最大 5 秒分）</div>
+</div>
+<div style="display: flex; gap: 8px">
+<a href="S04-Loading.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-width: 112px; min-height: 52px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24, inset 0 2px 0 #4A5160; font-family: 'DotGothic16', monospace; font-size: 20px">復元して遊ぶ</a>
+<button type="button" aria-label="雪原のテストのその他の操作" style="min-width: 52px; min-height: 52px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24; font-size: 20px; letter-spacing: 2px">···</button>
+</div>
+</div>
+</div>
+
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px; font-size: 13px; color: #C9CDD4">
+<span>このサイト全体の保存容量</span>
+<div aria-hidden="true" style="width: 160px; height: 10px; background: #0C0D11; border: 2px solid #3A404D"><div style="width: 18%; height: 100%; background: #6CC24A"></div></div>
+<span style="font-family: 'JetBrains Mono', monospace">[使用量] / [上限]</span>
+<span style="color: #A9AEB8">うちこのゲームのワールド [合計]</span>
+</div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="min-height: 52px; padding: 0 18px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24, inset 0 2px 0 #4A5160; font-family: 'DotGothic16', monospace; font-size: 18px">ファイルから読み込む</button>
+<a href="S02-NewWorld.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; background: #6CC24A; color: #0F1115; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #3F8A2A, inset 0 2px 0 #9BE07A; font-family: 'DotGothic16', monospace; font-size: 18px">新しいワールド</a>
+</div>
+</div>
+</div>
+
+<sc-if value="{{ showDelete }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(4, 5, 8, 0.72)"></div>
+<div role="dialog" aria-labelledby="del-title" style="position: absolute; left: 380px; top: 196px; width: 520px; box-sizing: border-box; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; background: #1C1F26; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #FF6B5E">
+<h2 id="del-title" style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 24px">「森の拠点」を削除しますか？</h2>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: #D6D9E0">4時間12分の進行が消え、元に戻せません。残したい場合は先に「書き出す」でファイルに保存してください。</p>
+<label for="confirm" style="font-size: 13px; color: #C9CDD4">確認のためワールド名を入力</label>
+<input id="confirm" type="text" placeholder="森の拠点" style="height: 44px; box-sizing: border-box; padding: 0 12px; background: #0C0D11; color: #F2EFE6; border: 2px solid #4A5160; font-family: 'Noto Sans JP', sans-serif; font-size: 15px">
+<div style="display: flex; gap: 8px; justify-content: flex-end">
+<button type="button" style="min-height: 48px; padding: 0 18px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; font-family: 'DotGothic16', monospace; font-size: 18px">書き出す</button>
+<button type="button" style="min-height: 48px; padding: 0 18px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; font-family: 'DotGothic16', monospace; font-size: 18px">やめる</button>
+<button type="button" disabled style="min-height: 48px; padding: 0 18px; background: #5A2420; color: #F6C3BE; border: 2px solid #0A0B0E; font-family: 'DotGothic16', monospace; font-size: 18px">削除する</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"showDelete":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { showDelete: this.props.showDelete ?? false };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>現状 概要</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#0B1220}
+a{color:#8CC4FF;text-decoration:none}a:hover{color:#BFDDFF;text-decoration:underline}
+button:focus-visible,a:focus-visible{outline:3px solid #5AA9FF;outline-offset:1px}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 960px; overflow: hidden; box-sizing: border-box; padding: 24px 32px; display: flex; flex-direction: column; gap: 16px; color: #E6EDF7; font-family: system-ui, 'Noto Sans JP', 'Hiragino Sans', sans-serif; font-size: 13px; line-height: 20px; background: #0B1220">
+<nav aria-label="現状サイト" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: -24px -32px 0; padding: 10px 32px; background: #081020; border-bottom: 2px solid #1C2A3E; font-size: 13px">
+<div style="display: flex; align-items: center; gap: 18px"><b style="font-size: 15px; color: #E6EDF7">ツミキの大地 — 現状</b><span aria-current="page" style="padding: 4px 0; color: #FFFFFF; border-bottom: 3px solid #5AA9FF">概要</span><a href="V02-StatusJourneys.dc.html" style="padding: 4px 0; color: #9FB3CC">導線</a><a href="V03-StatusScreens.dc.html" style="padding: 4px 0; color: #9FB3CC">画面</a><a href="V04-PerfHistory.dc.html" style="padding: 4px 0; color: #9FB3CC">性能</a><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">規則と内容</span><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">音</span><span title="仕様は 55 §5" style="padding: 4px 0; color: #6F819A">進行</span></div>
+<div style="display: flex; align-items: center; gap: 12px; font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px; color: #9FB3CC"><span>2026-11-14 04:12 時点 · main 3f9a2c1 · 公開中 v0.3.0</span><a href="S01-Title.dc.html" style="font-family: system-ui, sans-serif; font-size: 12px">ゲームを開く ↗</a></div>
+</nav>
+<div role="status" style="{{ bandStyle }}">
+<b style="font-size: 18px; line-height: 26px">{{ band }}</b>
+<span style="color: #C7D6EA">不合格 4 · 古い 2 · 未実装 1 · 前回（2026-11-13 04:10）から ✕→✓ 2 件、✓→✕ 1 件</span>
+</div>
+
+<section aria-labelledby="dod" style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 id="dod" style="margin: 0; font-size: 15px">リリース条件（DoD）</h2>
+<div role="radiogroup" aria-label="表示" style="display: flex; gap: 6px">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{ f.checked }}" onClick="{{ f.pick }}" style="{{ f.style }}">{{ f.label }}</button>
+</sc-for>
+</div></div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="13">
+<a href="{{ c.href }}" style="{{ c.style }}">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: #9FB3CC">{{ c.id }}</span><span style="{{ c.badge }}">{{ c.mark }} {{ c.verdict }}</span></div>
+<b style="font-size: 14px; color: #E6EDF7">{{ c.name }}</b>
+<span style="font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 12px; color: #C7D6EA">{{ c.value }}</span>
+<span style="font-size: 11px; color: #9FB3CC">{{ c.note }}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; min-height: 0">
+<section aria-labelledby="chg" style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="chg" style="margin: 0; font-size: 15px">最近変わったこと</h2>
+<sc-for list="{{ changes }}" as="r" hint-placeholder-count="5">
+<a href="{{ r.href }}" style="{{ r.style }}"><span style="{{ r.markStyle }}">{{ r.mark }}</span><span style="flex: 1; color: #E6EDF7">{{ r.text }}</span><span style="font-family: ui-monospace, 'JetBrains Mono', monospace; font-size: 11px; color: #9FB3CC">{{ r.owner }}</span></a>
+</sc-for>
+<h2 style="margin: 10px 0 0; font-size: 15px">公開と受け入れ</h2>
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; background: #0E1C2E; border: 2px solid #2A3A52">
+<span><span style="color: #9BE07A">✓</span> 公開中 v0.3.0 · 煙テスト 合格 · タイトルまで 1.9 秒 / 4.2 秒（光回線相当 / モバイル相当）</span>
+<span style="color: #9FB3CC">― まだ承認されていません（GitHub の Environment <span style="font-family: ui-monospace, monospace">release</span> で承認します）</span>
+</div>
+</section>
+
+<section aria-labelledby="ci" style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="ci" style="margin: 0; font-size: 15px">リポジトリの CI（DoD-6）</h2>
+<table style="border-collapse: collapse; font-size: 12px">
+<thead><tr style="color: #9FB3CC; text-align: left"><th style="padding: 5px 8px; border-bottom: 2px solid #2A3A52">リポジトリ</th><th style="padding: 5px 8px; border-bottom: 2px solid #2A3A52">最新の main</th><th style="padding: 5px 8px; border-bottom: 2px solid #2A3A52">共通の検査</th><th style="padding: 5px 8px; border-bottom: 2px solid #2A3A52">時刻</th></tr></thead>
+<tbody>
+<sc-for list="{{ repos }}" as="p" hint-placeholder-count="8">
+<tr><td style="padding: 5px 8px; border-bottom: 1px solid #1C2A3E; font-family: ui-monospace, 'JetBrains Mono', monospace">{{ p.name }}</td><td style="padding: 5px 8px; border-bottom: 1px solid #1C2A3E; color: #9BE07A">✓ 合格</td><td style="padding: 5px 8px; border-bottom: 1px solid #1C2A3E; color: #9BE07A">✓ core 0 · effect3 0</td><td style="padding: 5px 8px; border-bottom: 1px solid #1C2A3E; font-family: ui-monospace, 'JetBrains Mono', monospace; color: #9FB3CC">{{ p.at }}</td></tr>
+</sc-for>
+</tbody>
+</table>
+<details style="color: #9FB3CC"><summary style="cursor: pointer">読めなかった結果 0 件 · 未登録の ID 0 件</summary>すべての結果が status/v1 のスキーマに合っています。</details>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { filter: 'all' }; }
+  renderVals() {
+    const V = {
+      pass: ['✓', '合格', '#6CC24A', '#9BE07A'],
+      fail: ['✕', '不合格', '#FF6B5E', '#FFB3AC'],
+      missing: ['―', '未実装', '#4A5160', '#9FB3CC'],
+      unmeasurable: ['?', '測れない', '#4A5160', '#9FB3CC'],
+      stale: ['◷', '古い', '#F2A93B', '#F6C77A']
+    };
+    const D = [
+      ['DoD-1', '台帳 98 行', 'fail', '94 / 96 行', 'fr-2.2 · fr-4.2 が未実装', 'V04-PerfHistory.dc.html'],
+      ['DoD-2', '登録数と ID', 'pass', '7 / 7 種類', '足りない ID 0', '#'],
+      ['DoD-3', '検証カタログ', 'pass', 'S01〜S17', '未実装 0 · 重大 0', '#'],
+      ['DoD-4', 'エンドまで通しで遊ぶ', 'fail', 'J12 で停止', '要塞が見つからず 5 時間で打ち切り', 'V02-StatusJourneys.dc.html'],
+      ['DoD-5', '性能', 'stale', '66.2 / 43.0 fps', 'R5 メモリは v0.2.13 の値', 'V04-PerfHistory.dc.html'],
+      ['DoD-6', '全リポジトリの CI', 'pass', '14 / 14', '共通の検査 違反 0', '#'],
+      ['DoD-7', '2 時間', 'stale', 'エラー 0', 'v0.2.13 で測定（今は v0.3.0）', 'V04-PerfHistory.dc.html'],
+      ['DoD-8', '公開 URL で遊べる', 'pass', '煙テスト 合格', 'v0.3.0 · 1.9 秒', '#'],
+      ['DoD-9', '受け入れ', 'missing', '承認なし', 'Environment release で承認', '#'],
+      ['DoD-10', '音', 'fail', 'BGM 3 / 8 場面', '5 場面の曲が未納品', '#'],
+      ['DoD-11', 'UX 12 シナリオ', 'fail', '11 / 12', '#5 初心者の運転手が 600 秒超過', 'V02-StatusJourneys.dc.html'],
+      ['DoD-12', '進行の目標', 'pass', '1 万シード · 20 回', '最初の鉄 中央値 11:40', '#'],
+      ['DoD-13', '見た目と手触り', 'pass', '1,284 / 1,284 枚', '基準と一致', 'V03-StatusScreens.dc.html']
+    ];
+    const f = this.state.filter;
+    const shown = D.filter((d) => f === 'all' || (f === 'bad' && d[2] !== 'pass') || (f === 'stale' && d[2] === 'stale'));
+    const cards = shown.map(([id, name, v, value, note, href]) => {
+      const m = V[v];
+      return { id, name, value, note, href, mark: m[0], verdict: m[1],
+        style: 'display: flex; flex-direction: column; gap: 4px; min-height: 104px; padding: 10px 12px; box-sizing: border-box; background: #0E1C2E; border: 2px ' + (v === 'unmeasurable' ? 'dashed' : 'solid') + ' ' + m[2] + '; text-decoration: none',
+        badge: 'font-size: 12px; font-weight: 700; color: ' + m[3] };
+    });
+    const passCount = D.filter((d) => d[2] === 'pass').length;
+    const filters = [['all', 'すべて'], ['bad', '合格以外'], ['stale', '古いだけ']].map(([id, label]) => ({
+      label, checked: f === id ? 'true' : 'false', pick: () => this.setState({ filter: id }),
+      style: 'min-height: 32px; padding: 0 12px; cursor: pointer; font-family: inherit; font-size: 12px; border: 2px solid ' + (f === id ? '#5AA9FF' : '#2A3A52') + '; background: ' + (f === id ? '#1A3A5E' : 'transparent') + '; color: ' + (f === id ? '#FFFFFF' : '#9FB3CC')
+    }));
+    const C = [
+      ['fail', '不合格になった: UX#5 初心者が 10 分以内に木のツルハシ（612 秒）', 'mx-ui', 'V02-StatusJourneys.dc.html'],
+      ['pass', '合格になった: P05 走って読み込む の p99（46.9 ms）', 'mc-meshing', 'V04-PerfHistory.dc.html'],
+      ['pass', '合格になった: S09 作業台 recipeBook en 1280 の基準比較', 'mx-ui', 'V03-StatusScreens.dc.html'],
+      ['stale', '古くなった: R5・R6 2 時間のエラー（v0.2.13 の結果）', 'mc-host-web', 'V04-PerfHistory.dc.html'],
+      ['fail', '不合格のまま: DoD-10 BGM 5 場面が未納品', 'mc-audio', '#']
+    ];
+    const changes = C.map(([v, text, owner, href]) => ({ text, owner, href, mark: V[v][0],
+      markStyle: 'width: 18px; font-weight: 700; color: ' + V[v][3],
+      style: 'display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; background: #0E1C2E; border-left: 4px solid ' + V[v][2] + '; text-decoration: none' }));
+    const repos = ['mc-kernel', 'mc-sim', 'mc-physics', 'mc-worldgen', 'mc-meshing', 'mc-render', 'mx-ui', 'mc-host-web'].map((n, i) => ({ name: n, at: '11-14 0' + (1 + (i % 3)) + ':' + (10 + i * 5) }));
+    return {
+      cards, filters, changes, repos,
+      band: 'リリース条件 13 のうち ' + passCount + ' を満たしています',
+      bandStyle: 'display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; background: #2A1414; border: 2px solid #FF6B5E'
+    };
+  }
+}
+</script>
+</body>
+</html>

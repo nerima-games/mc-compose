@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>遊び方</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#12141A}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; padding: 24px 32px; display: flex; flex-direction: column; gap: 16px; background: #12141A; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 30px; line-height: 38px">遊び方</h1>
+<a href="S07-Pause.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 14px; background: #2A2F3A; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; background: #F2EFE6; color: #0F1115; border-bottom: 3px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600">Esc</span>戻る</a>
+</div>
+<div role="tablist" style="display: flex; gap: 6px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+</sc-for>
+</div>
+<section role="tabpanel" style="flex: 1; min-height: 0; box-sizing: border-box; padding: 20px 24px; background: #1C1F26; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #3A404D">
+<sc-if value="{{ isBasics }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 12px; background: #12141A; border: 2px solid #2A2F3A">
+<span style="flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 52px; height: 32px; padding: 0 8px; box-sizing: border-box; background: #F2EFE6; color: #0F1115; border-bottom: 3px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600">{{ k.key }}</span>
+<span style="font-size: 14px; line-height: 20px">{{ k.label }}</span>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: 14px; font-size: 13px; color: #A9AEB8">キーは「設定 › 操作」で変えられます。ここには今の割り当てが表示されます。</div>
+</sc-if>
+<sc-if value="{{ isSurvive }}" hint-placeholder-val="{{ false }}">
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+<li style="display: flex; flex-direction: column; gap: 6px; min-height: 120px; padding: 14px; background: #12141A; border: 2px solid #2A2F3A">
+<span style="font-family: 'DotGothic16', monospace; font-size: 15px; color: #8FD16E">{{ s.n }}</span>
+<b style="font-size: 16px">{{ s.title }}</b>
+<span style="font-size: 13px; line-height: 20px; color: #C9CDD4">{{ s.body }}</span>
+</li>
+</sc-for>
+</ol>
+</sc-if>
+<sc-if value="{{ isOther }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+<b style="font-size: 18px">{{ otherTitle }}</b>
+<span style="white-space: pre-line; font-size: 14px; line-height: 24px; color: #D6D9E0">{{ otherBody }}</span>
+</div>
+</sc-if>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'basics' };
+  }
+  renderVals() {
+    const tab = this.state.tab;
+    const defs = [['basics', '基本操作'], ['survive', '最初の夜まで'], ['craft', 'クラフト'], ['animals', '動物'], ['fight', '戦う'], ['travel', 'ネザーとエンド']];
+    const tabs = defs.map((d) => ({
+      label: d[1],
+      selected: tab === d[0] ? 'true' : 'false',
+      style: 'min-height: 48px; padding: 0 18px; cursor: pointer; font-family: DotGothic16, monospace; font-size: 17px; border: 2px solid ' + (tab === d[0] ? '#6CC24A; background: #1E2A1C; color: #F2EFE6' : '#2A2F3A; background: #1C1F26; color: #C9CDD4'),
+      pick: () => this.setState({ tab: d[0] })
+    }));
+    const other = {
+      craft: ['クラフト', '2×2: 持ち物（E）の中で、板材・棒・作業台など小さなものが作れます。\n3×3: 作業台を置いて右クリック。道具・武器・かまどなど。\nレシピ帳: 作れるものだけを一覧にし、選ぶと材料が自動で並びます。足りない材料は名前と数で示します。\n醸造: このゲームの醸造は独自のレシピです（奇妙なポーション + レッドストーン = 俊敏、+ グロウストーン = 治癒）。醸造台の手引きを見てください。'],
+      animals: ['動物', '好物を手に持つと付いてきます（牛・羊 = 小麦、豚 = ジャガイモ、鶏 = 小麦の種）。\n同じ種類 2 頭に好物を与えると子どもが生まれます。親は 5 分繁殖できず、子どもは 20 分で大人になります。\n羊にハサミを使うと羊毛が 1〜3 取れ、草を食べると毛が戻ります。\nハチは叩くと怒って刺します（毒）。'],
+      fight: ['戦う', '左クリックで攻撃。続けて連打するより、照準の下のゲージが満ちてから叩く方が強いです。\n盾は右ボタンを押し続けて構えます。\nダメージを受けた直後の0.5秒は無敵です。\n難易度ノーマルでは、敵は明るさ0の場所に湧きます。たいまつで防げます。'],
+      travel: ['ネザーとエンド', '黒曜石で 4×5 の枠（角は省略可）を作り、火打石と打ち金で火をつけるとネザーへの門が開きます。門の中に 4 秒立つと移動します（出れば取り消し）。\nエンダーアイ（エンダーパール + ブレイズパウダー）を投げると、要塞の方向へ飛びます。\n移動中は読み込み画面が出ます。ネザーの1ブロックは元の世界の8ブロックに当たります。\nエンドで竜を倒すと、元の世界に帰る門が開きます。']
+    };
+    const o = other[tab] || ['', ''];
+    return {
+      tabs: tabs,
+      isBasics: tab === 'basics',
+      isSurvive: tab === 'survive',
+      isOther: tab !== 'basics' && tab !== 'survive',
+      otherTitle: o[0],
+      otherBody: o[1],
+      keys: [
+        { key: 'マウス', label: '見回す' }, { key: 'WASD', label: '歩く' }, { key: 'Space', label: 'ジャンプ / 泳いで上がる' }, { key: 'Ctrl', label: '走る（満腹度7以上）' },
+        { key: 'Shift', label: 'しゃがむ（落ちない）' }, { key: '左', label: '掘る・攻撃（押し続ける）' }, { key: '右', label: '置く・使う・食べる・開く' }, { key: 'E', label: '持ち物とクラフト' },
+        { key: '1〜9', label: 'ホットバーを選ぶ' }, { key: 'Q', label: '持っている物を捨てる' }, { key: 'F1/F5', label: 'HUD を隠す / 視点切替' }, { key: 'Esc', label: '一時停止・メニュー' }
+      ],
+      steps: [
+        { n: '1', title: '原木を集める', body: '木を左ボタンで押し続けると原木が取れます。3つ以上あると安心です。' },
+        { n: '2', title: '板材と作業台', body: 'E で持ち物を開き、原木から板材、板材4枚から作業台を作ります。' },
+        { n: '3', title: '道具を作る', body: '作業台を置いて右クリック。木のツルハシで石が掘れるようになります。' },
+        { n: '4', title: '食べ物を確保', body: '牛・豚・鶏を倒すと肉が手に入ります。かまどで焼くと回復量が増えます。' },
+        { n: '5', title: '日没の警告', body: '日没30秒前に画面上部へ警告が出ます。夜は敵が湧きます。' },
+        { n: '6', title: '夜を越す', body: '壁と屋根で囲うか、羊毛3つと板材3枚でベッドを作って眠ります。' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

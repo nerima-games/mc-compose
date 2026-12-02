@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>設定</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#12141A}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+input[type=range]{accent-color:#6CC24A;width:100%;height:28px}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: #12141A">
+<div style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; box-sizing: border-box; padding: 24px 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<h1 style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 30px; line-height: 38px">設定</h1>
+<div style="display: flex; gap: 12px; align-items: center">
+<label for="sq" style="font-size: 13px; color: #C9CDD4">検索</label>
+<input id="sq" type="search" placeholder="例: 字幕、感度" style="width: 240px; height: 44px; box-sizing: border-box; padding: 0 12px; background: #0C0D11; color: #F2EFE6; border: 2px solid #4A5160; font-family: 'Noto Sans JP', sans-serif; font-size: 15px">
+<a href="{{ backHref }}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 14px; color: #F2EFE6; background: #2A2F3A; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; background: #F2EFE6; color: #0F1115; border-bottom: 3px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600">Esc</span>{{ backLabel }}</a>
+</div>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex; gap: 24px">
+<nav role="tablist" aria-orientation="vertical" aria-label="設定の分類" style="width: 220px; flex: none; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+<button type="button" role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+</sc-for>
+<div style="margin-top: auto; font-size: 12px; line-height: 18px; color: #A9AEB8">変更はすぐに反映・保存されます。保存ボタンはありません。</div>
+</nav>
+
+<section role="tabpanel" style="flex: 1; min-width: 0; box-sizing: border-box; padding: 20px 24px; display: flex; flex-direction: column; gap: 4px; background: #1C1F26; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #3A404D; overflow: hidden">
+
+<sc-if value="{{ isVideo }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><label for="rd">描画距離</label><input id="rd" type="range" min="2" max="16" value="8"><span style="font-family: 'JetBrains Mono', monospace; text-align: right">8 チャンク</span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><span id="q-l">画質</span><div role="radiogroup" aria-labelledby="q-l" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 2px solid #0A0B0E"><button type="button" role="radio" aria-checked="false" style="min-height: 44px; background: #12141A; color: #F2EFE6; border: 0; font-family: inherit">低</button><button type="button" role="radio" aria-checked="true" style="min-height: 44px; background: #6CC24A; color: #0F1115; border: 0; font-family: inherit; font-weight: 700">中</button><button type="button" role="radio" aria-checked="false" style="min-height: 44px; background: #12141A; color: #F2EFE6; border: 0; border-left: 2px solid #0A0B0E; font-family: inherit">高</button><button type="button" role="radio" aria-checked="false" style="min-height: 44px; background: #12141A; color: #F2EFE6; border: 0; border-left: 2px solid #0A0B0E; font-family: inherit">カスタム</button></div><span style="font-size: 12px; color: #A9AEB8; text-align: right">負荷 中</span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><span id="ad-l">自動で画質を調整</span><span style="font-size: 13px; color: #A9AEB8">重いときに後処理・水の屈折・雲・解像度の順に下げます。描画距離は変えません</span><button type="button" role="switch" aria-checked="true" aria-labelledby="ad-l" style="justify-self: end; width: 64px; height: 32px; padding: 3px; background: #6CC24A; border: 2px solid #0A0B0E; display: flex; justify-content: flex-end"><span style="width: 22px; height: 22px; background: #0F1115"></span></button></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><label for="rs">描画の解像度</label><input id="rs" type="range" min="50" max="100" value="100"><span style="font-family: 'JetBrains Mono', monospace; text-align: right">100%</span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><label for="fov">視野角</label><input id="fov" type="range" min="50" max="110" value="70"><span style="font-family: 'JetBrains Mono', monospace; text-align: right">70°</span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><label for="br">明るさ</label><input id="br" type="range" min="0" max="100" value="50"><span style="font-family: 'JetBrains Mono', monospace; text-align: right">50%</span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><span id="fps-l">フレームレートを表示</span><span style="font-size: 13px; color: #A9AEB8">右上に fps を表示します（F3 で詳細）</span><button type="button" role="switch" aria-checked="false" aria-labelledby="fps-l" style="justify-self: end; width: 64px; height: 32px; padding: 3px; background: #3A404D; border: 2px solid #0A0B0E; display: flex; justify-content: flex-start"><span style="width: 22px; height: 22px; background: #C9CDD4"></span></button></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px"><span id="bob-l">歩くときの画面の揺れ</span><span style="font-size: 13px; color: #A9AEB8">酔いやすい場合はオフに</span><button type="button" role="switch" aria-checked="true" aria-labelledby="bob-l" style="justify-self: end; width: 64px; height: 32px; padding: 3px; background: #6CC24A; border: 2px solid #0A0B0E; display: flex; justify-content: flex-end"><span style="width: 22px; height: 22px; background: #0F1115"></span></button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isAudio }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><label for="v0">全体の音量</label><input id="v0" type="range" min="0" max="100" value="80"><span style="font-family: 'JetBrains Mono', monospace; text-align: right">80%</span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><label for="v1">音楽</label><input id="v1" type="range" min="0" max="100" value="60"><span style="font-family: 'JetBrains Mono', monospace; text-align: right">60%</span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><label for="v2">効果音</label><input id="v2" type="range" min="0" max="100" value="100"><span style="font-family: 'JetBrains Mono', monospace; text-align: right">100%</span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><label for="v3">環境音（雨・洞窟）</label><input id="v3" type="range" min="0" max="100" value="70"><span style="font-family: 'JetBrains Mono', monospace; text-align: right">70%</span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px"><span>試聴</span><span style="font-size: 13px; color: #A9AEB8">スライダーを離すと、その種類の音を1回鳴らします</span><span></span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isControls }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div role="radiogroup" aria-label="入力機器" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; margin-bottom: 6px; border: 2px solid #0A0B0E">
+<sc-for list="{{ devs }}" as="d" hint-placeholder-count="2">
+<button type="button" role="radio" aria-checked="{{ d.checked }}" onClick="{{ d.pick }}" style="{{ d.style }}">{{ d.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ isKeys }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 56px; border-bottom: 1px solid #2A2F3A"><label for="sens">マウス感度</label><input id="sens" type="range" min="1" max="200" value="100"><span style="font-family: 'JetBrains Mono', monospace; text-align: right">100%</span></div>
+<div role="note" style="margin: 8px 0; padding: 8px 12px; background: rgba(242, 169, 59, 0.12); border: 2px solid #F2A93B; font-size: 13px; color: #F6DDB0">「持ち物」と「ドロップ」が同じキー（E）です。どちらかを変えるまで、この割り当ては使われません。</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px">
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid #2A2F3A"><span>前へ</span><button type="button" style="min-width: 96px; min-height: 40px; background: #12141A; color: #F2EFE6; border: 2px solid #4A5160; font-family: 'JetBrains Mono', monospace">W</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid #2A2F3A"><span>ジャンプ</span><button type="button" style="min-width: 96px; min-height: 40px; background: #12141A; color: #F2EFE6; border: 2px solid #4A5160; font-family: 'JetBrains Mono', monospace">Space</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid #2A2F3A"><span>走る</span><button type="button" style="min-width: 96px; min-height: 40px; background: #12141A; color: #F2EFE6; border: 2px solid #4A5160; font-family: 'JetBrains Mono', monospace">Ctrl</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid #2A2F3A"><span>しゃがむ</span><button type="button" style="min-width: 96px; min-height: 40px; background: #12141A; color: #F2EFE6; border: 2px solid #4A5160; font-family: 'JetBrains Mono', monospace">Shift</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid #2A2F3A"><span style="color: #F6C77A">持ち物</span><button type="button" aria-describedby="conflict" style="min-width: 96px; min-height: 40px; background: #2A1E10; color: #F6C77A; border: 2px solid #F2A93B; font-family: 'JetBrains Mono', monospace">E</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid #2A2F3A"><span style="color: #F6C77A">ドロップ</span><button type="button" style="min-width: 96px; min-height: 40px; background: #12141A; color: #F2EFE6; border: 2px solid #F2EFE6; box-shadow: 0 0 0 3px rgba(242,239,230,0.25); font-family: 'Noto Sans JP', sans-serif; font-size: 12px">キーを押す…</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid #2A2F3A"><span>チャット</span><button type="button" style="min-width: 96px; min-height: 40px; background: #12141A; color: #F2EFE6; border: 2px solid #4A5160; font-family: 'JetBrains Mono', monospace">T</button></div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-bottom: 1px solid #2A2F3A"><span>視点切替</span><button type="button" style="min-width: 96px; min-height: 40px; background: #12141A; color: #F2EFE6; border: 2px solid #4A5160; font-family: 'JetBrains Mono', monospace">F5</button></div>
+</div>
+<div style="font-size: 12px; color: #A9AEB8; margin-top: 6px">ボタンを押してから新しいキーを押します。Esc で取り消し、Delete で割り当てを外します。</div>
+</sc-if>
+<sc-if value="{{ isPad }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 52px; border-bottom: 1px solid #2A2F3A"><label for="psens">スティック感度</label><input id="psens" type="range" min="1" max="200" value="100"><span style="font-family: 'JetBrains Mono', monospace; text-align: right">100%</span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 52px; border-bottom: 1px solid #2A2F3A"><label for="dz">デッドゾーン</label><input id="dz" type="range" min="0" max="30" value="12"><span style="font-family: 'JetBrains Mono', monospace; text-align: right">12%</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin-top: 6px">
+<sc-for list="{{ pad }}" as="p" hint-placeholder-count="8">
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 46px; border-bottom: 1px solid #2A2F3A"><span>{{ p.label }}</span><button type="button" style="min-width: 96px; min-height: 40px; background: #12141A; color: #F2EFE6; border: 2px solid #4A5160; font-family: 'JetBrains Mono', monospace">{{ p.btn }}</button></div>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #A9AEB8; margin-top: 6px">接続中: 標準配置のゲームパッド。ボタンを押してから新しいボタンを押す · B で取り消し · 重複は橙で示し無効扱い · 記号は機種に合わせて表示</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isA11y }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><span id="cap-l">音の字幕</span><span style="font-size: 13px; color: #A9AEB8">効果音を文字と方向で表示します</span><button type="button" role="switch" aria-checked="true" aria-labelledby="cap-l" style="justify-self: end; width: 64px; height: 32px; padding: 3px; background: #6CC24A; border: 2px solid #0A0B0E; display: flex; justify-content: flex-end"><span style="width: 22px; height: 22px; background: #0F1115"></span></button></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><span id="ui-l">UIの大きさ</span><div role="radiogroup" aria-labelledby="ui-l" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 2px solid #0A0B0E"><button type="button" role="radio" aria-checked="false" style="min-height: 44px; background: #12141A; color: #F2EFE6; border: 0; font-family: inherit">小</button><button type="button" role="radio" aria-checked="true" style="min-height: 44px; background: #6CC24A; color: #0F1115; border: 0; font-family: inherit; font-weight: 700">標準</button><button type="button" role="radio" aria-checked="false" style="min-height: 44px; background: #12141A; color: #F2EFE6; border: 0; border-left: 2px solid #0A0B0E; font-family: inherit">大</button><button type="button" role="radio" aria-checked="false" style="min-height: 44px; background: #12141A; color: #F2EFE6; border: 0; border-left: 2px solid #0A0B0E; font-family: inherit">特大</button></div><span></span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><label for="cb">色覚の補正</label><select id="cb" style="height: 44px; padding: 0 10px; background: #0C0D11; color: #F2EFE6; border: 2px solid #4A5160; font-family: inherit; font-size: 15px"><option>なし</option><option>1型（赤）</option><option>2型（緑）</option><option>3型（青）</option></select><span></span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><span id="rm-l">動きを減らす</span><span style="font-size: 13px; color: #A9AEB8">画面の揺れ・ダメージ時の傾き・UIのアニメーションを止めます</span><button type="button" role="switch" aria-checked="false" aria-labelledby="rm-l" style="justify-self: end; width: 64px; height: 32px; padding: 3px; background: #3A404D; border: 2px solid #0A0B0E; display: flex; justify-content: flex-start"><span style="width: 22px; height: 22px; background: #C9CDD4"></span></button></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><span id="fl-l">点滅を抑える</span><span style="font-size: 13px; color: #A9AEB8">雷・爆発の閃光を弱めます</span><button type="button" role="switch" aria-checked="false" aria-labelledby="fl-l" style="justify-self: end; width: 64px; height: 32px; padding: 3px; background: #3A404D; border: 2px solid #0A0B0E; display: flex; justify-content: flex-start"><span style="width: 22px; height: 22px; background: #C9CDD4"></span></button></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px"><span id="hint-l">操作のヒントと目標</span><span style="font-size: 13px; color: #A9AEB8">HUD 右上のキー表示と、左上の「次の目標」</span><button type="button" role="switch" aria-checked="true" aria-labelledby="hint-l" style="justify-self: end; width: 64px; height: 32px; padding: 3px; background: #6CC24A; border: 2px solid #0A0B0E; display: flex; justify-content: flex-end"><span style="width: 22px; height: 22px; background: #0F1115"></span></button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLang }}" hint-placeholder-val="{{ false }}">
+<div role="radiogroup" aria-label="表示言語" style="display: flex; flex-direction: column; gap: 8px; max-width: 480px">
+<button type="button" role="radio" aria-checked="true" style="display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 16px; background: #1E2A1C; color: #F2EFE6; border: 2px solid #6CC24A; font-family: inherit; font-size: 17px">日本語<span style="font-size: 13px; color: #8FD16E">使用中</span></button>
+<button type="button" role="radio" aria-checked="false" style="display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 16px; background: #12141A; color: #F2EFE6; border: 2px solid #3A404D; font-family: inherit; font-size: 17px" lang="en">English</button>
+<div style="font-size: 13px; line-height: 20px; color: #A9AEB8">アイテム名・字幕・メニューがすべて切り替わります。セーブデータには影響しません。</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isGame }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><span id="df-l">難易度（このワールド）</span><div role="radiogroup" aria-labelledby="df-l" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 2px solid #0A0B0E"><button type="button" role="radio" aria-checked="false" style="min-height: 44px; background: #12141A; color: #F2EFE6; border: 0; font-family: inherit">ピース</button><button type="button" role="radio" aria-checked="false" style="min-height: 44px; background: #12141A; color: #F2EFE6; border: 0; border-left: 2px solid #0A0B0E; font-family: inherit">イージー</button><button type="button" role="radio" aria-checked="true" style="min-height: 44px; background: #6CC24A; color: #0F1115; border: 0; font-family: inherit; font-weight: 700">ノーマル</button><button type="button" role="radio" aria-checked="false" style="min-height: 44px; background: #12141A; color: #F2EFE6; border: 0; border-left: 2px solid #0A0B0E; font-family: inherit">ハード</button></div><span></span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px; border-bottom: 1px solid #2A2F3A"><span>自動保存</span><span style="font-size: 13px; color: #A9AEB8">5 秒ごとに変更分を保存しています</span><span style="font-size: 12px; color: #8FD16E; text-align: right">✓</span></div>
+<div style="display: grid; grid-template-columns: 240px 1fr 80px; gap: 16px; align-items: center; min-height: 60px"><span>はじめの操作ガイド</span><span style="font-size: 13px; color: #A9AEB8">次にワールドに入ったとき、もう一度表示します</span><button type="button" style="justify-self: end; min-height: 40px; padding: 0 12px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; font-family: inherit; font-size: 13px">再表示</button></div>
+<div style="font-size: 12px; color: #A9AEB8; margin-top: 8px">タイトルから開いた場合、このタブは表示されません（ワールドがないため）。</div>
+</div>
+</sc-if>
+</section>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center">
+<button type="button" style="min-height: 44px; padding: 0 14px; background: transparent; color: #C9CDD4; border: 2px solid #3A404D; font-family: inherit; font-size: 14px">このタブを初期設定に戻す</button>
+<span style="font-size: 13px; color: #8FD16E">✓ 保存済み</span>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"openedFrom":{"editor":"enum","options":["pause","title"],"default":"pause"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'video', dev: 'keys' };
+  }
+  renderVals() {
+    const from = this.props.openedFrom ?? 'pause';
+    const defs = [
+      { id: 'video', label: '画面' },
+      { id: 'audio', label: '音' },
+      { id: 'controls', label: '操作' },
+      { id: 'a11y', label: 'アクセシビリティ' },
+      { id: 'lang', label: '言語 / Language' },
+      { id: 'game', label: 'ゲーム' }
+    ].filter((d) => !(from === 'title' && d.id === 'game'));
+    const tab = this.state.tab;
+    const tabs = defs.map((d) => ({
+      label: d.label,
+      selected: tab === d.id ? 'true' : 'false',
+      style: 'min-height: 52px; padding: 0 16px; text-align: left; cursor: pointer; font-family: DotGothic16, monospace; font-size: 18px; border: 2px solid ' + (tab === d.id ? '#6CC24A; background: #1E2A1C; color: #F2EFE6' : '#2A2F3A; background: #1C1F26; color: #C9CDD4'),
+      pick: () => this.setState({ tab: d.id })
+    }));
+    return {
+      tabs: tabs,
+      isVideo: tab === 'video', isAudio: tab === 'audio', isControls: tab === 'controls',
+      isKeys: this.state.dev === 'keys', isPad: this.state.dev === 'pad',
+      devs: [['keys', 'キーボード・マウス'], ['pad', 'ゲームパッド']].map((d) => ({ label: d[1], checked: this.state.dev === d[0] ? 'true' : 'false', style: 'min-height: 44px; border: 0; cursor: pointer; font-family: inherit; font-size: 14px; ' + (this.state.dev === d[0] ? 'background: #6CC24A; color: #0F1115; font-weight: 700' : 'background: #12141A; color: #F2EFE6'), pick: () => this.setState({ dev: d[0] }) })),
+      pad: [['ジャンプ', 'A'], ['しゃがむ', 'B'], ['持ち物', 'X'], ['持ち替え', 'Y'], ['掛る・攻撃', 'RT'], ['使う・置く', 'LT'], ['ホットバー', 'LB / RB'], ['一時停止', 'Start']].map((p) => ({ label: p[0], btn: p[1] })),
+      isA11y: tab === 'a11y', isLang: tab === 'lang', isGame: tab === 'game',
+      backHref: from === 'title' ? 'S01-Title.dc.html' : 'S07-Pause.dc.html',
+      backLabel: from === 'title' ? 'タイトルへ戻る' : '一時停止へ戻る'
+    };
+  }
+}
+</script>
+</body>
+</html>

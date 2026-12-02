@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ベッドで眠る</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#0B1022}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #0B1022 0%, #1A2444 55%, #1E3324 55%, #142417 100%)">
+<div aria-hidden="true" style="position: absolute; left: 960px; top: 80px; width: 48px; height: 48px; background: #E9E4D2; box-shadow: inset -10px -10px 0 #CFC8B0"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; top: 400px; width: 1280px; height: 320px; background: #3A2E22; box-shadow: inset 0 24px 0 #4A3A2A"></div>
+<div aria-hidden="true" style="position: absolute; left: 480px; top: 470px; width: 320px; height: 90px; background: #B83A3A; box-shadow: inset 96px 0 0 #E8E2D6, inset 0 -16px 0 #7A5634"></div>
+
+<sc-if value="{{ isSleeping }}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="{{ fadeStyle }}"></div>
+<div role="status" style="position: absolute; left: 440px; top: 260px; width: 400px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-family: 'DotGothic16', monospace; font-size: 34px; text-shadow: 3px 3px 0 #0A0B0E">眠っています…</div>
+<div style="width: 320px; height: 14px; box-sizing: border-box; background: #0C0D11; border: 2px solid #3A404D; padding: 2px"><div style="{{ sleepBar }}"></div></div>
+<span style="font-size: 14px; color: #C9CDD4">5秒眠ると朝になります · リスポーン地点をこのベッドに設定しました</span>
+<button type="button" style="min-height: 48px; padding: 0 22px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; box-shadow: inset 0 -4px 0 #1A1D24; font-family: 'DotGothic16', monospace; font-size: 18px">起きる</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBlocked }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="position: absolute; left: 400px; top: 96px; width: 480px; box-sizing: border-box; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; background: rgba(42, 26, 14, 0.92); border: 2px solid #F2A93B">
+<b style="font-size: 16px">近くに敵がいるため眠れません</b>
+<span style="font-size: 13px; color: #F3E3C8">8ブロック以内の敵を倒すか、離れてからもう一度右クリックしてください。</span>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 630px; top: 359px; width: 20px; height: 2px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+<div aria-hidden="true" style="position: absolute; left: 639px; top: 350px; width: 2px; height: 20px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+</sc-if>
+
+<sc-if value="{{ isWaiting }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(4, 6, 12, 0.6)"></div>
+<div role="status" style="position: absolute; left: 440px; top: 260px; width: 400px; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="font-family: 'DotGothic16', monospace; font-size: 28px; text-shadow: 3px 3px 0 #0A0B0E">ほかのプレイヤーを待っています</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 18px; color: #8FD16E">2 / 3 人が眠っています</span>
+<span style="font-size: 13px; color: #C9CDD4">全員が眠ると朝になります（ハルさんが起きています）</span>
+<button type="button" style="min-height: 48px; padding: 0 22px; background: #2A2F3A; color: #F2EFE6; border: 2px solid #0A0B0E; font-family: 'DotGothic16', monospace; font-size: 18px">起きる</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["sleeping","blocked","waiting"],"default":"sleeping"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { p: 0 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => this.setState({ p: this.state.p >= 100 ? 0 : this.state.p + 2 }), 100);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+  renderVals() {
+    const st = this.props.state ?? 'sleeping';
+    const p = this.state.p;
+    return {
+      isSleeping: st === 'sleeping',
+      isBlocked: st === 'blocked',
+      isWaiting: st === 'waiting',
+      fadeStyle: 'position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(4, 6, 12, ' + (0.4 + p / 200).toFixed(2) + ')',
+      sleepBar: 'height: 100%; width: ' + p + '%; background: #8CC4FF'
+    };
+  }
+}
+</script>
+</body>
+</html>

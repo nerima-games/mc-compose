@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>作業台</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#2C4A3A}
+a{color:#F2EFE6;text-decoration:none}a:hover{color:#FFFFFF}
+input:focus{outline:3px solid #F2A93B;outline-offset:1px}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #5E9BDA 0%, #A8CBEA 46%, #6E9F55 46%, #5FA03A 100%)">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; background: rgba(8, 10, 14, 0.62)"></div>
+
+<div role="dialog" aria-labelledby="ct-title" style="position: absolute; left: 112px; top: 48px; width: 1056px; height: 624px; box-sizing: border-box; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; background: #1C1F26; border: 2px solid #0A0B0E; box-shadow: inset 0 0 0 2px #3A404D, 0 8px 0 rgba(0,0,0,0.35)">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h1 id="ct-title" style="margin: 0; font-family: 'DotGothic16', monospace; font-weight: 400; font-size: 26px; line-height: 32px">作業台</h1>
+<a href="S06-HUD.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; font-size: 14px; color: #C9CDD4; border: 2px solid #3A404D"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 6px; background: #F2EFE6; color: #0F1115; border-bottom: 3px solid #8A8F99; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600">Esc</span>閉じる</a>
+</div>
+
+<div style="display: flex; gap: 24px; flex: 1; min-height: 0">
+<section aria-label="レシピ帳" style="width: 380px; flex: none; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; gap: 8px; align-items: center">
+<label for="rq" style="font-size: 13px; color: #C9CDD4; flex: none">レシピ帳</label>
+<input id="rq" type="search" placeholder="名前で探す" style="flex: 1; height: 40px; box-sizing: border-box; padding: 0 10px; background: #0C0D11; color: #F2EFE6; border: 2px solid #4A5160; font-family: 'Noto Sans JP', sans-serif; font-size: 14px">
+</div>
+<div role="tablist" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 2px solid #0A0B0E">
+<button type="button" role="tab" aria-selected="true" style="min-height: 40px; background: #3A404D; color: #F2EFE6; border: 0; font-family: inherit; font-size: 13px">作れる</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 40px; background: #12141A; color: #C9CDD4; border: 0; border-left: 2px solid #0A0B0E; font-family: inherit; font-size: 13px">道具</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 40px; background: #12141A; color: #C9CDD4; border: 0; border-left: 2px solid #0A0B0E; font-family: inherit; font-size: 13px">建材</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 40px; background: #12141A; color: #C9CDD4; border: 0; border-left: 2px solid #0A0B0E; font-family: inherit; font-size: 13px">すべて</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ recipes }}" as="r" hint-placeholder-count="7">
+<button type="button" onClick="{{ r.pick }}" aria-pressed="{{ r.pressed }}" style="{{ r.style }}"><span style="flex: 1; display: flex; flex-direction: column; gap: 1px; text-align: left"><span style="font-size: 15px; font-weight: 700; color: {{ r.nameColor }}">{{ r.name }}</span><span style="font-size: 12px; color: {{ r.subColor }}">{{ r.sub }}</span></span><span style="font-size: 12px; padding: 1px 6px; background: {{ r.tagBg }}; color: #0F1115; font-weight: 700">{{ r.tag }}</span></button>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="クラフト（3×3）" style="flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 24px; padding: 20px; background: #12141A; border: 2px solid #3A404D">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: 200px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="9">
+<div style="width: 64px; height: 64px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #1C1F26; border: 2px solid #3A404D"><sc-if value="{{ c.has }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 8 8" shape-rendering="crispEdges" style="opacity: {{ c.op }}"><rect width="8" height="8" fill="{{ c.base }}"/><path d="{{ c.d }}" fill="{{ c.col }}"/></svg></sc-if></div>
+</sc-for>
+</div>
+<svg aria-hidden="true" width="40" height="25" viewBox="0 0 8 5" shape-rendering="crispEdges"><path d="M0 2h5v1H0zM5 0h1v5H5zM6 1h1v3H6zM7 2h1v1H7z" fill="#C9CDD4"/></svg>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<button type="button" aria-label="{{ resultAria }}" style="{{ resultStyle }}"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 8 8" shape-rendering="crispEdges" style="opacity: {{ resultOp }}"><path d="{{ resD1 }}" fill="{{ resC1 }}"/><path d="{{ resD2 }}" fill="{{ resC2 }}"/></svg></button>
+<span style="font-family: 'DotGothic16', monospace; font-size: 18px">{{ resultName }}</span>
+</div>
+</div>
+<div role="status" style="{{ statusStyle }}">{{ statusText }}</div>
+
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; color: #C9CDD4">ホットバー</div>
+<div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; width: 464px">
+<div style="position: relative; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #12141A; border: 2px solid #3A404D"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect width="8" height="8" fill="#B88A4E"/><path d="M0 2h8v1H0zM0 5h8v1H0zM3 0h1v2H3zM6 3h1v2H6zM2 6h1v2H2z" fill="#8F6838"/></svg><span style="position: absolute; right: 3px; bottom: 0; font-family: 'DotGothic16', monospace; font-size: 14px; text-shadow: 1px 1px 0 #0A0B0E">{{ planksLeft }}</span></div>
+<div style="position: relative; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #12141A; border: 2px solid #3A404D"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M6 1h1v1H6zM5 2h1v1H5zM4 3h1v1H4zM3 4h1v1H3zM2 5h1v1H2zM1 6h1v1H1z" fill="#8F6838"/></svg><span style="position: absolute; right: 3px; bottom: 0; font-family: 'DotGothic16', monospace; font-size: 14px; text-shadow: 1px 1px 0 #0A0B0E">{{ sticksLeft }}</span></div>
+<div style="position: relative; height: 48px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: #12141A; border: 2px solid #3A404D"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect width="8" height="8" fill="#7A5634"/><path d="M1 1h1v1H1zM5 2h1v1H5zM2 5h1v1H2zM6 6h1v1H6z" fill="#5C3F24"/></svg><span style="position: absolute; right: 3px; bottom: 0; font-family: 'DotGothic16', monospace; font-size: 14px; text-shadow: 1px 1px 0 #0A0B0E">12</span></div>
+<div style="height: 48px; box-sizing: border-box; background: #12141A; border: 2px solid #3A404D"></div>
+<div style="height: 48px; box-sizing: border-box; background: #12141A; border: 2px solid #3A404D"></div>
+<div style="height: 48px; box-sizing: border-box; background: #12141A; border: 2px solid #3A404D"></div>
+<div style="height: 48px; box-sizing: border-box; background: #12141A; border: 2px solid #3A404D"></div>
+<div style="height: 48px; box-sizing: border-box; background: #12141A; border: 2px solid #3A404D"></div>
+<div style="height: 48px; box-sizing: border-box; background: #12141A; border: 2px solid #3A404D"></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'pickaxe' };
+  }
+  renderVals() {
+    const P = { base: '#B88A4E', d: 'M0 2h8v1H0zM0 5h8v1H0zM3 0h1v2H3zM6 3h1v2H6zM2 6h1v2H2z', col: '#8F6838', name: '板材' };
+    const S = { base: 'none', d: 'M6 1h1v1H6zM5 2h1v1H5zM4 3h1v1H4zM3 4h1v1H3zM2 5h1v1H2zM1 6h1v1H1z', col: '#8F6838', name: '棒' };
+    const C = { base: '#7D7D7D', d: 'M0 3h8v1H0zM3 0h1v3H3zM5 4h1v4H5z', col: '#5C5C5C', name: '丸石' };
+    const K = { base: 'none', d: 'M2 2h4v4H2z', col: '#2A2A2A', name: '石炭' };
+    const have = { P: 4, S: 4, C: 0, K: 0 };
+    const R = [
+      { id: 'pickaxe', name: '木のツルハシ', grid: ['P','P','P','','S','','','S',''], res: ['M1 1h6v1H1zM0 2h2v1H0zM6 2h2v1H6z', '#B88A4E', 'M4 2h1v1H4zM3 3h1v2H3zM2 5h1v2H2z', '#6B4A2E'], goal: true, use: '石や鉱石を掘れるようになります' },
+      { id: 'sword', name: '木の剣', grid: ['','P','','','P','','','S',''], res: ['M5 0h2v2H5zM4 2h2v1H4zM3 3h2v1H3z', '#B88A4E', 'M1 5h3v1H1zM2 4h1v3H2z', '#6B4A2E'], use: '敵を倒しやすくなります' },
+      { id: 'axe', name: '木のオノ', grid: ['P','P','','P','S','','','S',''], res: ['M2 0h3v3H2zM1 1h1v1H1z', '#B88A4E', 'M4 3h1v1H4zM3 4h1v2H3zM2 6h1v2H2z', '#6B4A2E'], use: '木を速く切れます' },
+      { id: 'shovel', name: '木のシャベル', grid: ['','P','','','S','','','S',''], res: ['M5 0h3v3H5z', '#B88A4E', 'M4 3h1v1H4zM3 4h1v1H3zM2 5h1v1H2zM1 6h1v1H1z', '#6B4A2E'], use: '土や砂を速く掘れます' },
+      { id: 'chest', name: 'チェスト', grid: ['P','P','P','P','','P','P','P','P'], res: ['M0 1h8v6H0z', '#9A6A3A', 'M0 3h8v1H0zM3 3h2v2H3z', '#5A3D25'], use: '27個のアイテムをしまえます' },
+      { id: 'torch', name: 'たいまつ', grid: ['','K','','','S','','','',''], res: ['M3 2h2v6H3z', '#8F6838', 'M3 0h2v2H3z', '#F2A93B'], use: '周りを明るくし、敵が湧くのを防ぎます' },
+      { id: 'furnace', name: 'かまど', grid: ['C','C','C','C','','C','C','C','C'], res: ['M0 0h8v8H0z', '#7D7D7D', 'M2 4h4v3H2z', '#2A2A2A'], use: '鉱石を溶かし、肉を焼けます' }
+    ];
+    const lookup = { P: P, S: S, C: C, K: K };
+    const evalR = (r) => {
+      const need = {};
+      r.grid.forEach((k) => { if (k) need[k] = (need[k] || 0) + 1; });
+      const missing = Object.keys(need).filter((k) => (have[k] || 0) < need[k]).map((k) => lookup[k].name + 'が ' + (need[k] - (have[k] || 0)) + ' 足りません');
+      return { need: need, missing: missing, ok: missing.length === 0 };
+    };
+    const sel = this.state.sel;
+    const recipes = R.map((r) => {
+      const e = evalR(r);
+      const on = sel === r.id;
+      const parts = Object.keys(e.need).map((k) => lookup[k].name + ' ' + e.need[k]).join(' · ');
+      return {
+        name: r.name,
+        sub: e.ok ? parts : e.missing.join('、'),
+        nameColor: e.ok ? '#F2EFE6' : '#C9CDD4',
+        subColor: e.ok ? '#A9AEB8' : '#F6C77A',
+        tag: r.goal ? '次の目標' : (e.ok ? '作れる' : '材料不足'),
+        tagBg: r.goal ? '#F2A93B' : (e.ok ? '#6CC24A' : '#6B7280'),
+        pressed: on ? 'true' : 'false',
+        style: 'display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 4px 10px; cursor: pointer; font-family: inherit; background: ' + (on ? '#2A3324' : '#12141A') + '; border: 2px ' + (e.ok ? 'solid ' : 'dashed ') + (on ? '#F2EFE6' : '#3A404D'),
+        pick: () => this.setState({ sel: r.id })
+      };
+    });
+    const cur = R.find((r) => r.id === sel) || R[0];
+    const ce = evalR(cur);
+    const cells = cur.grid.map((k) => k ? { has: true, base: lookup[k].base, d: lookup[k].d, col: lookup[k].col, op: ce.ok ? '1' : '0.35' } : { has: false, base: 'none', d: '', col: 'none', op: '1' });
+    const used = ce.ok ? ce.need : {};
+    return {
+      recipes: recipes,
+      cells: cells,
+      resD1: cur.res[0], resC1: cur.res[1], resD2: cur.res[2], resC2: cur.res[3],
+      resultOp: ce.ok ? '1' : '0.35',
+      resultName: cur.name,
+      resultAria: ce.ok ? 'できあがり: ' + cur.name + '。クリックで受け取る' : cur.name + '（材料不足）',
+      resultStyle: 'width: 84px; height: 84px; display: flex; align-items: center; justify-content: center; cursor: pointer; background: ' + (ce.ok ? '#1E2A1C' : '#1C1F26') + '; border: 2px ' + (ce.ok ? 'solid #6CC24A; box-shadow: 0 0 0 3px rgba(108, 194, 74, 0.25)' : 'dashed #4A5160'),
+      statusText: ce.ok ? cur.name + ': ' + cur.use + '。材料は自動で並べました — できあがりをクリックで受け取り' : cur.name + ': ' + ce.missing.join('、') + '。半透明は置き方の見本です',
+      statusStyle: 'padding: 12px 14px; font-size: 14px; line-height: 22px; border: 2px solid ' + (ce.ok ? '#6CC24A; background: rgba(108, 194, 74, 0.10); color: #D9F2CC' : '#F2A93B; background: rgba(242, 169, 59, 0.10); color: #F6DDB0'),
+      planksLeft: String(have.P - (used.P || 0)),
+      sticksLeft: String(have.S - (used.S || 0))
+    };
+  }
+}
+</script>
+</body>
+</html>

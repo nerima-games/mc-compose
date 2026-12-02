@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>操作のフィードバック</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=JetBrains+Mono:wght@400;600&amp;family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#5E9BDA}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 720px; overflow: hidden; color: #F2EFE6; font-family: 'Noto Sans JP', 'Hiragino Sans', sans-serif; background: linear-gradient(180deg, #5E9BDA 0%, #A8CBEA 46%, #6E9F55 46%, #5FA03A 100%)">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 330px; width: 1280px; height: 180px; background: #8FB0C8; clip-path: polygon(0 80px, 160px 80px, 160px 40px, 320px 40px, 320px 80px, 480px 80px, 480px 120px, 640px 120px, 640px 60px, 800px 60px, 800px 20px, 960px 20px, 960px 60px, 1120px 60px, 1120px 100px, 1280px 100px, 1280px 180px, 0 180px)"></div>
+<sc-if value="{{ showStone }}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: absolute; left: 584px; top: 304px; width: 112px; height: 112px; background: #8A8A8A; box-shadow: inset 0 0 0 2px #0A0B0E"></div>
+</sc-if>
+<sc-if value="{{ isFishing }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 440px; width: 1280px; height: 280px; background: #3E6FB0"></div>
+<div aria-hidden="true" style="position: absolute; left: 700px; top: 470px; width: 10px; height: 14px; background: #E5534B; box-shadow: 0 6px 0 #F2EFE6"></div>
+<div aria-hidden="true" style="position: absolute; left: 600px; top: 488px; width: 100px; height: 4px; background: rgba(255,255,255,0.7)"></div>
+</sc-if>
+<sc-if value="{{ isRiding }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 380px; top: 560px; width: 520px; height: 120px; background: #8F6838; box-shadow: inset 0 16px 0 #6B4A2E"></div>
+</sc-if>
+
+<sc-if value="{{ isDamage }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 1280px; height: 720px; box-shadow: inset 160px 0 80px -40px rgba(220, 30, 30, 0.55)"></div>
+<div aria-hidden="true" style="position: absolute; left: 540px; top: 340px; width: 0; height: 0; border-top: 20px solid transparent; border-bottom: 20px solid transparent; border-right: 28px solid rgba(255, 90, 90, 0.9)"></div>
+</sc-if>
+
+<div aria-hidden="true" style="position: absolute; left: 630px; top: 359px; width: 20px; height: 2px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+<div aria-hidden="true" style="position: absolute; left: 639px; top: 350px; width: 2px; height: 20px; background: #F2EFE6; box-shadow: 0 0 0 1px #0A0B0E"></div>
+
+<sc-if value="{{ isLongMining }}" hint-placeholder-val="{{ false }}">
+<div role="progressbar" aria-label="採掘の進み 40%" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="position: absolute; left: 612px; top: 332px; width: 56px; height: 56px; border-radius: 50%; background: conic-gradient(#F2EFE6 0 40%, rgba(10,11,14,0.5) 40% 100%); -webkit-mask: radial-gradient(circle, transparent 22px, #000 23px); mask: radial-gradient(circle, transparent 22px, #000 23px)"></div>
+<div style="position: absolute; left: 540px; top: 400px; width: 200px; text-align: center; font-size: 13px; text-shadow: 1px 1px 0 #0A0B0E">黒曜石 · 残り 5.6 秒</div>
+</sc-if>
+
+<sc-if value="{{ isBow }}" hint-placeholder-val="{{ false }}">
+<div role="progressbar" aria-label="弓の引き 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="position: absolute; left: 616px; top: 384px; width: 48px; height: 6px; background: #0A0B0E"><div style="width: 75%; height: 100%; background: #F2EFE6"></div></div>
+<div style="position: absolute; left: 540px; top: 396px; width: 200px; text-align: center; font-size: 13px; text-shadow: 1px 1px 0 #0A0B0E">引き 0.75 / 1.0 秒</div>
+</sc-if>
+
+<sc-if value="{{ isShield }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 760px; top: 420px; width: 200px; height: 260px; background: #8F6838; box-shadow: inset 0 0 0 12px #6B6B6B"></div>
+<div style="position: absolute; left: 540px; top: 396px; width: 200px; text-align: center; font-size: 13px; text-shadow: 1px 1px 0 #0A0B0E">構え中 · 正面の攻撃を防ぐ</div>
+</sc-if>
+
+<div role="status" style="{{ msgStyle }}">{{ msg }}</div>
+
+<div role="group" aria-label="{{ hpLabel }}" style="position: absolute; left: 372px; top: 604px; display: flex; gap: 2px">
+<sc-for list="{{ hearts }}" as="h" hint-placeholder-count="10">
+<svg aria-hidden="true" width="18" height="16" viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z" fill="#0A0B0E"/><path d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z" fill="{{ h.fill }}"/></svg>
+</sc-for>
+</div>
+<div role="group" aria-label="{{ foodLabel }}" style="{{ foodStyle }}">
+<sc-for list="{{ food }}" as="f" hint-placeholder-count="10">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 0h4v1h1v4H7v1H5v1H3v1H0V5h1V4h1V1h1z" fill="#0A0B0E"/><path d="M3 1h4v4H5v1H3v1H1V5h1V4h1z" fill="{{ f.fill }}"/></svg>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 372px; top: 640px; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; width: 536px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="9">
+<div style="{{ s.style }}"><span style="position: absolute; right: 4px; bottom: 1px; font-family: 'DotGothic16', monospace; font-size: 14px; text-shadow: 1px 1px 0 #0A0B0E">{{ s.label }}</span><sc-if value="{{ s.cooling }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 0; bottom: 0; width: 100%; height: 60%; background: rgba(242, 239, 230, 0.35)"></span></sc-if></div>
+</sc-for>
+</div>
+
+<aside style="position: absolute; left: 24px; top: 24px; width: 400px; box-sizing: border-box; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; background: rgba(10, 18, 30, 0.9); border: 2px dashed #5AA9FF; font-size: 13px; line-height: 20px; color: #C7D6EA">
+<b style="color: #8CC4FF; font-family: 'JetBrains Mono', monospace">{{ code }}</b>
+<span style="white-space: pre-line">{{ rule }}</span>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["wrongTool","longMining","bow","shield","shieldDisabled","riding","hungerNoSprint","absorption","damageDirection","fishing"],"default":"wrongTool"},"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.state ?? 'wrongTool';
+    const R = {
+      wrongTool: ['G1 掘れない理由', 'この道具では手に入りません（木のツルハシ以上が必要）', '・適さない道具で掘り始めたら 1 回だけ 3 秒表示\n・掘ること自体は止めない（5 倍遅い。目標値）\n・観測: sim.mining.lastBreak{dropped:false, reason}'],
+      longMining: ['G1 長い採掘', '', '・2 秒以上かかる採掘は照準の周りに進みの輪と残り秒\n・黒曜石はダイヤのツルハシで 5 秒以上（目標値）'],
+      bow: ['G13 弓', '', '・右ボタンを押している間、照準の下に引きのゲージ\n・最大まで 1 秒（参照）。矢の残りはホットバーの弓に数で表示\n・矢が無いと引けない →「矢がありません」'],
+      shield: ['G13 盾', '', '・構えている間は画面右下に盾、照準の下に「構え中」\n・正面 180° の攻撃を防ぐ（参照）'],
+      shieldDisabled: ['G13 盾が使えない', '盾が弾かれました — 5 秒使えません', '・斧の攻撃で 5 秒使えない（参照）\n・ホットバーの盾に残り時間の影（白い帯）'],
+      riding: ['G16 乗り物', 'Shift で降りる', '・乗った直後 5 秒表示（ボート・トロッコ）\n・パワードレールは信号が無いと減速する'],
+      hungerNoSprint: ['G5 走れない', 'おなかが空いて走れません（満腹度 6 以下）', '・走ろうとしたときだけ 3 秒表示\n・隠し満腹度が 0 の間、満腹度のアイコンが小刻みに揺れる（動きを減らすでは揺らさず枠で示す）'],
+      absorption: ['G5 衝撃吸収', '', '・金のリンゴで黄色いハート（衝撃吸収）を赤いハートの後に足す\n・aria-label に「衝撃吸収 4」を含める'],
+      damageDirection: ['G5 ダメージの方向', '落下ダメージ −3', '・左から攻撃 → 画面の左端が赤く、照準の左に矢印\n・落下は「(高さ − 3)」（参照）で、字幕「落下ダメージ」'],
+      fishing: ['G3 釣り', '字幕 ▸ 浮きが沈んだ — 今すぐ右クリック', '・浮きが沈んだ瞬間に字幕と音。音が聞こえなくても字幕で分かる\n・待ち時間はランダム（参照）'],
+    };
+    const r = R[s] || R.wrongTool;
+    const row = (n, full, empty) => Array.from({ length: 10 }, (_, i) => ({ fill: (i + 1) * 2 <= n ? full : empty }));
+    const hearts = s === 'absorption' ? row(20, '#FF5A5F', '#3A2224').concat(row(4, '#F2C94C', '#3A2224').slice(0, 2)).slice(0, 10).map((h, i) => (i >= 8 ? { fill: '#F2C94C' } : h)) : row(s === 'damageDirection' ? 14 : 20, '#FF5A5F', '#3A2224');
+    const foodN = s === 'hungerNoSprint' ? 6 : 18;
+    const base = 'position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.55); border: 2px solid #4A5160';
+    const sel = 'position: relative; height: 56px; box-sizing: border-box; background: rgba(12, 14, 18, 0.7); border: 3px solid #F2EFE6';
+    const labels = { bow: '弓 矢32', shield: '盾', shieldDisabled: '盾', fishing: '竿', riding: '', wrongTool: '木', longMining: 'ダ' };
+    const slots = Array.from({ length: 9 }, (_, i) => ({ style: i === 0 ? sel : base, label: i === 0 ? (labels[s] || '') : '', cooling: i === 0 && s === 'shieldDisabled' }));
+    const show = !!r[1];
+    return {
+      code: r[0], rule: r[2], msg: r[1],
+      msgStyle: show ? 'position: absolute; left: 390px; top: 420px; width: 500px; box-sizing: border-box; padding: 8px 12px; text-align: center; background: rgba(12, 14, 18, 0.8); border: 2px solid ' + (s === 'riding' || s === 'fishing' ? '#5AA9FF' : '#F2A93B') + '; font-size: 15px' : 'display: none',
+      showStone: s === 'wrongTool' || s === 'longMining',
+      isFishing: s === 'fishing', isRiding: s === 'riding', isDamage: s === 'damageDirection',
+      isLongMining: s === 'longMining', isBow: s === 'bow', isShield: s === 'shield',
+      hearts: hearts,
+      hpLabel: s === 'absorption' ? '体力 16 / 20 · 衝撃吸収 4' : (s === 'damageDirection' ? '体力 14 / 20' : '体力 20 / 20'),
+      food: row(foodN, '#C9874A', '#3A2E24'),
+      foodLabel: '満腹度 ' + foodN + ' / 20',
+      foodStyle: 'position: absolute; left: 728px; top: 604px; width: 180px; display: flex; gap: 2px; justify-content: flex-end' + (s === 'hungerNoSprint' ? '; outline: 2px solid #F2A93B; outline-offset: 2px' : ''),
+      slots: slots
+    };
+  }
+}
+</script>
+</body>
+</html>
