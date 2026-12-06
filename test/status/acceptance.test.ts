@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from '@effect/vitest'
 import { aggregate, type AggregatePorts } from '../../scripts/status/aggregate'
-import { ACCEPTANCE_REPOSITORY, fetchAcceptanceFrom, type GithubGet } from '../../scripts/status/acceptance'
+import { ACCEPTANCE_REPOSITORY, DEPLOYMENTS_READ, fetchAcceptanceFrom, type GithubGet } from '../../scripts/status/acceptance'
 import { evaluateDods } from '../../scripts/status/dod-rules'
 import { NOW, currency } from './fixtures'
 
@@ -41,7 +41,7 @@ const mockApi = (api: Api): GithubGet => {
   const answers = new Map<string, unknown>()
   answers.set(`${REPO}/environments/release`, 'environment' in api ? api.environment : { name: 'release' })
   const deployments = api.deployments ?? []
-  answers.set(`${REPO}/deployments?environment=release&per_page=30`, deployments.map((item) => item.at.deployment))
+  answers.set(`${REPO}/deployments?environment=release&per_page=100`, deployments.map((item) => item.at.deployment))
   if (api.mainVersion !== undefined) answers.set(`${REPO}/contents/package.json?ref=main`, packageJson(api.mainVersion))
   for (const item of deployments) {
     const { deployment: target, statuses } = item.at
@@ -213,6 +213,67 @@ describe('fetchAcceptanceFrom', () => {
 
       expect(dod9.verdict).toBe('missing')
       expect(dod9.issues).toEqual([{ code: 'acceptance-unreadable', reason: 'deployment 11 has no log_url on its newest status' }])
+    })
+
+    const oneDeployment = (): Api => ({
+      mainVersion: '0.2.0',
+      deployments: [{ at: deployment(11, MAIN_SHA, 501, '2026-12-07T00:00:00Z'), version: '0.2.0', approvals: [approval('approved', 'reviewer')] }],
+    })
+    const reasonOf = (dod9: Awaited<ReturnType<typeof readDod9>>): string => {
+      const issue = dod9.issues[0]
+      if (issue?.code !== 'acceptance-unreadable') throw new Error(`expected acceptance-unreadable, got ${JSON.stringify(dod9.issues)}`)
+      return issue.reason
+    }
+
+    it('does not pass when the deployments page is full, because a rejection may lie beyond it', async () => {
+      const inner = mockApi(oneDeployment())
+      const full: GithubGet = async (path) =>
+        path.includes('/deployments?')
+          ? Array.from({ length: DEPLOYMENTS_READ }, (_unused, index) => ({ id: 1000 + index, sha: MAIN_SHA }))
+          : inner(path)
+      const dod9 = await readDod9(full)
+
+      expect(dod9.verdict).toBe('missing')
+      expect(reasonOf(dod9)).toContain('上限件数')
+    })
+
+    it.each([
+      ['has no status', { statuses: [] as ReadonlyArray<unknown> }, 'deployment 11 has no status'],
+      [
+        'has a log_url that is not an Actions run URL',
+        { statuses: [{ created_at: '2026-12-07T00:00:00Z', log_url: 'https://example.com/elsewhere' }] },
+        'deployment 11 has a log_url that is not an Actions run URL',
+      ],
+    ])('fails the read, naming the deployment, when it %s', async (_name, replacement, reason) => {
+      const inner = mockApi(oneDeployment())
+      const get: GithubGet = async (path) => (path.endsWith('/deployments/11/statuses') ? replacement.statuses : inner(path))
+      const dod9 = await readDod9(get)
+
+      expect(dod9.verdict).toBe('missing')
+      expect(reasonOf(dod9)).toContain(reason)
+    })
+
+    it('fails the read, naming the deployment, when no package.json exists at its commit', async () => {
+      const inner = mockApi(oneDeployment())
+      const get: GithubGet = async (path) => (path.includes(`package.json?ref=${MAIN_SHA}`) && !path.endsWith('ref=main') ? undefined : inner(path))
+      const dod9 = await readDod9(get)
+
+      expect(dod9.verdict).toBe('missing')
+      expect(reasonOf(dod9)).toContain('deployment 11 has no package.json')
+    })
+
+    it.each([
+      ['the deployments list', '/deployments?'],
+      ['the statuses of a deployment', '/statuses'],
+      ['the approvals of a run', '/approvals'],
+    ])('keeps the path and HTTP 404 when %s answers 404', async (_name, needle) => {
+      const inner = mockApi(oneDeployment())
+      const get: GithubGet = async (path) => (path.includes(needle) ? undefined : inner(path))
+      const reason = reasonOf(await readDod9(get))
+
+      expect(reason).toContain(needle)
+      expect(reason).toContain('HTTP 404')
+      expect(reason).not.toContain('unexpected shape')
     })
 
     it('still reports a missing environment as no-acceptance-environment', async () => {

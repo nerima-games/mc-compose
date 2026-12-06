@@ -27,11 +27,26 @@ import type { AcceptanceDecision, ReleaseAcceptance } from './dod-rules'
 export const ACCEPTANCE_REPOSITORY = 'nerima-games/mc-host-web'
 export const ACCEPTANCE_ENVIRONMENT = 'release'
 
-/** How many of the newest deployments are read; the candidate version needs only the latest decision. */
-const DEPLOYMENTS_READ = 30
+/**
+ * How many of the newest deployments are read, in one page. Reaching the limit
+ * means older deployments may exist unread, and one of them could hold a
+ * rejection, so the read fails instead of reporting an acceptance.
+ */
+export const DEPLOYMENTS_READ = 100
 
 /** Reads one GitHub API path. `undefined` means HTTP 404; any other failure throws. */
 export type GithubGet = (path: string) => Promise<unknown>
+
+/**
+ * Reads a path that has to exist. Only the environment and a `package.json`
+ * may answer 404 meaning "not there"; for any other path a 404 is a failed
+ * read, and the reason must name the path and the status, not a body shape.
+ */
+const getExisting = async (get: GithubGet, path: string): Promise<unknown> => {
+  const body = await get(path)
+  if (body === undefined) throw new Error(`GitHub API ${path}: HTTP 404`)
+  return body
+}
 
 type Json = Readonly<Record<string, unknown>>
 
@@ -74,22 +89,23 @@ const parseDeployment = (value: unknown): Deployment => {
 }
 
 /**
- * The decisions recorded on one deployment: none while it waits for review or
- * when the run that owns it cannot be found.
+ * The decisions recorded on one deployment: none while it waits for review. A
+ * deployment whose run cannot be found is not skipped, because the rejection
+ * it may hold would then go unseen: the read fails and names the deployment.
  */
 const decisionsOf = async (get: GithubGet, deployment: Deployment): Promise<ReadonlyArray<AcceptanceDecision>> => {
-  const statuses = arrayOf(await get(`/repos/${ACCEPTANCE_REPOSITORY}/deployments/${deployment.id}/statuses`), 'statuses')
+  const statuses = arrayOf(await getExisting(get, `/repos/${ACCEPTANCE_REPOSITORY}/deployments/${deployment.id}/statuses`), 'statuses')
   const newest = statuses[0]
-  if (newest === undefined) return []
+  if (newest === undefined) throw new Error(`deployment ${deployment.id} has no status, so its run is unknown`)
   const logUrl = fieldOf(newest, 'log_url', 'deployment status')
   // GitHub makes `log_url` optional; without it the run that holds the approvals cannot be found.
   if (typeof logUrl !== 'string' || logUrl === '') throw new Error(`deployment ${deployment.id} has no log_url on its newest status`)
   const runId = RUN_OF_LOG_URL.exec(logUrl)?.[1]
-  if (runId === undefined) return []
+  if (runId === undefined) throw new Error(`deployment ${deployment.id} has a log_url that is not an Actions run URL`)
   const version = await versionAt(get, deployment.sha)
-  if (version === undefined) return []
+  if (version === undefined) throw new Error(`deployment ${deployment.id} has no package.json at ${deployment.sha}`)
 
-  const approvals = arrayOf(await get(`/repos/${ACCEPTANCE_REPOSITORY}/actions/runs/${runId}/approvals`), 'approvals')
+  const approvals = arrayOf(await getExisting(get, `/repos/${ACCEPTANCE_REPOSITORY}/actions/runs/${runId}/approvals`), 'approvals')
   const decidedAt = textOf(newest, 'created_at', 'deployment status')
   return approvals.flatMap((approval): ReadonlyArray<AcceptanceDecision> => {
     const state = fieldOf(approval, 'state', 'approval')
@@ -104,10 +120,14 @@ export const fetchAcceptanceFrom = async (get: GithubGet): Promise<ReleaseAccept
   const environment = await get(`/repos/${ACCEPTANCE_REPOSITORY}/environments/${ACCEPTANCE_ENVIRONMENT}`)
   if (environment === undefined) return { environment: 'absent' }
 
-  const deployments = arrayOf(
-    await get(`/repos/${ACCEPTANCE_REPOSITORY}/deployments?environment=${ACCEPTANCE_ENVIRONMENT}&per_page=${DEPLOYMENTS_READ}`),
+  const listed = arrayOf(
+    await getExisting(get, `/repos/${ACCEPTANCE_REPOSITORY}/deployments?environment=${ACCEPTANCE_ENVIRONMENT}&per_page=${DEPLOYMENTS_READ}`),
     'deployments',
-  ).map(parseDeployment)
+  )
+  if (listed.length >= DEPLOYMENTS_READ) {
+    throw new Error(`deployments が上限件数（${DEPLOYMENTS_READ}）で、全件を読めていない`)
+  }
+  const deployments = listed.map(parseDeployment)
   const [candidateVersion, decisions] = await Promise.all([
     versionAt(get, 'main'),
     Promise.all(deployments.map((deployment) => decisionsOf(get, deployment))),
