@@ -50,7 +50,7 @@ DoD-9 の受け入れの判断は、2026-11-22 に利用者がオーケストレ
 
 ## 3. データ — `status/v1`
 
-各リポジトリの CI は、ジョブの最後に次の JSON と証拠ファイルを、Pages の `status/v1/{workflow}/latest.json` か GitHub release の添付ファイルとして公開する。mc-compose の集約はこれを匿名で取得する。他のリポジトリの artifact は token 無しでは取れないため使わない（I-47）。スキーマは変えない。
+各リポジトリの CI は、ジョブの最後に次の JSON と証拠ファイルを、そのリポジトリの rolling prerelease `status-v1` の添付ファイル `{workflow}.json` として公開する（D-09）。mc-compose の集約はこれを匿名で取得する。Pages に置くと配信のたびにサイト全体が置き換わって JSON が消えるため、Pages は使わない。他のリポジトリの artifact は token 無しでは取れないため使わない（I-47）。スキーマは変えない。
 
 ```ts
 // mc-compose: scripts/status/schema.ts（Effect Schema で検証する）
@@ -109,14 +109,54 @@ type Check = {
 
 | リポジトリ | ジョブ | 出す check |
 |---|---|---|
-| mc-host-web | ci（PR・main） | `ux/*`（速いもの）、`screen/*`、`live/*` は出さない |
-| mc-host-web | nightly | `ux/*`、`journey/*`（区間版）、`feature/*`、`perf/P*`、`perf/R1〜R4`、`audio/recording/*` |
+| mc-host-web | ci（PR・main） | `ux/*`（速いもの）、`screen/*`、`audit/*`（status-4）。`live/*` は出さない |
+| mc-host-web | nightly | `ux/*`、`journey/*`（区間版）、`feature/*`、`perf/P*`、`perf/R1〜R4`、`audio/recording/*`、`catalog/*` |
 | mc-host-web | release | `journey/full`（DoD-4 の通し）、`perf/R5`・`R6`（2 時間）、全部の再実行 |
 | mc-host-web | deploy | `live/*`（煙テスト・P17） |
 | 各パッケージ | ci | `ledger/*`（自分の台帳行のテストの有無と結果）、`content/*`（mc-kernel の登録数） |
+| mc-render | ci | 上に加えて `content/texture-tiles` |
 | mc-audio | ci | `audio/bgm/*`・`audio/event/*`・`audio/license/*` |
 | mc-sim | nightly | `progression/*`（1 万シード）、20 回のボット |
 | mc-compose | ci・nightly | `compose/C01〜C09`、`ci/*`（全リポジトリの最新 CI と共通の適合 action の結果を API で読む。DoD-6） |
+| mc-server、mc-noise、mc-dev-meta | なし | `status/v1` のファイルは出さない。DoD-6 の `ci/*` だけが、集約の API 読み取りで載る（D-11） |
+
+結果の持ち主は `scripts/status/registry.ts` の `PUBLISHER_RULES` が強制する。`catalog/*` は mc-host-web の nightly、`audit/*` は mc-host-web の ci、`content/texture-tiles` は mc-render の ci だけが出せる。ほかの持ち主の結果は無視し、DoD のカードに「許可されていない出し手」として出す。持ち主を決めていない `ledger/*` と、`content/texture-tiles` 以外の `content/*` は、どの取得元からでも受け付ける。
+
+### 3.2 結果を出す共通の action（`status-publish`）
+
+各リポジトリは、mc-compose の composite action `.github/actions/status-publish` をジョブの最後の step で呼ぶ。action は `checks` を `status/v1` の run に包み、呼び出したリポジトリの rolling prerelease `status-v1` に `{workflow}.json` として添付する（同名の添付は上書き）。release が無ければ prerelease として作る。
+
+呼び出し側が用意するもの:
+
+- ジョブの `permissions` に `contents: write`。
+- リポジトリの checkout。版を `package.json` から読む。
+- `checks-file`: そのジョブが測った `Check`（§3）の配列を書いた JSON ファイル。各 `id` は `registry.ts` に登録した ID にする。
+
+```yaml
+- uses: nerima-games/mc-compose/.github/actions/status-publish@<commit sha>
+  with:
+    workflow: ci
+    checks-file: status-checks.json
+```
+
+| 入力 | 必須 | 既定 | 意味 |
+|---|---|---|---|
+| `workflow` | はい | | `status/v1` の `workflow`。添付ファイル名 `{workflow}.json` にもなる。`^[a-z0-9][a-z0-9-]*$`。registry の取得元（§3.1 の「ジョブ」）と同じ名前にする |
+| `checks-file` | はい | | `Check` の配列の JSON のパス |
+| `version` | いいえ | `package.json` の `version` | 測った版 |
+| `tier` | いいえ | `CI` | `T0`・`CI`・`live` |
+| `browser` | いいえ | `none` | ブラウザを使わないリポジトリは既定のまま（スキーマは空文字を許さない） |
+| `started-at` | いいえ | step の実行時刻 | 測り始めた時刻（ISO 8601） |
+| `state-changing-qa-commands` | いいえ | `0` | 状態を変えた QA コマンドの数（0 でないと DoD-4 に数えない） |
+| `token` | いいえ | `github.token` | 呼び出したリポジトリの release を書ける token |
+
+出力は `asset-url`（添付の匿名のダウンロード URL）。main 以外の ref では何も出さず、`asset-url` は空になる。集約は main の先頭と結果を比べるため、PR の結果が main の結果を上書きしてはならない。
+
+action が埋める値は、`repo`（`GITHUB_REPOSITORY`）、`runId`、`runUrl`、`commit`（`GITHUB_SHA`）、`finishedAt`（step の実行時刻）。`checks` の中身は呼び出し側の責任で、action は配列であることしか確かめない。スキーマの検証は集約が行い、合わないファイルは「読めなかった結果」欄に出る。
+
+**結果のファイル名の規則**: `{workflow}.json`、取得元は `https://github.com/nerima-games/{repo}/releases/download/status-v1/{workflow}.json`。registry の `SOURCES` がこの URL を持ち、`registry.test.ts` が規則との一致を確かめる。mc-host-web の T0 の手作業の添付だけは例外で、prerelease `status-t0` の `status-v1.json`（計画 §9.3）。
+
+結果が古くならないよう、結果を出すジョブには main の push に加えて毎日の `schedule` を付ける。main が動かないリポジトリでも、`commit` が main と一致したまま測った時刻が更新される（§4.2 の 48 時間）。
 
 ---
 
@@ -126,9 +166,9 @@ type Check = {
 
 | 項目 | 内容 |
 |---|---|
-| 起動 | 毎日 04:00（JST）、各リポジトリの main・nightly・release・deploy ジョブの終わりに `repository_dispatch`（`status-updated`）、手動 |
+| 起動 | 毎日 04:00（JST。cron `0 19 * * *`）、main への push、手動。各リポジトリのジョブの終わりに `repository_dispatch`（`status-updated`）で起こす経路は、他のリポジトリから mc-compose に書き込む token が要るため、まだ無い |
 | 権限 | `pages: write`・`id-token: write`。個人の token は使わない。結果は公開された `latest.json` か release の添付を匿名で取得する（レート制限のため `GITHUB_TOKEN` を任意で使うことはある）。組織の fine-grained token で他のリポジトリの結果を読むことはしない（I-47） |
-| ① 取得 | `scripts/status/registry.ts` に載せたリポジトリとワークフローについて、**最後に公開された**結果を、Pages の `status/v1/{workflow}/latest.json` か release の `status-v1.json` から匿名で取得。取れなければその repo の check を `missing`（理由「{repo} の {workflow} の結果を取得できませんでした」） |
+| ① 取得 | `scripts/status/registry.ts` に載せたリポジトリとワークフローについて、**最後に公開された**結果を、各リポジトリの rolling prerelease `status-v1` の添付 `{workflow}.json` から匿名で取得（§3.2）。取れなければその repo の check を `missing`（理由「{repo} の {workflow} の結果を取得できませんでした」） |
 | ② 検証 | `status/v1` のスキーマで検証。合わないファイルは捨てずに「読めなかった結果」欄に出す |
 | ③ 判定 | `scripts/status/dod-rules.ts` で DoD-1〜13 を check から計算（§4.3） |
 | ④ 履歴 | 判定と数値だけを `status-history` ブランチの `history/{yyyy-mm-dd}T{hh}.json` に追記（証拠ファイルは入れない）。推移はここから描く |
@@ -144,7 +184,7 @@ type Check = {
 | 不合格 | ✕ | 赤 | `fail` |
 | 未実装 | ― | 灰 | `missing` |
 | 測れない | ? | 灰（点線の枠） | `unmeasurable`。理由を必ず添える |
-| 古い | ◷ | 橙 | `pass` だが**48 時間より前**か、**今の main・公開中の版と違う版**で測ったもの。値は出すが合格に数えない |
+| 古い | ◷ | 橙 | `pass` だが**48 時間より前**か、**今の main・公開中の版と違う版**で測ったもの。値は出すが合格に数えない。`ci/*` だけは時間で古くならず、CI の run の `head_sha` が main の sha と違うときに古い（§4.3） |
 
 ### 4.3 DoD の計算（`dod-rules.ts`）
 
@@ -155,10 +195,10 @@ type Check = {
 | DoD-3 | `catalog/S01〜S17` に `missing` 0、重大・中の不合格 0 | `catalog/*` |
 | DoD-4 | `journey/full` が `pass`、その run の `stateChangingQaCommands` = 0、動画がある | `journey/full` |
 | DoD-5 | `perf/R1〜R5` が `pass` | `perf/R*` |
-| DoD-6 | `ci/*` に不合格 0、共通 action の欠け 0 | `ci/*` |
+| DoD-6 | `ci/*` に不合格 0、共通 action の欠け 0。各リポジトリの最新の完了した main の CI の run について、その `head_sha` がそのリポジトリの main の sha と一致するものだけを合格に数える。一致しなければ「古い」、run を読めなければ「未実装」、main の sha を読めなければ「古い」。経過時間では古くしない（D-10） | `ci/*` |
 | DoD-7 | `perf/R6`（2 時間のエラー・クラッシュ・壊れた保存 0）が `pass` | `perf/R6` |
 | DoD-8 | `live/smoke` が `pass`（今の公開中の版で） | `live/*` |
-| DoD-9 | オーケストレータが受け入れの条件（上の 5 つ）を満たすと判断し、Environment `release` の承認を記録した | GitHub の deployments API、`status/v1` の判断の記録 |
+| DoD-9 | オーケストレータが受け入れの条件（上の 5 つ）を満たすと判断し、Environment `release` の承認を記録した。mc-host-web の Environment `release` を読み、無ければ「未実装」。deployment の commit の `package.json` の版が決定の対象の版、main の `package.json` の版が候補の版。決定した人と状態は deployment を持つ run の approvals API から読み、時刻は deployment の最新の status の時刻。読み取りに失敗したら承認とは見なさず「未実装」（`scripts/status/acceptance.ts`） | GitHub の deployments API・Actions の approvals API |
 | DoD-10 | `audio/*` がすべて `pass` | `audio/*` |
 | DoD-11 | `ux/1〜12` がすべて `pass` | `ux/*` |
 | DoD-12 | `progression/*` がすべて `pass` | `progression/*` |
@@ -280,7 +320,7 @@ type Check = {
 | 台帳の要約 | 26 implemented / 60 partial | 25 implemented / 61 partial（I-43） |
 | DoD-1 | 範囲内の全行に host の E2E がある | `content/item-types`、`content/recipes`、`perf/fr-1.1`、`perf/fr-2.2`、`perf/fr-4.2`、`performance/test-suite-count` の 6 行はパッケージのテストと状況サイトで代える（I-41） |
 | D6 | commission BGM | mc-audio 0.7.0 の生成曲 9 曲を使う（I-44） |
-| 結果の受け渡し | 他のリポジトリの成果物を組織の token で読む | Pages の `latest.json` / release の添付を匿名で取得（I-47） |
+| 結果の受け渡し | 他のリポジトリの成果物を組織の token で読む | rolling prerelease `status-v1` の添付を匿名で取得（I-47、D-09） |
 | DoD-9（判断の主体） | The judgment remains human（判断は人に残す） | オーケストレータが条件を満たすと判断（I-56） |
 
 ---
