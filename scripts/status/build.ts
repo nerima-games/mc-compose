@@ -6,18 +6,20 @@
  * Fetches:
  *   - every `SOURCES` file and the latest main CI run per repository, plus the
  *     shared conformance job of that run;
- *   - `nerima-games/mc-compose`'s main commit, which the synthesized `ci/*`
- *     checks need for the staleness comparison;
- *   - no release environment, so acceptance is `{ environment: 'absent' }`.
+ *   - the main commit of every repository, which the staleness comparison needs
+ *     (a `ci/*` check against the head of its CI run, any other result against
+ *     the commit it was measured on);
+ *   - Environment `release` of mc-host-web and its approvals (DoD-9).
  *
- * `mainCommits` is empty when the main commit cannot be read, which makes the
- * synthesized `ci/*` checks `stale` rather than a wrong `pass`. The tests never
- * touch this file; they call `aggregate.ts` with injected ports.
+ * A repository's entry in `mainCommits` is missing when its main commit cannot
+ * be read, which makes its results `stale` rather than a wrong `pass`. The
+ * tests never touch this file; they call `aggregate.ts` with injected ports.
  */
 import { Result } from 'effect'
+import { fetchAcceptanceFrom } from './acceptance'
 import { aggregate, type AggregatePorts, type CiOutcome, type FetchedRun, type Report } from './aggregate'
 import { CI_WORKFLOW_FILES, conformanceResultFromJobs, mainResultFromRun, type GithubJob, type GithubRun } from './github'
-import { ORGANIZATION, isRunFromSource, type Repository, type StatusSource } from './registry'
+import { ORGANIZATION, REPOSITORIES, isRunFromSource, type Repository, type StatusSource } from './registry'
 import { decodeStatusRun } from './schema'
 
 const GITHUB_API = 'https://api.github.com'
@@ -34,6 +36,14 @@ const githubHeaders = (): Record<string, string> => {
 
 const githubFetch = async (path: string): Promise<unknown> => {
   const response = await fetch(`${GITHUB_API}${path}`, { headers: githubHeaders() })
+  if (!response.ok) throw new Error(`GitHub API ${path}: HTTP ${response.status}`)
+  return response.json()
+}
+
+/** `undefined` is HTTP 404: the resource does not exist, which is an answer, unlike a failed read. */
+const githubFetchOptional = async (path: string): Promise<unknown> => {
+  const response = await fetch(`${GITHUB_API}${path}`, { headers: githubHeaders() })
+  if (response.status === 404) return undefined
   if (!response.ok) throw new Error(`GitHub API ${path}: HTTP ${response.status}`)
   return response.json()
 }
@@ -100,13 +110,19 @@ const main = async (): Promise<void> => {
   const ports: AggregatePorts = {
     fetchStatusRun,
     fetchCi,
-    fetchAcceptance: async () => ({ environment: 'absent' as const }),
+    fetchAcceptance: () => fetchAcceptanceFrom(githubFetchOptional),
     now: () => Date.now(),
   }
 
+  // Every repository's main: a result or a CI run is current only against its own repository's main (D-10).
   const mainCommits: Record<string, string> = {}
-  const mcComposeCommit = await fetchMainCommit(`${ORGANIZATION}/mc-compose`)
-  if (mcComposeCommit !== undefined) mainCommits[`${ORGANIZATION}/mc-compose`] = mcComposeCommit
+  await Promise.all(
+    REPOSITORIES.map(async (repository) => {
+      const repo = `${ORGANIZATION}/${repository}`
+      const commit = await fetchMainCommit(repo)
+      if (commit !== undefined) mainCommits[repo] = commit
+    }),
+  )
 
   const result = await aggregate(ports, { mainCommits, publishedVersion: undefined })
   const report: Report = {
