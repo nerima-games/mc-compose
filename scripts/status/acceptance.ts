@@ -13,12 +13,14 @@
  *     and in which state. A deployment status cannot say who, since GitHub
  *     writes it as `github-actions[bot]`.
  *
- * `decidedAt` is the time of the deployment's newest status. An approval has no
- * time of its own, and that status is written when the decision takes effect.
+ * `decidedAt` is the time of the deployment's newest status. It is a record for
+ * the reader, not an order: an approval has no time of its own and GitHub keeps
+ * appending statuses to a deployment, so `dod-rules.ts` does not sort by it.
  *
  * The module never touches the network: `build.ts` passes the real `get`. A
- * response that does not have the documented shape throws, and `aggregate.ts`
- * turns a throw into "not approved" (DoD-9 reads `undefined` as missing).
+ * failed request (`build.ts` words it `GitHub API <path>: HTTP <status>`) or a
+ * response without the documented shape throws, and `aggregate.ts` turns the
+ * throw into an `unreadable` acceptance that keeps the message.
  */
 import type { AcceptanceDecision, ReleaseAcceptance } from './dod-rules'
 
@@ -79,7 +81,10 @@ const decisionsOf = async (get: GithubGet, deployment: Deployment): Promise<Read
   const statuses = arrayOf(await get(`/repos/${ACCEPTANCE_REPOSITORY}/deployments/${deployment.id}/statuses`), 'statuses')
   const newest = statuses[0]
   if (newest === undefined) return []
-  const runId = RUN_OF_LOG_URL.exec(textOf(newest, 'log_url', 'deployment status'))?.[1]
+  const logUrl = fieldOf(newest, 'log_url', 'deployment status')
+  // GitHub makes `log_url` optional; without it the run that holds the approvals cannot be found.
+  if (typeof logUrl !== 'string' || logUrl === '') throw new Error(`deployment ${deployment.id} has no log_url on its newest status`)
+  const runId = RUN_OF_LOG_URL.exec(logUrl)?.[1]
   if (runId === undefined) return []
   const version = await versionAt(get, deployment.sha)
   if (version === undefined) return []

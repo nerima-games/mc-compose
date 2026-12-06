@@ -107,8 +107,8 @@ const issueReason = (issue: DodIssue): string => {
       return `別のバージョン ${escapeHtml(issue.version)} への承認があります`
     case 'rejected':
       return `バージョン ${escapeHtml(issue.version)} は ${escapeHtml(issue.decidedBy)} によって却下されました`
-    case 'unreadable-decision-time':
-      return `バージョン ${escapeHtml(issue.version)}（${escapeHtml(issue.decidedBy)}）の決定時刻を読めませんでした`
+    case 'acceptance-unreadable':
+      return `承認の記録を読めませんでした（${escapeHtml(issue.reason)}）`
   }
 }
 

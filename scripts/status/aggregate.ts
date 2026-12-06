@@ -206,12 +206,12 @@ const synthesizeFailedCiRun = (outcome: Extract<CiOutcome, { readonly kind: 'fai
   }
 }
 
-const readAcceptance = async (ports: AggregatePorts): Promise<ReleaseAcceptance | undefined> => {
+const readAcceptance = async (ports: AggregatePorts): Promise<ReleaseAcceptance> => {
   try {
     return await ports.fetchAcceptance()
-  } catch {
-    // A failed deployments read is "not approved", never "approved": DoD-9 reads `undefined` as missing.
-    return undefined
+  } catch (error) {
+    // A failed read is "not approved", never "approved": DoD-9 reads it as missing, with the reason kept apart from "no environment".
+    return { environment: 'unreadable', reason: error instanceof Error ? error.message : String(error) }
   }
 }
 

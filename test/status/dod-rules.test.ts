@@ -513,59 +513,45 @@ describe('evaluateDods', () => {
       expect(accept(rejected)).toBe('fail')
     })
 
-    it('lets the latest decision stand, in either order', () => {
+    it('fails on any rejection of the candidate, whatever the order or the times of the decisions', () => {
       const early = isoAt(NOW - 3 * HOUR_MS)
       const late = isoAt(NOW - HOUR_MS)
-      const approvedThenRejected = [decision({ decidedAt: early }), decision({ decidedAt: late, state: 'rejected' })]
-      const rejectedThenApproved = [decision({ decidedAt: early, state: 'rejected' }), decision({ decidedAt: late })]
-      const acceptance = (decisions: ReadonlyArray<AcceptanceDecision>): ReleaseAcceptance => ({
-        environment: 'present',
-        candidateVersion: VERSION,
-        decisions,
-      })
-
-      expect(accept(acceptance(approvedThenRejected))).toBe('fail')
-      expect(accept(acceptance([...approvedThenRejected].reverse()))).toBe('fail')
-      expect(accept(acceptance(rejectedThenApproved))).toBe('pass')
-      expect(accept(acceptance([...rejectedThenApproved].reverse()))).toBe('pass')
-    })
-
-    it('treats unreadable candidate decision times as stale in either order', () => {
-      const approval = decision({})
-      const rejection = decision({ state: 'rejected' })
-      const unreadableApproval = decision({ decidedAt: 'bad' })
-      const unreadableRejection = decision({ decidedAt: 'bad', state: 'rejected' })
+      const approval = (decidedAt: string) => decision({ decidedAt })
+      const rejection = (decidedAt: string) => decision({ decidedAt, state: 'rejected' })
       const acceptance = (decisions: ReadonlyArray<AcceptanceDecision>): ReleaseAcceptance => ({
         environment: 'present',
         candidateVersion: VERSION,
         decisions,
       })
       const cases = [
-        [unreadableApproval], [unreadableRejection],
-        [approval, unreadableRejection], [unreadableApproval, rejection],
-        [unreadableApproval, unreadableRejection],
+        [approval(early), rejection(late)],
+        [rejection(early), approval(late)],
+        [approval(early), rejection(early)],
       ]
+
       for (const decisions of cases) {
-        expect(accept(acceptance(decisions))).toBe('stale')
-        expect(accept(acceptance([...decisions].reverse()))).toBe('stale')
+        expect(accept(acceptance(decisions))).toBe('fail')
+        expect(accept(acceptance([...decisions].reverse()))).toBe('fail')
       }
-      expect(resultOf(evaluateDods(input([], { acceptance: acceptance([unreadableApproval]) })), 9).issues).toContainEqual({
-        code: 'unreadable-decision-time',
-        version: VERSION,
-        decidedBy: 'reviewer',
-      })
     })
 
-    it('lets a rejection win when an approval and a rejection share a timestamp', () => {
-      const tied = [decision({}), decision({ state: 'rejected' })]
-      const acceptance = (decisions: ReadonlyArray<AcceptanceDecision>): ReleaseAcceptance => ({
+    it('ignores a rejection of another version when the candidate was approved', () => {
+      const acceptance: ReleaseAcceptance = {
         environment: 'present',
         candidateVersion: VERSION,
-        decisions,
-      })
+        decisions: [decision({}), decision({ version: '1.2.2', state: 'rejected' })],
+      }
 
-      expect(accept(acceptance(tied))).toBe('fail')
-      expect(accept(acceptance([...tied].reverse()))).toBe('fail')
+      expect(accept(acceptance)).toBe('pass')
+    })
+
+    it('is missing, with the reason kept apart from a missing environment, when the API could not be read', () => {
+      const unreadable: ReleaseAcceptance = { environment: 'unreadable', reason: 'GitHub API /x: HTTP 403' }
+
+      expect(accept(unreadable)).toBe('missing')
+      expect(resultOf(evaluateDods(input([], { acceptance: unreadable })), 9).issues).toEqual([
+        { code: 'acceptance-unreadable', reason: 'GitHub API /x: HTTP 403' },
+      ])
     })
   })
 })

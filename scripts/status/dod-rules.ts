@@ -64,6 +64,8 @@ export type AcceptanceDecision = {
 /** What the GitHub deployments API says about Environment `release` of mc-host-web (DoD-9). */
 export type ReleaseAcceptance =
   | { readonly environment: 'absent' }
+  /** The API could not be read (a permission, a status or a body the reader refuses); `reason` names the request and its HTTP status. */
+  | { readonly environment: 'unreadable'; readonly reason: string }
   | {
       readonly environment: 'present'
       readonly candidateVersion: string | undefined
@@ -87,11 +89,11 @@ export type DodIssue =
   | { readonly code: 'no-video'; readonly id: string }
   | { readonly code: 'unauthorized-publisher'; readonly id: string; readonly repo: string; readonly workflow: string }
   | { readonly code: 'no-acceptance-environment' }
+  | { readonly code: 'acceptance-unreadable'; readonly reason: string }
   | { readonly code: 'no-candidate-version' }
   | { readonly code: 'no-decision'; readonly version: string }
   | { readonly code: 'decision-for-other-version'; readonly version: string }
   | { readonly code: 'rejected'; readonly version: string; readonly decidedBy: string }
-  | { readonly code: 'unreadable-decision-time'; readonly version: string; readonly decidedBy: string }
 
 export type DodResult = {
   readonly dod: DodId
@@ -293,33 +295,27 @@ const acceptanceResult = (acceptance: ReleaseAcceptance | undefined): DodResult 
   if (acceptance === undefined || acceptance.environment === 'absent') {
     return result('missing', [{ code: 'no-acceptance-environment' }])
   }
+  if (acceptance.environment === 'unreadable') {
+    return result('missing', [{ code: 'acceptance-unreadable', reason: acceptance.reason }])
+  }
   const { candidateVersion, decisions } = acceptance
-  // An unreadable decision time cannot be ordered against other decisions.
-  const readable = decisions.filter((decision) => Number.isFinite(timestamp(decision.decidedAt)))
-  const unreadable: ReadonlyArray<DodIssue> = decisions
-    .filter((decision) => !readable.includes(decision))
-    .map((decision) => ({ code: 'unreadable-decision-time', version: decision.version, decidedBy: decision.decidedBy }))
-  const outcome = (verdict: DodVerdict, issues: ReadonlyArray<DodIssue>): DodResult => result(verdict, [...issues, ...unreadable])
-  if (candidateVersion === undefined) return outcome('missing', [{ code: 'no-candidate-version' }])
-  if (decisions.some((decision) => decision.version === candidateVersion && !Number.isFinite(timestamp(decision.decidedAt)))) {
-    return outcome('stale', [])
-  }
+  if (candidateVersion === undefined) return result('missing', [{ code: 'no-candidate-version' }])
 
-  const forCandidate = readable.filter((decision) => decision.version === candidateVersion)
-  // The latest decision stands, and a rejection wins a tie: acceptance must not rest on an ordering accident.
-  const decisive = [...forCandidate].sort((a, b) => {
-    const byTime = compareNumbers(timestamp(b.decidedAt), timestamp(a.decidedAt))
-    if (byTime !== 0) return byTime
-    return Number(b.state === 'rejected') - Number(a.state === 'rejected')
-  })[0]
-  if (decisive?.state === 'approved') return outcome('pass', [])
-  if (decisive?.state === 'rejected') {
-    return outcome('fail', [{ code: 'rejected', version: decisive.version, decidedBy: decisive.decidedBy }])
+  // The order of decisions is not used: a decision's time is the time of a deployment status, which GitHub
+  // appends to after the decision, so it cannot order two deployments. Any rejection of the candidate fails
+  // it. Approving again after a rejection needs a new candidate version.
+  const forCandidate = decisions.filter((decision) => decision.version === candidateVersion)
+  const rejection = forCandidate
+    .filter((decision) => decision.state === 'rejected')
+    .sort((a, b) => compareText(a.decidedBy, b.decidedBy) || compareText(a.decidedAt, b.decidedAt))[0]
+  if (rejection !== undefined) {
+    return result('fail', [{ code: 'rejected', version: rejection.version, decidedBy: rejection.decidedBy }])
   }
-  const other = readable.find((decision) => decision.state === 'approved')
+  if (forCandidate.length > 0) return result('pass', [])
+  const other = decisions.find((decision) => decision.state === 'approved')
   return other === undefined
-    ? outcome('missing', [{ code: 'no-decision', version: candidateVersion }])
-    : outcome('stale', [{ code: 'decision-for-other-version', version: other.version }])
+    ? result('missing', [{ code: 'no-decision', version: candidateVersion }])
+    : result('stale', [{ code: 'decision-for-other-version', version: other.version }])
 }
 
 /** All thirteen results, in DoD order, even when `runs` is empty. */

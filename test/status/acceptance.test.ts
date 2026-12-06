@@ -22,9 +22,11 @@ const approval = (state: string, login: string, environment = 'release') => ({
 })
 
 /** A deployment of Environment `release` whose newest status is at `statusAt` and whose run is `runId`. */
-const deployment = (id: number, sha: string, runId: number, statusAt: string) => ({
+const deployment = (id: number, sha: string, runId: number, statusAt: string, logUrl?: string) => ({
   deployment: { id, sha },
-  statuses: [{ created_at: statusAt, log_url: `https://github.com/${ACCEPTANCE_REPOSITORY}/actions/runs/${runId}/jobs/9` }],
+  statuses: [
+    { created_at: statusAt, log_url: logUrl ?? `https://github.com/${ACCEPTANCE_REPOSITORY}/actions/runs/${runId}/jobs/9` },
+  ],
 })
 
 type Deployed = ReturnType<typeof deployment>
@@ -126,9 +128,41 @@ describe('fetchAcceptanceFrom', () => {
     await expect(fetchAcceptanceFrom(broken)).rejects.toThrow('HTTP 500')
   })
 
-  it('makes DoD-9 pass for an approval of the candidate version, fail for a rejection, and missing when the read throws', async () => {
-    const dod9 = async (api: Api | GithubGet) => {
-      const get = typeof api === 'function' ? api : mockApi(api)
+  it('passes DoD-9 for an approval of the candidate version and fails it for a rejection', async () => {
+    const verdictOf = async (state: string) =>
+      evaluateDods({
+        runs: [],
+        currency: currency(),
+        acceptance: await fetchAcceptanceFrom(
+          mockApi({
+            mainVersion: '0.2.0',
+            deployments: [{ at: deployment(11, MAIN_SHA, 501, '2026-12-07T01:02:03Z'), version: '0.2.0', approvals: [approval(state, 'reviewer')] }],
+          }),
+        ),
+      })[8]?.verdict
+
+    expect(await verdictOf('approved')).toBe('pass')
+    expect(await verdictOf('rejected')).toBe('fail')
+  })
+
+  it('fails DoD-9 when one deployment of the candidate was rejected, even if another was approved and got a later status', async () => {
+    // Deployment 11 was approved first, deployment 12 was rejected, and then 11 received one more status: its newest status
+    // is now the latest of the two. Ordering by that time would pick the approval.
+    const acceptance = await fetchAcceptanceFrom(
+      mockApi({
+        mainVersion: '0.2.0',
+        deployments: [
+          { at: deployment(11, MAIN_SHA, 501, '2026-12-09T00:00:00Z'), version: '0.2.0', approvals: [approval('approved', 'reviewer')] },
+          { at: deployment(12, MAIN_SHA, 502, '2026-12-08T00:00:00Z'), version: '0.2.0', approvals: [approval('rejected', 'reviewer')] },
+        ],
+      }),
+    )
+
+    expect(evaluateDods({ runs: [], currency: currency(), acceptance })[8]?.verdict).toBe('fail')
+  })
+
+  describe('a read that fails is reported apart from a missing environment', () => {
+    const readDod9 = async (get: GithubGet) => {
       const ports: AggregatePorts = {
         fetchStatusRun: async (source) => ({ kind: 'failed', source, reason: 'HTTP 404' }),
         fetchCi: async (repository) => ({ kind: 'failed', repository, reason: 'no CI data' }),
@@ -136,16 +170,55 @@ describe('fetchAcceptanceFrom', () => {
         now: () => NOW,
       }
       const result = await aggregate(ports, { mainCommits: currency().mainCommits, publishedVersion: undefined })
-      return result.dods.find((item) => item.dod === 9)?.verdict
+      const dod9 = result.dods.find((item) => item.dod === 9)
+      if (dod9 === undefined) throw new Error('no DoD-9')
+      return dod9
     }
-    const decided = (state: string): Api => ({
-      mainVersion: '0.2.0',
-      deployments: [{ at: deployment(11, MAIN_SHA, 501, '2026-12-07T01:02:03Z'), version: '0.2.0', approvals: [approval(state, 'reviewer')] }],
+    const failing = (needle: string, status: number): GithubGet => {
+      const inner = mockApi({
+        mainVersion: '0.2.0',
+        deployments: [{ at: deployment(11, MAIN_SHA, 501, '2026-12-07T00:00:00Z'), version: '0.2.0', approvals: [approval('approved', 'reviewer')] }],
+      })
+      return async (path) => {
+        if (path.includes(needle)) throw new Error(`GitHub API ${path}: HTTP ${status}`)
+        return inner(path)
+      }
+    }
+
+    it.each([
+      ['the deployments list', '/deployments?', 403],
+      ['the approvals of a run', '/approvals', 500],
+    ])('keeps the request and the HTTP status when %s fails', async (_name, needle, status) => {
+      const dod9 = await readDod9(failing(needle, status))
+
+      expect(dod9.verdict).toBe('missing')
+      expect(dod9.issues).toHaveLength(1)
+      expect(dod9.issues[0]).toMatchObject({ code: 'acceptance-unreadable' })
+      expect(JSON.stringify(dod9.issues)).toContain(needle)
+      expect(JSON.stringify(dod9.issues)).toContain(`HTTP ${status}`)
     })
 
-    expect(await dod9(decided('approved'))).toBe('pass')
-    expect(await dod9(decided('rejected'))).toBe('fail')
-    expect(await dod9(async () => Promise.reject(new Error('HTTP 503')))).toBe('missing')
-    expect(evaluateDods({ runs: [], currency: currency(), acceptance: await fetchAcceptanceFrom(mockApi({ environment: undefined })) })[8]?.verdict).toBe('missing')
+    it('names the deployment when its newest status has an empty log_url', async () => {
+      const get = mockApi({
+        mainVersion: '0.2.0',
+        deployments: [
+          {
+            at: deployment(11, MAIN_SHA, 501, '2026-12-07T00:00:00Z', ''),
+            version: '0.2.0',
+            approvals: [approval('approved', 'reviewer')],
+          },
+        ],
+      })
+      const dod9 = await readDod9(get)
+
+      expect(dod9.verdict).toBe('missing')
+      expect(dod9.issues).toEqual([{ code: 'acceptance-unreadable', reason: 'deployment 11 has no log_url on its newest status' }])
+    })
+
+    it('still reports a missing environment as no-acceptance-environment', async () => {
+      const dod9 = await readDod9(mockApi({ environment: undefined }))
+
+      expect(dod9.issues).toEqual([{ code: 'no-acceptance-environment' }])
+    })
   })
 })
