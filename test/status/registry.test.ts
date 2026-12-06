@@ -16,6 +16,7 @@ import {
   SCREEN_LANGUAGES,
   SCREEN_STATES,
   SCREEN_WIDTHS,
+  RELEASE_STATUS_TAG,
   SOURCES,
   classifyCheck,
   isPublishedBy,
@@ -188,17 +189,13 @@ describe('SOURCES', () => {
     }
   })
 
-  it('serves a Pages source from the repository site and a release source from its release downloads', () => {
+  it('serves every source as an asset of its repository rolling prerelease, named after the workflow (D-09)', () => {
     for (const source of SOURCES) {
-      const name = source.repo.split('/')[1]
-      const url = new URL(source.location.url)
-      if (source.location.kind === 'pages') {
-        expect(url.hostname).toBe(`${ORGANIZATION}.github.io`)
-        expect(url.pathname).toBe(`/${name}/status/v1/${source.workflow}/latest.json`)
-      } else {
-        expect(url.hostname).toBe('github.com')
-        expect(url.pathname.startsWith(`/${source.repo}/releases/download/`)).toBe(true)
-      }
+      if (source.workflow === 't0') continue
+      expect(source.location, `${source.repo}#${source.workflow}`).toEqual({
+        kind: 'release',
+        url: `https://github.com/${source.repo}/releases/download/${RELEASE_STATUS_TAG}/${source.workflow}.json`,
+      })
     }
   })
 
@@ -298,9 +295,25 @@ describe('publishersOf', () => {
   })
 
   it('leaves the publisher open where 55 §3.1 names none', () => {
-    for (const id of ['ledger/perf/fr-2.2', 'content/blocks', 'catalog/S01', 'audit/high-1', 'audio/oscillator/main-path']) {
+    for (const id of ['ledger/perf/fr-2.2', 'content/blocks', 'audio/oscillator/main-path']) {
       expect(publishersOf(id), id).toBeUndefined()
       expect(isPublishedBy(id, { repo: `${ORGANIZATION}/mc-kernel`, workflow: 'ci' }), id).toBe(true)
+    }
+  })
+
+  it('gives the owners D-11 decided: catalog from the host nightly, audit from the host CI, texture tiles from the mc-render CI', () => {
+    const publisher = (repository: string, workflow: string) => ({ repo: `${ORGANIZATION}/${repository}`, workflow })
+
+    expect(publishersOf('catalog/S01')).toEqual([publisher('mc-host-web', 'nightly')])
+    expect(publishersOf('audit/high-1')).toEqual([publisher('mc-host-web', 'ci')])
+    expect(publishersOf('content/texture-tiles')).toEqual([publisher('mc-render', 'ci')])
+    expect(isPublishedBy('catalog/S01', publisher('mc-host-web', 'ci'))).toBe(false)
+    expect(isPublishedBy('content/texture-tiles', publisher('mc-kernel', 'ci'))).toBe(false)
+  })
+
+  it('names no source for mc-server, mc-noise and mc-dev-meta: they publish only the ci/* checks the aggregator reads (D-11)', () => {
+    for (const repository of ['mc-server', 'mc-noise', 'mc-dev-meta']) {
+      expect(SOURCES.some((source) => source.repo === `${ORGANIZATION}/${repository}`), repository).toBe(false)
     }
   })
 
@@ -320,6 +333,9 @@ describe('publishersOf', () => {
       'audio/bgm/day',
       'progression/bed',
       'compose/C01',
+      'catalog/S01',
+      'audit/high-1',
+      'content/texture-tiles',
     ]
     for (const id of ids) {
       for (const publisher of publishersOf(id) ?? []) {
