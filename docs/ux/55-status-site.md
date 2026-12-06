@@ -133,6 +133,11 @@ type Check = {
 - `checks-file`: そのジョブが測った `Check`（§3）の配列を書いた JSON ファイル。各 `id` は `registry.ts` に登録した ID にする。
 
 ```yaml
+# ワークフローの最上位。main の同じワークフローの run が並ばないようにする。cancel-in-progress は付けない
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+# ジョブの最後の step
 - uses: nerima-games/mc-compose/.github/actions/status-publish@<commit sha>
   with:
     workflow: ci
@@ -150,7 +155,7 @@ type Check = {
 | `state-changing-qa-commands` | いいえ | `0` | 状態を変えた QA コマンドの数（0 でないと DoD-4 に数えない） |
 | `token` | いいえ | `github.token` | 呼び出したリポジトリの release を書ける token |
 
-出力は `asset-url`（添付の匿名のダウンロード URL）。main 以外の ref では何も出さず、`asset-url` は空になる。集約は main の先頭と結果を比べるため、PR の結果が main の結果を上書きしてはならない。
+出力は `asset-url`（添付の匿名のダウンロード URL）。main 以外の ref では何も出さず、`asset-url` は空になる。公開の直前に、その run の `GITHUB_SHA` が今の main の先頭と一致するかを確かめ、一致しなければ（遅い run の間に main が進んだとき）これも何も出さない。集約は main の先頭と結果を比べるため、PR の結果や古い run の結果が、新しい結果を上書きしてはならない。確認と添付の間の隙間と、`--clobber` が失敗して古い添付が消える場合は、次の push か毎日の schedule の実行で回復する。
 
 action が埋める値は、`repo`（`GITHUB_REPOSITORY`）、`runId`、`runUrl`、`commit`（`GITHUB_SHA`）、`finishedAt`（step の実行時刻）。`checks` の中身は呼び出し側の責任で、action は配列であることしか確かめない。スキーマの検証は集約が行い、合わないファイルは「読めなかった結果」欄に出る。
 
@@ -198,7 +203,7 @@ action が埋める値は、`repo`（`GITHUB_REPOSITORY`）、`runId`、`runUrl`
 | DoD-6 | `ci/*` に不合格 0、共通 action の欠け 0。各リポジトリの最新の完了した main の CI の run について、その `head_sha` がそのリポジトリの main の sha と一致するものだけを合格に数える。一致しなければ「古い」、run を読めなければ「未実装」、main の sha を読めなければ「古い」。経過時間では古くしない（D-10） | `ci/*` |
 | DoD-7 | `perf/R6`（2 時間のエラー・クラッシュ・壊れた保存 0）が `pass` | `perf/R6` |
 | DoD-8 | `live/smoke` が `pass`（今の公開中の版で） | `live/*` |
-| DoD-9 | オーケストレータが受け入れの条件（上の 5 つ）を満たすと判断し、Environment `release` の承認を記録した。mc-host-web の Environment `release` を読み、無ければ「未実装」。deployment の commit の `package.json` の版が決定の対象の版、main の `package.json` の版が候補の版。決定した人と状態は deployment を持つ run の approvals API から読み、時刻は deployment の最新の status の時刻。読み取りに失敗したら承認とは見なさず「未実装」（`scripts/status/acceptance.ts`） | GitHub の deployments API・Actions の approvals API |
+| DoD-9 | オーケストレータが受け入れの条件（上の 5 つ）を満たすと判断し、Environment `release` の承認を記録した。mc-host-web の Environment `release` を読み、無ければ「未実装」。deployment の commit の `package.json` の版が決定の対象の版、main の `package.json` の版が候補の版。決定した人と状態は deployment を持つ run の approvals API から読み、時刻は deployment の最新の status の時刻。同じ候補版の deployment のどれか 1 つにでも却下があれば不合格、却下が無く承認があれば合格、どちらも無ければ「未実装」。決定の時刻では順序を付けない（deployment の status は決定のあとにも足されるため）。却下のあとに承認し直すときは、新しい候補版で通す。読み取りに失敗したら承認とは見なさず「未実装」とし、失敗した API と HTTP status を理由に出す（環境が無いときの文言とは分ける）（`scripts/status/acceptance.ts`） | GitHub の deployments API・Actions の approvals API |
 | DoD-10 | `audio/*` がすべて `pass` | `audio/*` |
 | DoD-11 | `ux/1〜12` がすべて `pass` | `ux/*` |
 | DoD-12 | `progression/*` がすべて `pass` | `progression/*` |
