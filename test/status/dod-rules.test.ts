@@ -599,6 +599,39 @@ describe('staleReason', () => {
     expect(staleReason(entryFor('ux/1', {}), currency({ mainCommits: {} }))).toBe('commit')
   })
 
+  describe('a ci/* check (D-10)', () => {
+    const KERNEL = 'nerima-games/mc-kernel'
+    const ciEntry = (measuredAt: number = NOW): CheckEntry =>
+      entryFor('ci/mc-kernel/main', { repo: 'nerima-games/mc-compose', workflow: 'status-site' }, at(measuredAt))
+
+    it('is current when the CI run head is the main of the repository the ID names', () => {
+      expect(staleReason(ciEntry(), currency())).toBeUndefined()
+    })
+
+    it('stales a run head that is not the main, even when the run just finished', () => {
+      expect(staleReason(ciEntry(), currency({ ciHeads: { [KERNEL]: OTHER_COMMIT } }))).toBe('commit')
+    })
+
+    it('has no age limit: a run 30 days old on the current main stays current', () => {
+      expect(staleReason(ciEntry(NOW - 30 * 24 * HOUR_MS), currency())).toBeUndefined()
+    })
+
+    it('compares the repository of the ID, not the repository of the synthesized run', () => {
+      const mismatchedKernelOnly = currency({ mainCommits: { ...currency().mainCommits, [KERNEL]: OTHER_COMMIT } })
+
+      expect(staleReason(ciEntry(), mismatchedKernelOnly)).toBe('commit')
+    })
+
+    it('stales when the run head or the main is unknown', () => {
+      expect(staleReason(ciEntry(), currency({ ciHeads: {} }))).toBe('commit')
+      expect(staleReason(ciEntry(), currency({ mainCommits: {} }))).toBe('commit')
+    })
+
+    it('still stales a result dated in the future', () => {
+      expect(staleReason(ciEntry(NOW + FUTURE_SKEW_MS + 1), currency())).toBe('future')
+    })
+  })
+
   it('stales a live result measured on another version, or when no version is published', () => {
     expect(staleReason(entryFor('live/smoke', {}), currency())).toBeUndefined()
     expect(staleReason(entryFor('live/smoke', { version: '9.9.9' }), currency())).toBe('version')

@@ -12,9 +12,12 @@
  *     one that every-pass rules skip over. `DOD_REQUIREMENTS` names what has
  *     to exist, and a DoD with nothing reported is `missing`.
  *   - A `pass` is `stale` when it is older than 48 hours or was measured on a
- *     version other than the current one. A stale pass is shown but never
- *     counted. When the current version is unknown, the pass is stale: the
- *     rule cannot confirm it is current, so it does not pretend to.
+ *     commit or version other than the current one. A stale pass is shown but
+ *     never counted. When the current commit or version is unknown, the pass
+ *     is stale: the rule cannot confirm it is current, so it does not pretend
+ *     to. A `ci/*` pass has no age limit (D-10): it is current exactly when
+ *     the head of the CI run it read is the head of that repository's main,
+ *     so a repository whose main does not move never goes stale by waiting.
  *   - One result per check ID. When several runs report the same ID, the most
  *     recently measured one speaks for it, so an old pass cannot hide a newer
  *     failure.
@@ -22,6 +25,7 @@
 import {
   DOD_IDS,
   DOD_REQUIREMENTS,
+  ORGANIZATION,
   classifyCheck,
   isPublishedBy,
   type CoverageRequirement,
@@ -43,6 +47,8 @@ export type Currency = {
   readonly now: number
   /** `owner/name` to the commit its main branch points at now. */
   readonly mainCommits: Readonly<Record<string, string>>
+  /** `owner/name` to the `head_sha` of the latest completed main CI run; a repository whose run was not read has no entry. */
+  readonly ciHeads: Readonly<Record<string, string>>
   /** The version the public URL serves now; `undefined` when nothing is published. */
   readonly publishedVersion: string | undefined
 }
@@ -164,16 +170,29 @@ const sift = (runs: ReadonlyArray<StatusRun>, currency: Currency): Sifted => {
 }
 
 /**
+ * The repository a `ci/<repository>/<kind>` check speaks for. The synthesized
+ * run is mc-compose's own (`run.repo`), so the target is read from the ID.
+ */
+const ciRepositoryOf = (id: string): string => `${ORGANIZATION}/${id.split('/')[1] ?? ''}`
+
+/**
  * Why a check's pass does not count, or `undefined` when it is current.
  * A `live` check is measured against the public URL, so it is compared with
- * the published version; every other check is compared with its repository's
- * main. The comparison uses the check's registered group, not the run's
+ * the published version; a `ci` check is current when its CI run's head is
+ * the main of the repository it names and has no age limit (D-10); every
+ * other check is compared with its repository's main and must be younger than
+ * 48 hours. The comparison uses the check's registered group, not the run's
  * `environment.tier`, because the tier is the producer's own label.
  */
 export const staleReason = (entry: CheckEntry, currency: Currency): StaleReason | undefined => {
   const measuredAt = timestamp(entry.check.measuredAt)
   if (!Number.isFinite(measuredAt)) return 'age'
   if (measuredAt > currency.now + FUTURE_SKEW_MS) return 'future'
+  if (entry.registration.group === 'ci') {
+    const repository = ciRepositoryOf(entry.check.id)
+    const head = currency.ciHeads[repository]
+    return head !== undefined && head === currency.mainCommits[repository] ? undefined : 'commit'
+  }
   if (currency.now - measuredAt > STALE_AFTER_MS) return 'age'
   if (entry.registration.group === 'live') {
     return currency.publishedVersion !== undefined && entry.run.version === currency.publishedVersion ? undefined : 'version'

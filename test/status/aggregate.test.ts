@@ -9,7 +9,7 @@ import { aggregate, type AggregatePorts } from '../../scripts/status/aggregate'
 import type { DodResult } from '../../scripts/status/dod-rules'
 import { DOD_IDS, ORGANIZATION, REPOSITORIES, SOURCES, type DodId } from '../../scripts/status/registry'
 import { decodeStatusRun } from '../../scripts/status/schema'
-import { FRESH, NOW, check, currency, run } from './fixtures'
+import { COMMIT, FRESH, NOW, OTHER_COMMIT, check, currency, run } from './fixtures'
 
 const input = () => {
   const c = currency()
@@ -37,6 +37,14 @@ const synthesizedRun = (result: Awaited<ReturnType<typeof aggregate>>) => {
   return found
 }
 
+/** The latest completed CI run of `repository`, with `headSha` as its head and a completion time far older than 48 hours. */
+const ciRun = (repository: string, headSha: string) => ({
+  id: 1,
+  htmlUrl: `https://github.com/${ORGANIZATION}/${repository}/actions/runs/1`,
+  headSha,
+  completedAt: new Date(NOW - 30 * 24 * 60 * 60 * 1000).toISOString(),
+})
+
 /** Fetched results and CI are empty or failed by default; each test overrides the one port it cares about. */
 const basePorts = (): AggregatePorts => ({
   fetchStatusRun: async () => ({ kind: 'ok', run: run([]) }),
@@ -62,6 +70,7 @@ describe('aggregate', () => {
         repository,
         main: { verdict: 'pass' },
         conformance: { verdict: 'not-run' },
+        run: ciRun(repository, COMMIT),
       }),
     }
     const result = await aggregate(ports, input())
@@ -70,6 +79,57 @@ describe('aggregate', () => {
     expect(dod6.verdict).toBe('missing')
     expect(dod6.counts.pass).toBe(REPOSITORIES.length)
     expect(dod6.counts.missing).toBe(REPOSITORIES.length)
+  })
+
+  describe('the age of a CI run (D-10)', () => {
+    const allPass = (headOf: (repository: string) => string): AggregatePorts => ({
+      ...basePorts(),
+      fetchCi: async (repository) => ({
+        kind: 'ok',
+        repository,
+        main: { verdict: 'pass' },
+        conformance: { verdict: 'pass' },
+        run: ciRun(repository, headOf(repository)),
+      }),
+    })
+
+    it('passes DoD-6 when every run head is its main, even for a run 30 days old', async () => {
+      const result = await aggregate(allPass(() => COMMIT), input())
+      const dod6 = resultOf(result.dods, 6)
+
+      expect(dod6.verdict).toBe('pass')
+      expect(dod6.counts.pass).toBe(REPOSITORIES.length * 2)
+    })
+
+    it('stales exactly the repository whose run head is not its main', async () => {
+      const result = await aggregate(allPass((repository) => (repository === 'mc-kernel' ? OTHER_COMMIT : COMMIT)), input())
+      const dod6 = resultOf(result.dods, 6)
+
+      expect(dod6.verdict).toBe('stale')
+      expect(dod6.counts.stale).toBe(2)
+      expect(dod6.issues).toContainEqual({ code: 'check', id: 'ci/mc-kernel/main', verdict: 'stale' })
+      expect(dod6.issues).toContainEqual({ code: 'check', id: 'ci/mc-kernel/conformance', verdict: 'stale' })
+    })
+
+    it('stales every pass when the main of the repositories could not be read', async () => {
+      const result = await aggregate(allPass(() => COMMIT), { ...input(), mainCommits: {} })
+
+      expect(resultOf(result.dods, 6).verdict).toBe('stale')
+    })
+
+    it('leaves a repository whose CI fetch failed missing, not stale or passing', async () => {
+      const ports: AggregatePorts = {
+        ...allPass(() => COMMIT),
+        fetchCi: async (repository) =>
+          repository === 'mc-kernel'
+            ? { kind: 'failed', repository, reason: 'HTTP 502' }
+            : { kind: 'ok', repository, main: { verdict: 'pass' }, conformance: { verdict: 'pass' }, run: ciRun(repository, COMMIT) },
+      }
+      const result = await aggregate(ports, input())
+
+      expect(resultOf(result.dods, 6).verdict).toBe('missing')
+      expect(result.currency.ciHeads[`${ORGANIZATION}/mc-kernel`]).toBeUndefined()
+    })
   })
 
   it('keeps DoD-9 missing with the no-acceptance-environment issue when no release environment exists', async () => {

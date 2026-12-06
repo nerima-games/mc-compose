@@ -216,13 +216,24 @@ const readAcceptance = async (ports: AggregatePorts): Promise<ReleaseAcceptance 
 }
 
 export const aggregate = async (ports: AggregatePorts, input: AggregateInput): Promise<AggregateResult> => {
-  const currency: Currency = { now: ports.now(), mainCommits: input.mainCommits, publishedVersion: input.publishedVersion }
+  const now = ports.now()
 
   const [fetched, ciOutcomes, acceptance] = await Promise.all([
     Promise.all(SOURCES.map((source) => ports.fetchStatusRun(source))),
     Promise.all(REPOSITORIES.map((repository) => ports.fetchCi(repository))),
     readAcceptance(ports),
   ])
+
+  const currency: Currency = {
+    now,
+    mainCommits: input.mainCommits,
+    publishedVersion: input.publishedVersion,
+    ciHeads: Object.fromEntries(
+      ciOutcomes.flatMap((outcome) =>
+        outcome.kind === 'ok' && outcome.run !== undefined ? [[`${ORGANIZATION}/${outcome.repository}`, outcome.run.headSha]] : [],
+      ),
+    ),
+  }
 
   const runs: StatusRun[] = []
   const unreadable: FetchFailure[] = []
