@@ -1,0 +1,138 @@
+name: Publish status/v1
+description: >-
+  Wrap a repository's checks in a `status/v1` run and attach it, as
+  `<workflow>.json`, to the rolling prerelease `status-v1` of the calling
+  repository. The mc-compose status site reads that asset anonymously
+  (docs/ux/55-status-site.md §3.2).
+
+# The caller job needs `permissions: contents: write` and a checkout of the
+# repository (this action reads `package.json` for the version). Publish only
+# from main: on any other ref the action does nothing, because the site
+# compares a result with the head of main and a pull request must not replace
+# the asset that main's result left there.
+#
+# Call it as the last step of the job, after the step that writes `checks-file`:
+#
+#   - uses: nerima-games/mc-compose/.github/actions/status-publish@<commit sha>
+#     with:
+#       workflow: ci
+#       checks-file: status-checks.json
+
+inputs:
+  workflow:
+    description: >-
+      The `status/v1` workflow name, which is also the asset name
+      (`<workflow>.json`). Lowercase letters, digits and `-`; the name 55 §3.1
+      gives the job (`ci`, `nightly`, `release`, `deploy`).
+    required: true
+  checks-file:
+    description: >-
+      Path of a JSON file holding the array of `Check` objects of 55 §3 that this
+      job measured. Their `id` must be registered in mc-compose
+      `scripts/status/registry.ts`, or the site lists them as unregistered.
+    required: true
+  version:
+    description: >-
+      The version the checks were measured on. Empty reads `version` from
+      `package.json` in the working directory.
+    required: false
+    default: ""
+  tier:
+    description: "`T0`, `CI` or `live` (55 §3)."
+    required: false
+    default: CI
+  browser:
+    description: >-
+      The browser the checks ran in. A repository without a browser keeps the
+      default, because the schema requires a non-empty value.
+    required: false
+    default: none
+  started-at:
+    description: ISO 8601 start time of the measurement. Empty means the time this step runs.
+    required: false
+    default: ""
+  state-changing-qa-commands:
+    description: Number of QA commands that changed game state; a non-zero result does not count toward DoD-4.
+    required: false
+    default: "0"
+  token:
+    description: Token that may write releases of the calling repository.
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  asset-url:
+    description: Anonymous download URL of the attached asset, or empty when the step published nothing.
+    value: ${{ steps.publish.outputs.asset-url }}
+
+runs:
+  using: composite
+  steps:
+    - id: publish
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        STATUS_WORKFLOW: ${{ inputs.workflow }}
+        STATUS_CHECKS_FILE: ${{ inputs.checks-file }}
+        STATUS_VERSION: ${{ inputs.version }}
+        STATUS_TIER: ${{ inputs.tier }}
+        STATUS_BROWSER: ${{ inputs.browser }}
+        STATUS_STARTED_AT: ${{ inputs.started-at }}
+        STATUS_QA_COMMANDS: ${{ inputs.state-changing-qa-commands }}
+      run: |
+        set -euo pipefail
+
+        if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
+          echo "::notice::status-publish skipped: ${GITHUB_REF} is not refs/heads/main"
+          echo "asset-url=" >> "${GITHUB_OUTPUT}"
+          exit 0
+        fi
+        if [[ ! "${STATUS_WORKFLOW}" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+          echo "::error::workflow must match ^[a-z0-9][a-z0-9-]*\$, got '${STATUS_WORKFLOW}'"
+          exit 1
+        fi
+        jq -e 'type == "array"' "${STATUS_CHECKS_FILE}" > /dev/null \
+          || { echo "::error::${STATUS_CHECKS_FILE} must hold a JSON array of checks"; exit 1; }
+
+        version="${STATUS_VERSION:-$(jq -r .version package.json)}"
+        finished_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+        started_at="${STATUS_STARTED_AT:-${finished_at}}"
+        asset="${RUNNER_TEMP}/${STATUS_WORKFLOW}.json"
+
+        jq -n \
+          --slurpfile checks "${STATUS_CHECKS_FILE}" \
+          --arg repo "${GITHUB_REPOSITORY}" \
+          --arg workflow "${STATUS_WORKFLOW}" \
+          --argjson runId "${GITHUB_RUN_ID}" \
+          --arg runUrl "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
+          --arg commit "${GITHUB_SHA}" \
+          --arg version "${version}" \
+          --arg startedAt "${started_at}" \
+          --arg finishedAt "${finished_at}" \
+          --arg tier "${STATUS_TIER}" \
+          --arg browser "${STATUS_BROWSER}" \
+          --argjson qa "${STATUS_QA_COMMANDS}" \
+          '{
+            schema: "status/v1",
+            repo: $repo,
+            workflow: $workflow,
+            runId: $runId,
+            runUrl: $runUrl,
+            commit: $commit,
+            version: $version,
+            startedAt: $startedAt,
+            finishedAt: $finishedAt,
+            environment: { tier: $tier, browser: $browser },
+            stateChangingQaCommands: $qa,
+            checks: $checks[0]
+          }' > "${asset}"
+
+        # The first publisher creates the release; a concurrent one may win the race.
+        gh release view status-v1 --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1 \
+          || gh release create status-v1 --repo "${GITHUB_REPOSITORY}" --prerelease \
+               --target "${GITHUB_SHA}" --title "status/v1 results" \
+               --notes "Rolling prerelease. CI overwrites the assets; the mc-compose status site reads them." \
+          || gh release view status-v1 --repo "${GITHUB_REPOSITORY}" > /dev/null
+
+        gh release upload status-v1 "${asset}" --repo "${GITHUB_REPOSITORY}" --clobber
+        echo "asset-url=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/releases/download/status-v1/${STATUS_WORKFLOW}.json" >> "${GITHUB_OUTPUT}"
