@@ -7,9 +7,10 @@ description: >-
 
 # The caller job needs `permissions: contents: write` and a checkout of the
 # repository (this action reads `package.json` for the version). Publish only
-# from main: on any other ref the action does nothing, because the site
-# compares a result with the head of main and a pull request must not replace
-# the asset that main's result left there.
+# from the head of main: on any other ref, or when main has moved on since the
+# run started, the action does nothing, because the site compares a result with
+# the head of main and neither a pull request nor an older run may replace the
+# asset a newer result left there.
 #
 # Call it as the last step of the job, after the step that writes `checks-file`:
 #
@@ -93,6 +94,16 @@ runs:
         fi
         jq -e 'type == "array"' "${STATUS_CHECKS_FILE}" > /dev/null \
           || { echo "::error::${STATUS_CHECKS_FILE} must hold a JSON array of checks"; exit 1; }
+
+        # A slow run of an older commit must not replace what a newer run published.
+        # The gap between this check and the upload stays; the next push or the daily
+        # schedule publishes again.
+        main_sha="$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)"
+        if [[ "${main_sha}" != "${GITHUB_SHA}" ]]; then
+          echo "::notice::status-publish skipped: ${GITHUB_SHA} is no longer the head of main (${main_sha})"
+          echo "asset-url=" >> "${GITHUB_OUTPUT}"
+          exit 0
+        fi
 
         version="${STATUS_VERSION:-$(jq -r .version package.json)}"
         finished_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
