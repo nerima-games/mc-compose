@@ -3,6 +3,10 @@ name: status-site
 on:
   push:
     branches: [main]
+  schedule:
+    # 04:00 JST. A result is current when its CI run head is the head of main (D-10),
+    # so the daily run keeps the site fresh in a repository whose main does not move.
+    - cron: "0 19 * * *"
   workflow_dispatch:
 
 concurrency:

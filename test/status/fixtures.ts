@@ -26,9 +26,13 @@ export const isoAt = (epochMs: number): string => new Date(epochMs).toISOString(
 /** An hour before `NOW`, so a fresh result is far from both the age limit and the future limit. */
 export const FRESH: string = isoAt(NOW - HOUR_MS)
 
+const everyRepositoryAt = (commit: string): Record<string, string> =>
+  Object.fromEntries(REPOSITORIES.map((repository) => [`${ORGANIZATION}/${repository}`, commit]))
+
 export const currency = (overrides: Partial<Currency> = {}): Currency => ({
   now: NOW,
-  mainCommits: Object.fromEntries(REPOSITORIES.map((repository) => [`${ORGANIZATION}/${repository}`, COMMIT])),
+  mainCommits: everyRepositoryAt(COMMIT),
+  ciHeads: everyRepositoryAt(COMMIT),
   publishedVersion: VERSION,
   ...overrides,
 })

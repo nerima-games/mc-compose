@@ -12,9 +12,12 @@
  *     one that every-pass rules skip over. `DOD_REQUIREMENTS` names what has
  *     to exist, and a DoD with nothing reported is `missing`.
  *   - A `pass` is `stale` when it is older than 48 hours or was measured on a
- *     version other than the current one. A stale pass is shown but never
- *     counted. When the current version is unknown, the pass is stale: the
- *     rule cannot confirm it is current, so it does not pretend to.
+ *     commit or version other than the current one. A stale pass is shown but
+ *     never counted. When the current commit or version is unknown, the pass
+ *     is stale: the rule cannot confirm it is current, so it does not pretend
+ *     to. A `ci/*` pass has no age limit (D-10): it is current exactly when
+ *     the head of the CI run it read is the head of that repository's main,
+ *     so a repository whose main does not move never goes stale by waiting.
  *   - One result per check ID. When several runs report the same ID, the most
  *     recently measured one speaks for it, so an old pass cannot hide a newer
  *     failure.
@@ -22,6 +25,7 @@
 import {
   DOD_IDS,
   DOD_REQUIREMENTS,
+  ORGANIZATION,
   classifyCheck,
   isPublishedBy,
   type CoverageRequirement,
@@ -43,6 +47,8 @@ export type Currency = {
   readonly now: number
   /** `owner/name` to the commit its main branch points at now. */
   readonly mainCommits: Readonly<Record<string, string>>
+  /** `owner/name` to the `head_sha` of the latest completed main CI run; a repository whose run was not read has no entry. */
+  readonly ciHeads: Readonly<Record<string, string>>
   /** The version the public URL serves now; `undefined` when nothing is published. */
   readonly publishedVersion: string | undefined
 }
@@ -58,6 +64,8 @@ export type AcceptanceDecision = {
 /** What the GitHub deployments API says about Environment `release` of mc-host-web (DoD-9). */
 export type ReleaseAcceptance =
   | { readonly environment: 'absent' }
+  /** The API could not be read (a permission, a status or a body the reader refuses); `reason` names the request and its HTTP status. */
+  | { readonly environment: 'unreadable'; readonly reason: string }
   | {
       readonly environment: 'present'
       readonly candidateVersion: string | undefined
@@ -81,11 +89,11 @@ export type DodIssue =
   | { readonly code: 'no-video'; readonly id: string }
   | { readonly code: 'unauthorized-publisher'; readonly id: string; readonly repo: string; readonly workflow: string }
   | { readonly code: 'no-acceptance-environment' }
+  | { readonly code: 'acceptance-unreadable'; readonly reason: string }
   | { readonly code: 'no-candidate-version' }
   | { readonly code: 'no-decision'; readonly version: string }
   | { readonly code: 'decision-for-other-version'; readonly version: string }
   | { readonly code: 'rejected'; readonly version: string; readonly decidedBy: string }
-  | { readonly code: 'unreadable-decision-time'; readonly version: string; readonly decidedBy: string }
 
 export type DodResult = {
   readonly dod: DodId
@@ -164,16 +172,29 @@ const sift = (runs: ReadonlyArray<StatusRun>, currency: Currency): Sifted => {
 }
 
 /**
+ * The repository a `ci/<repository>/<kind>` check speaks for. The synthesized
+ * run is mc-compose's own (`run.repo`), so the target is read from the ID.
+ */
+const ciRepositoryOf = (id: string): string => `${ORGANIZATION}/${id.split('/')[1] ?? ''}`
+
+/**
  * Why a check's pass does not count, or `undefined` when it is current.
  * A `live` check is measured against the public URL, so it is compared with
- * the published version; every other check is compared with its repository's
- * main. The comparison uses the check's registered group, not the run's
+ * the published version; a `ci` check is current when its CI run's head is
+ * the main of the repository it names and has no age limit (D-10); every
+ * other check is compared with its repository's main and must be younger than
+ * 48 hours. The comparison uses the check's registered group, not the run's
  * `environment.tier`, because the tier is the producer's own label.
  */
 export const staleReason = (entry: CheckEntry, currency: Currency): StaleReason | undefined => {
   const measuredAt = timestamp(entry.check.measuredAt)
   if (!Number.isFinite(measuredAt)) return 'age'
   if (measuredAt > currency.now + FUTURE_SKEW_MS) return 'future'
+  if (entry.registration.group === 'ci') {
+    const repository = ciRepositoryOf(entry.check.id)
+    const head = currency.ciHeads[repository]
+    return head !== undefined && head === currency.mainCommits[repository] ? undefined : 'commit'
+  }
   if (currency.now - measuredAt > STALE_AFTER_MS) return 'age'
   if (entry.registration.group === 'live') {
     return currency.publishedVersion !== undefined && entry.run.version === currency.publishedVersion ? undefined : 'version'
@@ -274,33 +295,27 @@ const acceptanceResult = (acceptance: ReleaseAcceptance | undefined): DodResult 
   if (acceptance === undefined || acceptance.environment === 'absent') {
     return result('missing', [{ code: 'no-acceptance-environment' }])
   }
+  if (acceptance.environment === 'unreadable') {
+    return result('missing', [{ code: 'acceptance-unreadable', reason: acceptance.reason }])
+  }
   const { candidateVersion, decisions } = acceptance
-  // An unreadable decision time cannot be ordered against other decisions.
-  const readable = decisions.filter((decision) => Number.isFinite(timestamp(decision.decidedAt)))
-  const unreadable: ReadonlyArray<DodIssue> = decisions
-    .filter((decision) => !readable.includes(decision))
-    .map((decision) => ({ code: 'unreadable-decision-time', version: decision.version, decidedBy: decision.decidedBy }))
-  const outcome = (verdict: DodVerdict, issues: ReadonlyArray<DodIssue>): DodResult => result(verdict, [...issues, ...unreadable])
-  if (candidateVersion === undefined) return outcome('missing', [{ code: 'no-candidate-version' }])
-  if (decisions.some((decision) => decision.version === candidateVersion && !Number.isFinite(timestamp(decision.decidedAt)))) {
-    return outcome('stale', [])
-  }
+  if (candidateVersion === undefined) return result('missing', [{ code: 'no-candidate-version' }])
 
-  const forCandidate = readable.filter((decision) => decision.version === candidateVersion)
-  // The latest decision stands, and a rejection wins a tie: acceptance must not rest on an ordering accident.
-  const decisive = [...forCandidate].sort((a, b) => {
-    const byTime = compareNumbers(timestamp(b.decidedAt), timestamp(a.decidedAt))
-    if (byTime !== 0) return byTime
-    return Number(b.state === 'rejected') - Number(a.state === 'rejected')
-  })[0]
-  if (decisive?.state === 'approved') return outcome('pass', [])
-  if (decisive?.state === 'rejected') {
-    return outcome('fail', [{ code: 'rejected', version: decisive.version, decidedBy: decisive.decidedBy }])
+  // The order of decisions is not used: a decision's time is the time of a deployment status, which GitHub
+  // appends to after the decision, so it cannot order two deployments. Any rejection of the candidate fails
+  // it. Approving again after a rejection needs a new candidate version.
+  const forCandidate = decisions.filter((decision) => decision.version === candidateVersion)
+  const rejection = forCandidate
+    .filter((decision) => decision.state === 'rejected')
+    .sort((a, b) => compareText(a.decidedBy, b.decidedBy) || compareText(a.decidedAt, b.decidedAt))[0]
+  if (rejection !== undefined) {
+    return result('fail', [{ code: 'rejected', version: rejection.version, decidedBy: rejection.decidedBy }])
   }
-  const other = readable.find((decision) => decision.state === 'approved')
+  if (forCandidate.length > 0) return result('pass', [])
+  const other = decisions.find((decision) => decision.state === 'approved')
   return other === undefined
-    ? outcome('missing', [{ code: 'no-decision', version: candidateVersion }])
-    : outcome('stale', [{ code: 'decision-for-other-version', version: other.version }])
+    ? result('missing', [{ code: 'no-decision', version: candidateVersion }])
+    : result('stale', [{ code: 'decision-for-other-version', version: other.version }])
 }
 
 /** All thirteen results, in DoD order, even when `runs` is empty. */

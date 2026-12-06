@@ -3,10 +3,11 @@
  *
  * Three things live here, and nothing else:
  *
- *   1. WHERE each repository publishes its `status/v1` result (I-47: a Pages
- *      JSON or a release asset, both fetched anonymously — an artifact zip
- *      needs a token, so the site never uses one). This module only names the
- *      URLs; fetching is the aggregator's job.
+ *   1. WHERE each repository publishes its `status/v1` result (D-09: an asset
+ *      of the rolling prerelease `status-v1`, fetched anonymously — an
+ *      artifact zip needs a token, so the site never uses one, and a Pages
+ *      deploy replaces the whole site, so a JSON placed there is lost). This
+ *      module only names the URLs; fetching is the aggregator's job.
  *   2. WHICH check IDs exist and which DoD each one feeds. A check whose ID is
  *      not registered is not dropped: the aggregator shows it in the
  *      "unregistered results" column (55 §3), so `classifyCheck` returns a
@@ -54,9 +55,7 @@ export type DodId = (typeof DOD_IDS)[number]
 // Sources (I-47)
 // ---------------------------------------------------------------------------
 
-export type SourceLocation =
-  | { readonly kind: 'pages'; readonly url: string }
-  | { readonly kind: 'release'; readonly url: string }
+export type SourceLocation = { readonly kind: 'release'; readonly url: string }
 
 export type StatusSource = {
   /** `owner/name`, equal to `StatusRun.repo` of the file it serves. */
@@ -66,19 +65,10 @@ export type StatusSource = {
   readonly location: SourceLocation
 }
 
-/** The tag of the rolling prerelease that carries a repository's results when it has no Pages site. */
+/** The tag of the rolling prerelease that carries every repository's results (D-09). */
 export const RELEASE_STATUS_TAG = 'status-v1'
 
 const fullName = (repository: string): string => `${ORGANIZATION}/${repository}`
-
-const pagesSource = (repository: string, workflow: string): StatusSource => ({
-  repo: fullName(repository),
-  workflow,
-  location: {
-    kind: 'pages',
-    url: `https://${ORGANIZATION}.github.io/${repository}/status/v1/${workflow}/latest.json`,
-  },
-})
 
 const releaseSource = (repository: string, workflow: string, tag: string, asset: string): StatusSource => ({
   repo: fullName(repository),
@@ -89,37 +79,43 @@ const releaseSource = (repository: string, workflow: string, tag: string, asset:
   },
 })
 
+/** A result of `workflow` is the asset `<workflow>.json` of the rolling prerelease `status-v1`. */
+const statusSource = (repository: string, workflow: string): StatusSource =>
+  releaseSource(repository, workflow, RELEASE_STATUS_TAG, `${workflow}.json`)
+
 /**
  * Every (repository, workflow) pair that publishes a `status/v1` file
  * (55 §3.1). mc-compose's own `ci/*` checks are not here: the aggregator
  * builds them from the GitHub API (DoD-6), so they have no file to fetch.
+ * mc-server, mc-noise and mc-dev-meta publish nothing else (D-11), so they
+ * have no entry either.
  *
- * Repositories with a Pages site (plan §2.2) publish there; the others attach
- * `<workflow>.json` to the rolling prerelease `status-v1`. mc-host-web's T0
- * measurements are attached by hand to its rolling prerelease `status-t0`
- * (plan §9.3), so that source is the one release asset that is not `status-v1`.
+ * Every repository attaches `<workflow>.json` to its rolling prerelease
+ * `status-v1` (D-09). mc-host-web's T0 measurements are attached by hand to
+ * its rolling prerelease `status-t0` (plan §9.3), so that source is the one
+ * asset that is not under `status-v1`.
  */
 export const SOURCES: ReadonlyArray<StatusSource> = [
-  pagesSource('mc-compose', 'ci'),
-  pagesSource('mc-compose', 'nightly'),
-  pagesSource('mc-host-web', 'ci'),
-  pagesSource('mc-host-web', 'nightly'),
-  pagesSource('mc-host-web', 'release'),
-  pagesSource('mc-host-web', 'deploy'),
+  statusSource('mc-compose', 'ci'),
+  statusSource('mc-compose', 'nightly'),
+  statusSource('mc-host-web', 'ci'),
+  statusSource('mc-host-web', 'nightly'),
+  statusSource('mc-host-web', 'release'),
+  statusSource('mc-host-web', 'deploy'),
   releaseSource('mc-host-web', 't0', 'status-t0', 'status-v1.json'),
-  pagesSource('mx-gameplay', 'ci'),
-  pagesSource('mx-multiplayer', 'ci'),
-  pagesSource('mx-redstone', 'ci'),
-  pagesSource('mx-ui', 'ci'),
-  releaseSource('mc-audio', 'ci', RELEASE_STATUS_TAG, 'ci.json'),
-  releaseSource('mc-kernel', 'ci', RELEASE_STATUS_TAG, 'ci.json'),
-  releaseSource('mc-meshing', 'ci', RELEASE_STATUS_TAG, 'ci.json'),
-  releaseSource('mc-physics', 'ci', RELEASE_STATUS_TAG, 'ci.json'),
-  releaseSource('mc-render', 'ci', RELEASE_STATUS_TAG, 'ci.json'),
-  releaseSource('mc-save', 'ci', RELEASE_STATUS_TAG, 'ci.json'),
-  releaseSource('mc-sim', 'ci', RELEASE_STATUS_TAG, 'ci.json'),
-  releaseSource('mc-sim', 'nightly', RELEASE_STATUS_TAG, 'nightly.json'),
-  releaseSource('mc-worldgen', 'ci', RELEASE_STATUS_TAG, 'ci.json'),
+  statusSource('mx-gameplay', 'ci'),
+  statusSource('mx-multiplayer', 'ci'),
+  statusSource('mx-redstone', 'ci'),
+  statusSource('mx-ui', 'ci'),
+  statusSource('mc-audio', 'ci'),
+  statusSource('mc-kernel', 'ci'),
+  statusSource('mc-meshing', 'ci'),
+  statusSource('mc-physics', 'ci'),
+  statusSource('mc-render', 'ci'),
+  statusSource('mc-save', 'ci'),
+  statusSource('mc-sim', 'ci'),
+  statusSource('mc-sim', 'nightly'),
+  statusSource('mc-worldgen', 'ci'),
 ]
 
 /**
@@ -476,9 +472,9 @@ const under = (...prefixes: ReadonlyArray<string>) => (id: string): boolean => p
 
 /**
  * The first matching rule decides, so a specific ID comes before its namespace.
- * An ID that no rule matches (the ledger, content counts, the catalog, audit
- * items and any audio check the table does not name) has no fixed publisher
- * in 55 §3.1 and is accepted from any source in `SOURCES`.
+ * An ID that no rule matches (the ledger, the content counts other than
+ * `content/texture-tiles`, and any audio check the table does not name) has no
+ * fixed publisher in 55 §3.1 and is accepted from any source in `SOURCES`.
  *
  * A result from another publisher is ignored, because a DoD that needs one
  * repository's recording must not turn green on another repository's claim.
@@ -487,6 +483,10 @@ const under = (...prefixes: ReadonlyArray<string>) => (id: string): boolean => p
  */
 const PUBLISHER_RULES: ReadonlyArray<PublisherRule> = [
   { matches: exactly(['journey/full']), publishers: [host('release')] },
+  // D-11: the catalog is mc-host-web's nightly, the audit items are its CI, the texture tiles are mc-render's CI.
+  { matches: under('catalog/'), publishers: [host('nightly')] },
+  { matches: under('audit/'), publishers: [host('ci')] },
+  { matches: exactly(['content/texture-tiles']), publishers: [{ repo: fullName('mc-render'), workflow: 'ci' }] },
   { matches: exactly([...PERF_DOD5_CHECK_IDS, ...PERF_DOD7_CHECK_IDS]), publishers: [host('nightly'), host('release'), host('t0')] },
   { matches: under('journey/', 'feature/', 'ux/', 'screen/'), publishers: [host('ci'), host('nightly'), host('release')] },
   { matches: under('perf/'), publishers: [host('nightly'), host('release'), host('t0')] },
