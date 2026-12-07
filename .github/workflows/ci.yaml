@@ -11,9 +11,9 @@ on:
     - cron: "17 3 * * *"
 
 # A running run is never cancelled, but a run waiting in the same group is
-# replaced by a newer one, and push and schedule runs share the group. The
-# newest main run always runs, which is the one the status site compares with
-# the head of main (docs/ux/55 §3.2).
+# replaced by a newer waiting one, and push and schedule runs share the group.
+# status-publish skips an upload from a SHA that is no longer the head of main;
+# the next run publishes again (docs/ux/55 §3.2).
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
 
