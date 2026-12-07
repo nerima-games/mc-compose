@@ -1,0 +1,42 @@
+name: Nightly
+
+on:
+  # The status site marks a result older than 48 hours as stale. Publishing
+  # happens only on the head of main (status-publish checks the ref and the SHA).
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  # Nothing here runs code from a pull request or installs dependencies, so the
+  # one job that publishes may hold the write token.
+  status:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No `compose/*` benchmark exists yet (docs/ux/80-performance.md §11), so
+      # the run carries no checks. Publishing it keeps `(mc-compose, nightly)`
+      # from reading as absent.
+      - name: Write status checks
+        run: printf '[]\n' > status-checks.json
+
+      - name: Publish status
+        uses: nerima-games/mc-compose/.github/actions/status-publish@cae54a6f4d54f2f2ac30c44508d6259a02f12f28
+        with:
+          workflow: nightly
+          checks-file: status-checks.json
