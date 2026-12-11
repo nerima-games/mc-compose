@@ -265,6 +265,37 @@ The 23 item IDs absent at the base commit are present in mc-kernel v0.19.0.
 | `diamonds-and-sticks-to-diamond-axe` | `DIAMOND_AXE` | `minecraft:diamond-axe` | registered at PR #91 head |
 | `gold-ingots-and-sticks-to-gold-axe` | `GOLD_AXE` | `minecraft:gold-axe` | registered at PR #91 head |
 
+## Enchantment IDs
+
+`takeokunn/ts-minecraft/packages/inventory/domain/enchantment.config.ts:15-40` (`MAX_LEVEL`, commit `1133a5546c7b7d47325a154e2ab2f3d462dce909`) declares 24 enchantment IDs.
+
+| Reference ID | Maximum level |
+|---|---:|
+| `SHARPNESS` | 5 |
+| `SMITE` | 5 |
+| `BANE_OF_ARTHROPODS` | 5 |
+| `KNOCKBACK` | 2 |
+| `FIRE_ASPECT` | 2 |
+| `PROTECTION` | 4 |
+| `PROJECTILE_PROTECTION` | 4 |
+| `FIRE_PROTECTION` | 4 |
+| `BLAST_PROTECTION` | 4 |
+| `FEATHER_FALLING` | 4 |
+| `RESPIRATION` | 3 |
+| `AQUA_AFFINITY` | 1 |
+| `DEPTH_STRIDER` | 3 |
+| `EFFICIENCY` | 5 |
+| `FORTUNE` | 3 |
+| `SILK_TOUCH` | 1 |
+| `UNBREAKING` | 3 |
+| `MENDING` | 1 |
+| `LOOTING` | 3 |
+| `INFINITY` | 1 |
+| `POWER` | 5 |
+| `PUNCH` | 2 |
+| `LURE` | 3 |
+| `LUCK_OF_THE_SEA` | 3 |
+
 ## Mob IDs
 
 `takeokunn/ts-minecraft/docs/reference/vanilla-parity.md` defines the required 20-mob roster; source values are from `packages/entity/domain/mob/entity.ts`.
