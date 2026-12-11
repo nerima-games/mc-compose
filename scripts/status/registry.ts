@@ -237,11 +237,17 @@ export const LEDGER_IDS: ReadonlyArray<string> = [
 ]
 
 /**
- * DoD-1 leaves out `extension/wither`, `perf/fr-4.5` and `perf/fr-4.6`
+ * DoD-1 leaves out `multiplayer/dedicated-server`, `extension/wither`,
+ * `perf/fr-4.5` and `perf/fr-4.6`
  * (completion-criteria.md, "Definition of done"). Their checks are registered
  * so they show up, but they feed no DoD.
  */
-export const LEDGER_OUT_OF_SCOPE_IDS: ReadonlyArray<string> = ['extension/wither', 'perf/fr-4.5', 'perf/fr-4.6']
+export const LEDGER_OUT_OF_SCOPE_IDS: ReadonlyArray<string> = [
+  'multiplayer/dedicated-server',
+  'extension/wither',
+  'perf/fr-4.5',
+  'perf/fr-4.6',
+]
 
 const numbered = (count: number, build: (index: number) => string): ReadonlyArray<string> =>
   Array.from({ length: count }, (_unused, index) => build(index + 1))

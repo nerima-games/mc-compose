@@ -143,7 +143,7 @@ Each item below must pass before release acceptance. The performance targets use
 | DoD-12 | Meet the progression targets in the next section. | Run a 10,000-seed simulation and 20 full bot playthroughs; compare both reports against every progression target. | 10,000 seeds and 20 bot runs complete; measured timing and probability outcomes meet every listed target. |
 | DoD-13 | Resolve every audit item rated high for appearance or feel. | Confirm all corresponding work units in plan v2 §4 are complete and compare every screen capture with its approved baseline image; baseline updates are approved through pull request review. | High-rated items resolved = 100%; incomplete assigned work units = 0; screen captures matching their baselines = 100%. |
 
-DoD-1 excludes the explicitly labeled `extension/wither` row and extension behavior that decision D9 assigns to carrots and beetroot. This document does not infer additional extension exclusions.
+By the 2026-12-11 decision, `multiplayer/dedicated-server` is outside DoD-1. The reference implementation is co-op scope only, and the [earlier parity plan](./parity-ledger-plan.md) treats dedicated servers as an extension. Together with `extension/wither`, `perf/fr-4.5`, `perf/fr-4.6`, and D9's carrot and beetroot behavior, these exclusions leave 94 in-scope ledger rows.
 
 DoD-1 exception (I-41): the following rows are not observable in the host end-to-end run and are covered by package tests and the status site instead: `content/item-types`, `content/recipes`, `perf/fr-1.1`, `perf/fr-2.2`, `perf/fr-4.2`, `performance/test-suite-count`. All other in-scope rows require a host end-to-end test.
 

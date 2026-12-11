@@ -341,7 +341,12 @@ describe('evaluateDods', () => {
       const runs = [
         ...allPassingRuns(),
         run(
-          ['ledger/extension/wither', 'ledger/perf/fr-4.5', 'ledger/perf/fr-4.6'].map((id) => check(id, { verdict: 'fail' })),
+          [
+            'ledger/multiplayer/dedicated-server',
+            'ledger/extension/wither',
+            'ledger/perf/fr-4.5',
+            'ledger/perf/fr-4.6',
+          ].map((id) => check(id, { verdict: 'fail' })),
           { runId: 8 },
         ),
       ]
@@ -349,8 +354,8 @@ describe('evaluateDods', () => {
       expect(verdictOf(input(runs), 1)).toBe('pass')
     })
 
-    it('requires the 95 in-scope rows', () => {
-      expect(DOD_REQUIREMENTS[1].requiredIds).toHaveLength(95)
+    it('requires the 94 in-scope rows', () => {
+      expect(DOD_REQUIREMENTS[1].requiredIds).toHaveLength(94)
     })
   })
 
