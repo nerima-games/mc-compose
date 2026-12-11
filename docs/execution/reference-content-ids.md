@@ -150,6 +150,8 @@ The 23 item IDs absent at the base commit are present in mc-kernel v0.19.0.
 
 `takeokunn/ts-minecraft/packages/inventory/application/recipes/` declares 112 distinct `RecipeId.make()` IDs. The output column preserves the source `ItemType`; the `mc-kernel key` column is the registration-key crosswalk. The mapped keys are not a claim that every recipe is complete: seven rows are still unregistered at the PR #91 head.
 
+Recipe inputs, outputs, and shaped patterns are listed in [reference-recipes.json](./reference-recipes.json).
+
 | Reference Recipe ID | Reference output item ID | mc-kernel recipe key | PR #91 head |
 |---|---|---|---|
 | `leather-to-leather-helmet` | `LEATHER_HELMET` | `minecraft:leather_helmet` | registered at PR #91 head |

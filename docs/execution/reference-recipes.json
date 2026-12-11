@@ -1,0 +1,2202 @@
+{
+  "source": {
+    "repository": "takeokunn/ts-minecraft",
+    "commit": "1133a5546c7b7d47325a154e2ab2f3d462dce909",
+    "recipeDirectory": "packages/inventory/application/recipes/",
+    "files": [
+      "packages/inventory/application/recipes/armor-recipes.ts",
+      "packages/inventory/application/recipes/basic-misc-recipes.ts",
+      "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+      "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+      "packages/inventory/application/recipes/tool-recipes.ts"
+    ]
+  },
+  "recipes": [
+    {
+      "id": "leather-to-leather-helmet",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 7
+      },
+      "ingredients": [
+        {
+          "itemType": "LEATHER",
+          "count": 5
+        }
+      ],
+      "output": {
+        "itemType": "LEATHER_HELMET",
+        "count": 1
+      }
+    },
+    {
+      "id": "leather-to-leather-chestplate",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 13
+      },
+      "ingredients": [
+        {
+          "itemType": "LEATHER",
+          "count": 8
+        }
+      ],
+      "output": {
+        "itemType": "LEATHER_CHESTPLATE",
+        "count": 1
+      }
+    },
+    {
+      "id": "leather-to-leather-leggings",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 19
+      },
+      "ingredients": [
+        {
+          "itemType": "LEATHER",
+          "count": 7
+        }
+      ],
+      "output": {
+        "itemType": "LEATHER_LEGGINGS",
+        "count": 1
+      }
+    },
+    {
+      "id": "leather-to-leather-boots",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 25
+      },
+      "ingredients": [
+        {
+          "itemType": "LEATHER",
+          "count": 4
+        }
+      ],
+      "output": {
+        "itemType": "LEATHER_BOOTS",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingot-to-iron-helmet",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 32
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 5
+        }
+      ],
+      "output": {
+        "itemType": "IRON_HELMET",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingot-to-iron-chestplate",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 38
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 8
+        }
+      ],
+      "output": {
+        "itemType": "IRON_CHESTPLATE",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingot-to-iron-leggings",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 44
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 7
+        }
+      ],
+      "output": {
+        "itemType": "IRON_LEGGINGS",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingot-to-iron-boots",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 50
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 4
+        }
+      ],
+      "output": {
+        "itemType": "IRON_BOOTS",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-ingot-to-gold-helmet",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 57
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 5
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_HELMET",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-ingot-to-gold-chestplate",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 63
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 8
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_CHESTPLATE",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-ingot-to-gold-leggings",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 69
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 7
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_LEGGINGS",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-ingot-to-gold-boots",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 75
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 4
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_BOOTS",
+        "count": 1
+      }
+    },
+    {
+      "id": "diamond-to-diamond-helmet",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 82
+      },
+      "ingredients": [
+        {
+          "itemType": "DIAMOND",
+          "count": 5
+        }
+      ],
+      "output": {
+        "itemType": "DIAMOND_HELMET",
+        "count": 1
+      }
+    },
+    {
+      "id": "diamond-to-diamond-chestplate",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 88
+      },
+      "ingredients": [
+        {
+          "itemType": "DIAMOND",
+          "count": 8
+        }
+      ],
+      "output": {
+        "itemType": "DIAMOND_CHESTPLATE",
+        "count": 1
+      }
+    },
+    {
+      "id": "diamond-to-diamond-leggings",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 94
+      },
+      "ingredients": [
+        {
+          "itemType": "DIAMOND",
+          "count": 7
+        }
+      ],
+      "output": {
+        "itemType": "DIAMOND_LEGGINGS",
+        "count": 1
+      }
+    },
+    {
+      "id": "diamond-to-diamond-boots",
+      "source": {
+        "file": "packages/inventory/application/recipes/armor-recipes.ts",
+        "line": 100
+      },
+      "ingredients": [
+        {
+          "itemType": "DIAMOND",
+          "count": 4
+        }
+      ],
+      "output": {
+        "itemType": "DIAMOND_BOOTS",
+        "count": 1
+      }
+    },
+    {
+      "id": "wood-to-planks",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 6
+      },
+      "ingredients": [
+        {
+          "itemType": "WOOD",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "PLANKS",
+        "count": 4
+      }
+    },
+    {
+      "id": "planks-to-sticks",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 12
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "STICKS",
+        "count": 4
+      },
+      "shaped": {
+        "pattern": [
+          "P",
+          "P"
+        ],
+        "key": {
+          "P": "PLANKS"
+        }
+      }
+    },
+    {
+      "id": "planks-to-crafting-table",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 19
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 4
+        }
+      ],
+      "output": {
+        "itemType": "CRAFTING_TABLE",
+        "count": 1
+      },
+      "shaped": {
+        "pattern": [
+          "PP",
+          "PP"
+        ],
+        "key": {
+          "P": "PLANKS"
+        }
+      }
+    },
+    {
+      "id": "cobblestone-to-furnace",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 26
+      },
+      "ingredients": [
+        {
+          "itemType": "COBBLESTONE",
+          "count": 8
+        }
+      ],
+      "output": {
+        "itemType": "FURNACE",
+        "count": 1
+      },
+      "shaped": {
+        "pattern": [
+          "CCC",
+          "C C",
+          "CCC"
+        ],
+        "key": {
+          "C": "COBBLESTONE"
+        }
+      }
+    },
+    {
+      "id": "planks-to-chest",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 33
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 8
+        }
+      ],
+      "output": {
+        "itemType": "CHEST",
+        "count": 1
+      },
+      "shaped": {
+        "pattern": [
+          "PPP",
+          "P P",
+          "PPP"
+        ],
+        "key": {
+          "P": "PLANKS"
+        }
+      }
+    },
+    {
+      "id": "book-diamonds-obsidian-to-enchanting-table",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 40
+      },
+      "ingredients": [
+        {
+          "itemType": "BOOK",
+          "count": 1
+        },
+        {
+          "itemType": "DIAMOND",
+          "count": 2
+        },
+        {
+          "itemType": "OBSIDIAN",
+          "count": 4
+        }
+      ],
+      "output": {
+        "itemType": "ENCHANTING_TABLE",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-blocks-iron-ingots-to-anvil",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 50
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_BLOCK",
+          "count": 3
+        },
+        {
+          "itemType": "IRON_INGOT",
+          "count": 4
+        }
+      ],
+      "output": {
+        "itemType": "ANVIL",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingots-to-cauldron",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 59
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 7
+        }
+      ],
+      "output": {
+        "itemType": "CAULDRON",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-rails",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 65
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 6
+        },
+        {
+          "itemType": "STICKS",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "RAIL",
+        "count": 16
+      }
+    },
+    {
+      "id": "gold-redstone-to-powered-rails",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 74
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 6
+        },
+        {
+          "itemType": "STICKS",
+          "count": 1
+        },
+        {
+          "itemType": "REDSTONE_DUST",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "POWERED_RAIL",
+        "count": 6
+      }
+    },
+    {
+      "id": "planks-to-door",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 84
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 6
+        }
+      ],
+      "output": {
+        "itemType": "DOOR",
+        "count": 3
+      }
+    },
+    {
+      "id": "sticks-to-ladder",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 90
+      },
+      "ingredients": [
+        {
+          "itemType": "STICKS",
+          "count": 7
+        }
+      ],
+      "output": {
+        "itemType": "LADDER",
+        "count": 3
+      }
+    },
+    {
+      "id": "sugar-cane-to-paper",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 96
+      },
+      "ingredients": [
+        {
+          "itemType": "SUGAR_CANE",
+          "count": 3
+        }
+      ],
+      "output": {
+        "itemType": "PAPER",
+        "count": 3
+      }
+    },
+    {
+      "id": "iron-ingots-redstone-dust-to-compass",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 102
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 4
+        },
+        {
+          "itemType": "REDSTONE_DUST",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "COMPASS",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-ingots-redstone-dust-to-clock",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 111
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 4
+        },
+        {
+          "itemType": "REDSTONE_DUST",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "CLOCK",
+        "count": 1
+      }
+    },
+    {
+      "id": "paper-compass-to-map",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 120
+      },
+      "ingredients": [
+        {
+          "itemType": "PAPER",
+          "count": 8
+        },
+        {
+          "itemType": "COMPASS",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "MAP",
+        "count": 1
+      }
+    },
+    {
+      "id": "glowstone-dust-to-glowstone",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 129
+      },
+      "ingredients": [
+        {
+          "itemType": "GLOWSTONE_DUST",
+          "count": 4
+        }
+      ],
+      "output": {
+        "itemType": "GLOWSTONE",
+        "count": 1
+      }
+    },
+    {
+      "id": "blaze-rod-and-cobblestone-to-brewing-stand",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 135
+      },
+      "ingredients": [
+        {
+          "itemType": "BLAZE_ROD",
+          "count": 1
+        },
+        {
+          "itemType": "COBBLESTONE",
+          "count": 3
+        }
+      ],
+      "output": {
+        "itemType": "BREWING_STAND",
+        "count": 1
+      },
+      "shaped": {
+        "pattern": [
+          " R ",
+          "CCC"
+        ],
+        "key": {
+          "R": "BLAZE_ROD",
+          "C": "COBBLESTONE"
+        }
+      }
+    },
+    {
+      "id": "blaze-rod-to-blaze-powder",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 146
+      },
+      "ingredients": [
+        {
+          "itemType": "BLAZE_ROD",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "BLAZE_POWDER",
+        "count": 2
+      }
+    },
+    {
+      "id": "ender-pearl-and-blaze-powder-to-ender-eye",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 152
+      },
+      "ingredients": [
+        {
+          "itemType": "ENDER_PEARL",
+          "count": 1
+        },
+        {
+          "itemType": "BLAZE_POWDER",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "ENDER_EYE",
+        "count": 1
+      }
+    },
+    {
+      "id": "glass-to-bottles",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 161
+      },
+      "ingredients": [
+        {
+          "itemType": "GLASS",
+          "count": 3
+        }
+      ],
+      "output": {
+        "itemType": "GLASS_BOTTLE",
+        "count": 3
+      }
+    },
+    {
+      "id": "bottle-and-nether-wart-to-awkward",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 171
+      },
+      "ingredients": [
+        {
+          "itemType": "GLASS_BOTTLE",
+          "count": 1
+        },
+        {
+          "itemType": "NETHER_WART",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "POTION_AWKWARD",
+        "count": 1
+      }
+    },
+    {
+      "id": "awkward-and-redstone-to-swiftness",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 180
+      },
+      "ingredients": [
+        {
+          "itemType": "POTION_AWKWARD",
+          "count": 1
+        },
+        {
+          "itemType": "REDSTONE_DUST",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "POTION_SWIFTNESS",
+        "count": 1
+      }
+    },
+    {
+      "id": "swiftness-and-redstone-to-swiftness-long",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 190
+      },
+      "ingredients": [
+        {
+          "itemType": "POTION_SWIFTNESS",
+          "count": 1
+        },
+        {
+          "itemType": "REDSTONE_DUST",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "POTION_SWIFTNESS_LONG",
+        "count": 1
+      }
+    },
+    {
+      "id": "swiftness-and-glowstone-to-swiftness-ii",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 200
+      },
+      "ingredients": [
+        {
+          "itemType": "POTION_SWIFTNESS",
+          "count": 1
+        },
+        {
+          "itemType": "GLOWSTONE_DUST",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "POTION_SWIFTNESS_II",
+        "count": 1
+      }
+    },
+    {
+      "id": "healing-and-glowstone-to-healing-ii",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 209
+      },
+      "ingredients": [
+        {
+          "itemType": "POTION_HEALING",
+          "count": 1
+        },
+        {
+          "itemType": "GLOWSTONE_DUST",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "POTION_HEALING_II",
+        "count": 1
+      }
+    },
+    {
+      "id": "awkward-and-glowstone-to-healing",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 218
+      },
+      "ingredients": [
+        {
+          "itemType": "POTION_AWKWARD",
+          "count": 1
+        },
+        {
+          "itemType": "GLOWSTONE_DUST",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "POTION_HEALING",
+        "count": 1
+      }
+    },
+    {
+      "id": "glowstone-and-redstone-to-lamp",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 227
+      },
+      "ingredients": [
+        {
+          "itemType": "GLOWSTONE",
+          "count": 1
+        },
+        {
+          "itemType": "REDSTONE_DUST",
+          "count": 4
+        }
+      ],
+      "output": {
+        "itemType": "REDSTONE_LAMP",
+        "count": 1
+      }
+    },
+    {
+      "id": "coal-and-stick-to-torches",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 236
+      },
+      "ingredients": [
+        {
+          "itemType": "COAL",
+          "count": 1
+        },
+        {
+          "itemType": "STICKS",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "TORCH",
+        "count": 4
+      }
+    },
+    {
+      "id": "charcoal-and-stick-to-torches",
+      "source": {
+        "file": "packages/inventory/application/recipes/basic-misc-recipes.ts",
+        "line": 247
+      },
+      "ingredients": [
+        {
+          "itemType": "CHARCOAL",
+          "count": 1
+        },
+        {
+          "itemType": "STICKS",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "TORCH",
+        "count": 4
+      }
+    },
+    {
+      "id": "string-and-sticks-to-bow",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 6
+      },
+      "ingredients": [
+        {
+          "itemType": "STRING",
+          "count": 3
+        },
+        {
+          "itemType": "STICKS",
+          "count": 3
+        }
+      ],
+      "output": {
+        "itemType": "BOW",
+        "count": 1
+      }
+    },
+    {
+      "id": "planks-and-iron-ingot-to-shield",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 15
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 6
+        },
+        {
+          "itemType": "IRON_INGOT",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "SHIELD",
+        "count": 1
+      }
+    },
+    {
+      "id": "planks-to-boat",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 24
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 5
+        }
+      ],
+      "output": {
+        "itemType": "BOAT",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingots-to-minecart",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 30
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 5
+        }
+      ],
+      "output": {
+        "itemType": "MINECART",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-and-apple-to-golden-apple",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 36
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 8
+        },
+        {
+          "itemType": "APPLE",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "GOLDEN_APPLE",
+        "count": 1
+      }
+    },
+    {
+      "id": "wool-and-planks-to-bed",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 48
+      },
+      "ingredients": [
+        {
+          "itemType": "WOOL",
+          "count": 3
+        },
+        {
+          "itemType": "PLANKS",
+          "count": 3
+        }
+      ],
+      "output": {
+        "itemType": "BED",
+        "count": 1
+      }
+    },
+    {
+      "id": "sticks-and-string-to-fishing-rod",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 57
+      },
+      "ingredients": [
+        {
+          "itemType": "STICKS",
+          "count": 3
+        },
+        {
+          "itemType": "STRING",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "FISHING_ROD",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingots-to-shears",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 68
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "SHEARS",
+        "count": 1
+      }
+    },
+    {
+      "id": "bone-to-bone-meal",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 74
+      },
+      "ingredients": [
+        {
+          "itemType": "BONE",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "BONE_MEAL",
+        "count": 3
+      }
+    },
+    {
+      "id": "wheat-to-bread",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 80
+      },
+      "ingredients": [
+        {
+          "itemType": "WHEAT",
+          "count": 3
+        }
+      ],
+      "output": {
+        "itemType": "BREAD",
+        "count": 1
+      }
+    },
+    {
+      "id": "flint-stick-feather-to-arrows",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 87
+      },
+      "ingredients": [
+        {
+          "itemType": "FLINT",
+          "count": 1
+        },
+        {
+          "itemType": "STICKS",
+          "count": 1
+        },
+        {
+          "itemType": "FEATHER",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "ARROW",
+        "count": 4
+      }
+    },
+    {
+      "id": "iron-ingots-to-bucket",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 98
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 3
+        }
+      ],
+      "output": {
+        "itemType": "BUCKET",
+        "count": 1
+      }
+    },
+    {
+      "id": "flint-and-iron-to-flint-and-steel",
+      "source": {
+        "file": "packages/inventory/application/recipes/equipment-misc-recipes.ts",
+        "line": 106
+      },
+      "ingredients": [
+        {
+          "itemType": "FLINT",
+          "count": 1
+        },
+        {
+          "itemType": "IRON_INGOT",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "FLINT_AND_STEEL",
+        "count": 1
+      }
+    },
+    {
+      "id": "wood-to-charcoal",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 8
+      },
+      "ingredients": [
+        {
+          "itemType": "WOOD",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "CHARCOAL",
+        "count": 1
+      }
+    },
+    {
+      "id": "raw-iron-to-iron-ingot",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 14
+      },
+      "ingredients": [
+        {
+          "itemType": "RAW_IRON",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "IRON_INGOT",
+        "count": 1
+      }
+    },
+    {
+      "id": "raw-gold-to-gold-ingot",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 20
+      },
+      "ingredients": [
+        {
+          "itemType": "RAW_GOLD",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_INGOT",
+        "count": 1
+      }
+    },
+    {
+      "id": "cobblestone-to-stone",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 26
+      },
+      "ingredients": [
+        {
+          "itemType": "COBBLESTONE",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "STONE",
+        "count": 1
+      }
+    },
+    {
+      "id": "stone-to-pressure-plate",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 32
+      },
+      "ingredients": [
+        {
+          "itemType": "STONE",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "PRESSURE_PLATE",
+        "count": 1
+      }
+    },
+    {
+      "id": "stone-to-stone-slab",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 38
+      },
+      "ingredients": [
+        {
+          "itemType": "STONE",
+          "count": 3
+        }
+      ],
+      "output": {
+        "itemType": "STONE_SLAB",
+        "count": 6
+      }
+    },
+    {
+      "id": "planks-to-oak-stairs",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 44
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 6
+        }
+      ],
+      "output": {
+        "itemType": "OAK_STAIRS",
+        "count": 4
+      }
+    },
+    {
+      "id": "coal-to-coal-block",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 50
+      },
+      "ingredients": [
+        {
+          "itemType": "COAL",
+          "count": 9
+        }
+      ],
+      "output": {
+        "itemType": "COAL_BLOCK",
+        "count": 1
+      }
+    },
+    {
+      "id": "coal-block-to-coal",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 56
+      },
+      "ingredients": [
+        {
+          "itemType": "COAL_BLOCK",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "COAL",
+        "count": 9
+      }
+    },
+    {
+      "id": "iron-ingots-to-iron-block",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 62
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 9
+        }
+      ],
+      "output": {
+        "itemType": "IRON_BLOCK",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-block-to-iron-ingots",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 68
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_BLOCK",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "IRON_INGOT",
+        "count": 9
+      }
+    },
+    {
+      "id": "gold-ingots-to-gold-block",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 74
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 9
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_BLOCK",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-block-to-gold-ingots",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 80
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_BLOCK",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_INGOT",
+        "count": 9
+      }
+    },
+    {
+      "id": "diamonds-to-diamond-block",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 86
+      },
+      "ingredients": [
+        {
+          "itemType": "DIAMOND",
+          "count": 9
+        }
+      ],
+      "output": {
+        "itemType": "DIAMOND_BLOCK",
+        "count": 1
+      }
+    },
+    {
+      "id": "diamond-block-to-diamonds",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 92
+      },
+      "ingredients": [
+        {
+          "itemType": "DIAMOND_BLOCK",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "DIAMOND",
+        "count": 9
+      }
+    },
+    {
+      "id": "redstone-dust-to-redstone-block",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 98
+      },
+      "ingredients": [
+        {
+          "itemType": "REDSTONE_DUST",
+          "count": 9
+        }
+      ],
+      "output": {
+        "itemType": "REDSTONE_BLOCK",
+        "count": 1
+      }
+    },
+    {
+      "id": "redstone-block-to-redstone-dust",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 104
+      },
+      "ingredients": [
+        {
+          "itemType": "REDSTONE_BLOCK",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "REDSTONE_DUST",
+        "count": 9
+      }
+    },
+    {
+      "id": "lapis-lazuli-to-lapis-block",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 110
+      },
+      "ingredients": [
+        {
+          "itemType": "LAPIS_LAZULI",
+          "count": 9
+        }
+      ],
+      "output": {
+        "itemType": "LAPIS_BLOCK",
+        "count": 1
+      }
+    },
+    {
+      "id": "lapis-block-to-lapis-lazuli",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 116
+      },
+      "ingredients": [
+        {
+          "itemType": "LAPIS_BLOCK",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "LAPIS_LAZULI",
+        "count": 9
+      }
+    },
+    {
+      "id": "emeralds-to-emerald-block",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 122
+      },
+      "ingredients": [
+        {
+          "itemType": "EMERALD",
+          "count": 9
+        }
+      ],
+      "output": {
+        "itemType": "EMERALD_BLOCK",
+        "count": 1
+      }
+    },
+    {
+      "id": "emerald-block-to-emeralds",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 128
+      },
+      "ingredients": [
+        {
+          "itemType": "EMERALD_BLOCK",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "EMERALD",
+        "count": 9
+      }
+    },
+    {
+      "id": "sand-to-glass",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 134
+      },
+      "ingredients": [
+        {
+          "itemType": "SAND",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "GLASS",
+        "count": 1
+      }
+    },
+    {
+      "id": "raw-beef-to-cooked-beef",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 140
+      },
+      "ingredients": [
+        {
+          "itemType": "RAW_BEEF",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "COOKED_BEEF",
+        "count": 1
+      }
+    },
+    {
+      "id": "raw-pork-to-cooked-porkchop",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 146
+      },
+      "ingredients": [
+        {
+          "itemType": "RAW_PORKCHOP",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "COOKED_PORKCHOP",
+        "count": 1
+      }
+    },
+    {
+      "id": "raw-mutton-to-cooked-mutton",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 152
+      },
+      "ingredients": [
+        {
+          "itemType": "RAW_MUTTON",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "COOKED_MUTTON",
+        "count": 1
+      }
+    },
+    {
+      "id": "raw-chicken-to-cooked-chicken",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 158
+      },
+      "ingredients": [
+        {
+          "itemType": "RAW_CHICKEN",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "COOKED_CHICKEN",
+        "count": 1
+      }
+    },
+    {
+      "id": "raw-cod-to-cooked-cod",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 164
+      },
+      "ingredients": [
+        {
+          "itemType": "RAW_COD",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "COOKED_COD",
+        "count": 1
+      }
+    },
+    {
+      "id": "raw-salmon-to-cooked-salmon",
+      "source": {
+        "file": "packages/inventory/application/recipes/smelting-misc-recipes.ts",
+        "line": 170
+      },
+      "ingredients": [
+        {
+          "itemType": "RAW_SALMON",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "COOKED_SALMON",
+        "count": 1
+      }
+    },
+    {
+      "id": "planks-and-sticks-to-wooden-sword",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 7
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 2
+        },
+        {
+          "itemType": "STICKS",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "WOODEN_SWORD",
+        "count": 1
+      },
+      "shaped": {
+        "pattern": [
+          "M",
+          "M",
+          "S"
+        ],
+        "key": {
+          "M": "PLANKS",
+          "S": "STICKS"
+        }
+      }
+    },
+    {
+      "id": "cobblestone-and-sticks-to-stone-sword",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 17
+      },
+      "ingredients": [
+        {
+          "itemType": "COBBLESTONE",
+          "count": 2
+        },
+        {
+          "itemType": "STICKS",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "STONE_SWORD",
+        "count": 1
+      },
+      "shaped": {
+        "pattern": [
+          "M",
+          "M",
+          "S"
+        ],
+        "key": {
+          "M": "COBBLESTONE",
+          "S": "STICKS"
+        }
+      }
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-iron-sword",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 27
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 2
+        },
+        {
+          "itemType": "STICKS",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "IRON_SWORD",
+        "count": 1
+      }
+    },
+    {
+      "id": "diamonds-and-sticks-to-diamond-sword",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 36
+      },
+      "ingredients": [
+        {
+          "itemType": "DIAMOND",
+          "count": 2
+        },
+        {
+          "itemType": "STICKS",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "DIAMOND_SWORD",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-ingots-and-sticks-to-gold-sword",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 45
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 2
+        },
+        {
+          "itemType": "STICKS",
+          "count": 1
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_SWORD",
+        "count": 1
+      }
+    },
+    {
+      "id": "planks-and-sticks-to-wooden-pickaxe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 55
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 3
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "WOODEN_PICKAXE",
+        "count": 1
+      }
+    },
+    {
+      "id": "cobblestone-and-sticks-to-stone-pickaxe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 64
+      },
+      "ingredients": [
+        {
+          "itemType": "COBBLESTONE",
+          "count": 3
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "STONE_PICKAXE",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-iron-pickaxe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 73
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 3
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "IRON_PICKAXE",
+        "count": 1
+      }
+    },
+    {
+      "id": "diamonds-and-sticks-to-diamond-pickaxe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 82
+      },
+      "ingredients": [
+        {
+          "itemType": "DIAMOND",
+          "count": 3
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "DIAMOND_PICKAXE",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-ingots-and-sticks-to-gold-pickaxe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 91
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 3
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_PICKAXE",
+        "count": 1
+      }
+    },
+    {
+      "id": "planks-and-sticks-to-wooden-shovel",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 101
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 1
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "WOODEN_SHOVEL",
+        "count": 1
+      }
+    },
+    {
+      "id": "cobblestone-and-sticks-to-stone-shovel",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 110
+      },
+      "ingredients": [
+        {
+          "itemType": "COBBLESTONE",
+          "count": 1
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "STONE_SHOVEL",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-iron-shovel",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 119
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 1
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "IRON_SHOVEL",
+        "count": 1
+      }
+    },
+    {
+      "id": "diamonds-and-sticks-to-diamond-shovel",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 128
+      },
+      "ingredients": [
+        {
+          "itemType": "DIAMOND",
+          "count": 1
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "DIAMOND_SHOVEL",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-ingots-and-sticks-to-gold-shovel",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 137
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 1
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_SHOVEL",
+        "count": 1
+      }
+    },
+    {
+      "id": "planks-and-sticks-to-wooden-hoe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 147
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 2
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "WOODEN_HOE",
+        "count": 1
+      }
+    },
+    {
+      "id": "cobblestone-and-sticks-to-stone-hoe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 156
+      },
+      "ingredients": [
+        {
+          "itemType": "COBBLESTONE",
+          "count": 2
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "STONE_HOE",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-iron-hoe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 165
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 2
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "IRON_HOE",
+        "count": 1
+      }
+    },
+    {
+      "id": "diamonds-and-sticks-to-diamond-hoe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 174
+      },
+      "ingredients": [
+        {
+          "itemType": "DIAMOND",
+          "count": 2
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "DIAMOND_HOE",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-ingots-and-sticks-to-gold-hoe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 183
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 2
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_HOE",
+        "count": 1
+      }
+    },
+    {
+      "id": "planks-and-sticks-to-wooden-axe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 193
+      },
+      "ingredients": [
+        {
+          "itemType": "PLANKS",
+          "count": 3
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "WOODEN_AXE",
+        "count": 1
+      }
+    },
+    {
+      "id": "cobblestone-and-sticks-to-stone-axe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 202
+      },
+      "ingredients": [
+        {
+          "itemType": "COBBLESTONE",
+          "count": 3
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "STONE_AXE",
+        "count": 1
+      }
+    },
+    {
+      "id": "iron-ingots-and-sticks-to-iron-axe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 211
+      },
+      "ingredients": [
+        {
+          "itemType": "IRON_INGOT",
+          "count": 3
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "IRON_AXE",
+        "count": 1
+      }
+    },
+    {
+      "id": "diamonds-and-sticks-to-diamond-axe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 220
+      },
+      "ingredients": [
+        {
+          "itemType": "DIAMOND",
+          "count": 3
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "DIAMOND_AXE",
+        "count": 1
+      }
+    },
+    {
+      "id": "gold-ingots-and-sticks-to-gold-axe",
+      "source": {
+        "file": "packages/inventory/application/recipes/tool-recipes.ts",
+        "line": 229
+      },
+      "ingredients": [
+        {
+          "itemType": "GOLD_INGOT",
+          "count": 3
+        },
+        {
+          "itemType": "STICKS",
+          "count": 2
+        }
+      ],
+      "output": {
+        "itemType": "GOLD_AXE",
+        "count": 1
+      }
+    }
+  ]
+}
