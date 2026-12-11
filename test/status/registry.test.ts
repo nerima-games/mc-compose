@@ -91,7 +91,7 @@ describe('DOD_REQUIREMENTS', () => {
 
   it('requires the documented counts', () => {
     const counts: Readonly<Record<DodId, number>> = {
-      1: 95,
+      1: 94,
       2: 7,
       3: 20,
       4: 1,
