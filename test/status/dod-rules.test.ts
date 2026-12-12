@@ -451,12 +451,8 @@ describe('evaluateDods', () => {
       expect(result.counts.missing).toBeGreaterThan(Object.keys(SCREEN_STATES).length)
     })
 
-    it('requires the audit coverage separately', () => {
-      const result = resultOf(evaluateDods(input(withCheck('audit/sample-0', undefined))), 13)
-
-      expect(result.verdict).toBe('missing')
-      expect(result.counts.missing).toBe(1)
-      expect(result.issues).toContainEqual({ code: 'coverage', prefix: 'audit/', found: 0, min: 1 })
+    it('requires 41 audit checks', () => {
+      expect(DOD_REQUIREMENTS[13].requiredIds.filter((id) => id.startsWith('audit/'))).toHaveLength(41)
     })
 
     it('accepts an extra state of one screen and still requires the listed ones', () => {

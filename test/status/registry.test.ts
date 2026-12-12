@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from '@effect/vitest'
 import {
+  AUDIT_CHECK_IDS,
   CATALOG_CHECK_IDS,
   DOD_IDS,
   DOD_REQUIREMENTS,
@@ -24,8 +25,9 @@ import {
   isRunFromSource,
   type DodId,
 } from '../../scripts/status/registry'
+import { evaluateDods } from '../../scripts/status/dod-rules'
 import { CHECK_GROUPS } from '../../scripts/status/schema'
-import { check } from './fixtures'
+import { check, currency, run } from './fixtures'
 
 const COMPLETION_CRITERIA = new URL('../../docs/execution/completion-criteria.md', import.meta.url)
 
@@ -103,12 +105,71 @@ describe('DOD_REQUIREMENTS', () => {
       10: 8,
       11: 12,
       12: 10,
-      13: SCREEN_CHECK_IDS.length,
+      13: 409,
     }
 
     for (const dod of DOD_IDS) expect(DOD_REQUIREMENTS[dod].requiredIds, `DoD-${dod}`).toHaveLength(counts[dod])
     expect(CATALOG_CHECK_IDS).toContain('catalog/S02c')
     expect(CATALOG_CHECK_IDS).toContain('catalog/S17')
+  })
+})
+
+describe('DoD-13 audit requirements', () => {
+  it('counts every audit item separately when results are absent or partially reported', () => {
+    const expected = [
+      'audit/RN1/layered-materials',
+      'audit/RN2/animated-textures',
+      'audit/RN3/entity-animation',
+      'audit/RN3/entity-lighting',
+      'audit/RN4/sky',
+      'audit/RN4/block-outline',
+      'audit/RN4/first-person-hand',
+      'audit/RN4/break-cracks',
+      'audit/RN4/damage-feedback',
+      'audit/RN5/texture-filtering',
+      'audit/RN7/item-entities',
+      'audit/RN7/slot-icons',
+      'audit/RN8/particles',
+      'audit/RN8/post-processing',
+      'audit/RN8/weather',
+      'audit/RN9/entity-models',
+      'audit/UI1/display-names',
+      'audit/UI1/creative-catalog',
+      'audit/UI1/recipe-book',
+      'audit/UI2/hud-icons',
+      'audit/UI2/death-screen',
+      'audit/UI2/time-and-hit',
+      'audit/UI3/world-creation',
+      'audit/UI3/title-screen',
+      'audit/UI3/key-labels',
+      'audit/UI3/chat-singleplayer',
+      'audit/UI3/loading-screen',
+      'audit/UI4/localization',
+      'audit/UI4/keyboard-navigation',
+      'audit/UI4/accessibility-settings',
+      'audit/HW2/ui-mounted',
+      'audit/HW2/gamepad',
+      'audit/HW2/debug-and-screenshot',
+      'audit/HW3/click-to-start',
+      'audit/HW3/basic-controls',
+      'audit/HW3/touch-controls',
+      'audit/HW5/no-debug-chrome',
+      'audit/HW5/branding',
+      'audit/HW5/title-background',
+      'audit/K1/block-models',
+      'audit/W0-ART/terrain-atlas',
+    ]
+    expect([...AUDIT_CHECK_IDS].sort()).toEqual(expected.sort())
+    expect(SCREEN_CHECK_IDS).toHaveLength(368)
+
+    const empty = evaluateDods({ runs: [], currency: currency() }).find((result) => result.dod === 13)
+    expect(empty?.counts.missing).toBe(409)
+    for (const id of AUDIT_CHECK_IDS) {
+      expect(empty?.issues).toContainEqual({ code: 'absent', id })
+      const partial = evaluateDods({ runs: [run([check(id)])], currency: currency() }).find((result) => result.dod === 13)
+      expect(partial?.counts.missing, id).toBe(408)
+      expect(partial?.issues, id).not.toContainEqual({ code: 'absent', id })
+    }
   })
 })
 

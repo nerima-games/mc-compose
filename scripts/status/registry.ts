@@ -386,6 +386,50 @@ export const SCREEN_CHECK_IDS: ReadonlyArray<string> = Object.entries(SCREEN_STA
   ),
 )
 
+export const AUDIT_CHECK_IDS: ReadonlyArray<string> = [
+  'audit/RN1/layered-materials',
+  'audit/RN2/animated-textures',
+  'audit/RN3/entity-animation',
+  'audit/RN3/entity-lighting',
+  'audit/RN4/sky',
+  'audit/RN4/block-outline',
+  'audit/RN4/first-person-hand',
+  'audit/RN4/break-cracks',
+  'audit/RN4/damage-feedback',
+  'audit/RN5/texture-filtering',
+  'audit/RN7/item-entities',
+  'audit/RN7/slot-icons',
+  'audit/RN8/particles',
+  'audit/RN8/post-processing',
+  'audit/RN8/weather',
+  'audit/RN9/entity-models',
+  'audit/UI1/display-names',
+  'audit/UI1/creative-catalog',
+  'audit/UI1/recipe-book',
+  'audit/UI2/hud-icons',
+  'audit/UI2/death-screen',
+  'audit/UI2/time-and-hit',
+  'audit/UI3/world-creation',
+  'audit/UI3/title-screen',
+  'audit/UI3/key-labels',
+  'audit/UI3/chat-singleplayer',
+  'audit/UI3/loading-screen',
+  'audit/UI4/localization',
+  'audit/UI4/keyboard-navigation',
+  'audit/UI4/accessibility-settings',
+  'audit/HW2/ui-mounted',
+  'audit/HW2/gamepad',
+  'audit/HW2/debug-and-screenshot',
+  'audit/HW3/click-to-start',
+  'audit/HW3/basic-controls',
+  'audit/HW3/touch-controls',
+  'audit/HW5/no-debug-chrome',
+  'audit/HW5/branding',
+  'audit/HW5/title-background',
+  'audit/K1/block-models',
+  'audit/W0-ART/terrain-atlas',
+]
+
 type ExactEntry = {
   readonly ids: ReadonlyArray<string>
   readonly group: CheckGroup
@@ -408,6 +452,7 @@ const EXACT_ENTRIES: ReadonlyArray<ExactEntry> = [
   { ids: UX_CHECK_IDS, group: 'ux', dods: [11] },
   { ids: PROGRESSION_CHECK_IDS, group: 'progression', dods: [12] },
   { ids: SCREEN_CHECK_IDS, group: 'screen', dods: [13] },
+  { ids: AUDIT_CHECK_IDS, group: 'audit', dods: [13] },
   // V04 shows these; no DoD counts them.
   { ids: numbered(17, (index) => `perf/P${twoDigits(index)}`), group: 'perf', dods: [] },
   { ids: numbered(9, (index) => `compose/C${twoDigits(index)}`), group: 'compose', dods: [] },
@@ -541,8 +586,6 @@ const COVERAGE: Readonly<Partial<Record<DodId, ReadonlyArray<CoverageRequirement
     { prefix: 'audio/license/', min: 1 },
     { prefix: 'audio/recording/', min: 1 },
   ],
-  // The screens are enumerated by SCREEN_CHECK_IDS; the plan's high-rated audit items are not.
-  13: [{ prefix: 'audit/', min: 1 }],
 }
 
 const requirement = (dod: DodId): DodRequirement => ({
