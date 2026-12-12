@@ -71,7 +71,21 @@ jobs:
           fi
 
       - name: Coverage
-        run: nix develop --command pnpm test:coverage
+        if: always()
+        run: nix develop --command pnpm test:coverage --reporter=default --reporter=json --outputFile.json=test-results/status-vitest.json
+
+      - name: Write status checks
+        if: always() && github.ref == 'refs/heads/main'
+        run: nix develop --command pnpm exec tsx scripts/status/suite-count-cli.ts
+
+      - name: Upload status checks
+        if: always() && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: status-checks
+          path: status-checks.json
+          if-no-files-found: error
+          retention-days: 1
 
       - name: Audit dependencies
         run: nix develop --command pnpm audit
@@ -321,12 +335,10 @@ jobs:
         with:
           persist-credentials: false
 
-      # No ledger row of this repository is `implemented` with a package test
-      # that measures it and no host E2E column, and no `compose/*` benchmark
-      # exists yet, so the run carries no checks. Publishing it keeps
-      # `(mc-compose, ci)` from reading as absent.
-      - name: Write status checks
-        run: printf '[]\n' > status-checks.json
+      - name: Download status checks
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: status-checks
 
       - name: Publish status
         uses: nerima-games/mc-compose/.github/actions/status-publish@cae54a6f4d54f2f2ac30c44508d6259a02f12f28

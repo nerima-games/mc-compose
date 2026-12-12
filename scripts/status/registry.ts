@@ -538,6 +538,11 @@ type ExactEntry = {
 
 const inScopeLedger = LEDGER_IDS.filter((id) => !LEDGER_OUT_OF_SCOPE_IDS.includes(id))
 
+export const TEST_COUNT_IDS: ReadonlyArray<string> = [
+  ...REPOSITORIES.flatMap((repo) => [`ci/count/tests/${repo}`, `ci/count/files/${repo}`]),
+  'ci/count/e2e/mc-host-web',
+]
+
 const EXACT_ENTRIES: ReadonlyArray<ExactEntry> = [
   { ids: inScopeLedger.map((id) => `ledger/${id}`), group: 'ledger', dods: [1] },
   { ids: LEDGER_OUT_OF_SCOPE_IDS.map((id) => `ledger/${id}`), group: 'ledger', dods: [] },
@@ -545,6 +550,7 @@ const EXACT_ENTRIES: ReadonlyArray<ExactEntry> = [
   { ids: CATALOG_CHECK_IDS, group: 'catalog', dods: [3] },
   { ids: ['journey/full'], group: 'journey', dods: [4] },
   { ids: PERF_DOD5_CHECK_IDS, group: 'perf', dods: [5] },
+  { ids: TEST_COUNT_IDS, group: 'ci', dods: [] },
   { ids: CI_CHECK_IDS, group: 'ci', dods: [6] },
   { ids: PERF_DOD7_CHECK_IDS, group: 'perf', dods: [7] },
   { ids: ['live/smoke'], group: 'live', dods: [8] },
@@ -634,6 +640,7 @@ const under = (...prefixes: ReadonlyArray<string>) => (id: string): boolean => p
  * performance results accept it as well.
  */
 const PUBLISHER_RULES: ReadonlyArray<PublisherRule> = [
+  ...REPOSITORIES.map((repo) => ({ matches: exactly([`ci/count/tests/${repo}`, `ci/count/files/${repo}`, ...(repo === 'mc-host-web' ? ['ci/count/e2e/mc-host-web'] : [])]), publishers: [{ repo: fullName(repo), workflow: 'ci' }] })),
   ...Object.entries(LEDGER_EXCEPTIONS).map(([id, repo]) => ({ matches: exactly([id]), publishers: [{ repo: fullName(repo), workflow: 'ci' }] })),
   { matches: under('ledger/'), publishers: [host('ci')] },
   { matches: exactly(['journey/full']), publishers: [host('release')] },
