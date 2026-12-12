@@ -250,6 +250,106 @@ export const LEDGER_OUT_OF_SCOPE_IDS: ReadonlyArray<string> = [
   'perf/fr-4.6',
 ]
 
+export const LEDGER_PACKAGES: Readonly<Record<string, ReadonlyArray<Repository>>> = {
+  'content/block-types': ['mc-kernel'],
+  'content/enchantments': ['mx-gameplay'],
+  'content/mob-types': ['mx-gameplay', 'mc-sim'],
+  'content/biomes': ['mc-worldgen', 'mc-kernel'],
+  'content/texture-atlas': ['mc-render'],
+  'survival/movement': ['mc-physics', 'mc-sim'],
+  'survival/mining': ['mx-gameplay'],
+  'survival/placement': ['mx-gameplay'],
+  'survival/drops': ['mx-gameplay'],
+  'survival/hunger': ['mc-sim', 'mx-gameplay'],
+  'survival/health-fall-regen': ['mx-gameplay', 'mc-sim'],
+  'survival/death-respawn': ['mx-gameplay'],
+  'survival/save-load': ['mc-save', 'mc-sim', 'mc-host-web'],
+  'survival/day-night': ['mc-sim', 'mx-gameplay', 'mc-render'],
+  'survival/xp': ['mx-gameplay', 'mc-sim'],
+  'crafting/grid-2x2': ['mc-sim', 'mx-ui'],
+  'crafting/grid-3x3': ['mc-sim'],
+  'crafting/furnace': ['mc-sim'],
+  'crafting/chest': ['mc-sim', 'mx-ui'],
+  'crafting/brewing': ['mx-gameplay', 'mc-sim'],
+  'crafting/anvil': ['mc-server'],
+  'crafting/enchanting-table': ['mc-sim'],
+  'combat/melee': ['mx-gameplay'],
+  'combat/bow': ['mx-gameplay'],
+  'combat/armor': ['mx-gameplay'],
+  'combat/shield': ['mx-gameplay'],
+  'combat/status-effects': ['mx-gameplay'],
+  'combat/hit-feedback': ['mc-render', 'mx-ui'],
+  'worldgen/terrain-biomes': ['mc-worldgen'],
+  'worldgen/caves-ores': ['mc-worldgen', 'mc-kernel'],
+  'worldgen/trees-farming': ['mx-gameplay', 'mc-worldgen'],
+  'worldgen/passive-animals': ['mx-gameplay'],
+  'worldgen/villages': ['mc-worldgen'],
+  'worldgen/structures': ['mc-worldgen'],
+  'worldgen/nether': ['mc-worldgen'],
+  'worldgen/end-dragon': ['mx-gameplay'],
+  'worldgen/weather': ['mx-gameplay'],
+  'worldgen/sleep': ['mx-gameplay'],
+  'survival/creative-flight': ['mc-physics', 'mc-sim'],
+  'redstone/basic-components': ['mx-redstone'],
+  'redstone/repeater': ['mx-redstone'],
+  'redstone/piston': ['mx-redstone'],
+  'redstone/observer': ['mx-redstone'],
+  'redstone/hopper': ['mx-redstone'],
+  'redstone/comparator': ['mx-redstone'],
+  'redstone/dispenser': ['mx-redstone'],
+  'multiplayer/seed-handshake': ['mc-server', 'mx-multiplayer'],
+  'multiplayer/entity-authority': ['mc-server', 'mx-multiplayer'],
+  'multiplayer/player-time-sync': ['mc-server', 'mx-multiplayer'],
+  'multiplayer/reconnect-binding': ['mc-server', 'mx-multiplayer'],
+  'ux/difficulty-selector': ['mc-sim', 'mx-ui', 'mx-gameplay'],
+  'ux/key-remapping': ['mc-host-web', 'mc-render'],
+  'ux/reduced-motion-ui-scale': ['mc-sim', 'mx-ui', 'mc-render'],
+  'ux/gamepad': ['mc-render', 'mc-host-web'],
+  'ux/onboarding': ['mx-ui', 'mc-host-web'],
+  'ux/graphics-presets-adaptive': ['mc-render', 'mx-ui'],
+  'ux/f3-overlay': ['mx-ui', 'mc-host-web'],
+  'ux/screenshot-key': ['mc-host-web'],
+  'ux/pause-settings-savequit': ['mx-ui', 'mc-host-web'],
+  'ux/colorblind': ['mx-ui', 'mc-render'],
+  'ux/captions': ['mc-audio', 'mx-ui'],
+  'ux/fov-celebration': ['mc-sim', 'mx-ui', 'mc-audio', 'mc-render'],
+  'gap/modding': ['mc-kernel', 'mc-compose'],
+  'gap/boats': ['mx-gameplay'],
+  'gap/minecarts': ['mx-gameplay'],
+  'gap/ocean-depth': ['mc-worldgen'],
+  'gap/audio-live': ['mc-audio'],
+  'performance/fps-rd5': ['mc-host-web'],
+  'performance/fps-rd8': ['mc-host-web'],
+  'performance/frustum-cull-ratio': ['mc-render'],
+  'performance/teleport-readiness': ['mc-host-web'],
+  'perf/fr-0.1': ['mc-render'],
+  'perf/fr-0.2': ['mc-render'],
+  'perf/fr-0.3': ['mc-host-web'],
+  'perf/fr-1.2': ['mc-render'],
+  'perf/fr-1.3': ['mc-physics', 'mc-sim'],
+  'perf/fr-1.4': ['mc-sim'],
+  'perf/fr-2.1': ['mc-worldgen'],
+  'perf/fr-2.3': ['mc-save'],
+  'perf/fr-2.4': ['mc-worldgen'],
+  'perf/fr-3.1': ['mc-meshing', 'mc-render'],
+  'perf/fr-3.2': ['mc-meshing'],
+  'perf/fr-3.3': ['mc-meshing'],
+  'perf/fr-3.4': ['mc-meshing'],
+  'perf/fr-3.5': ['mc-worldgen'],
+  'perf/fr-4.1': ['mc-meshing', 'mc-render'],
+  'perf/fr-4.3': ['mc-render'],
+  'perf/fr-4.4': ['mc-render'],
+}
+
+const LEDGER_EXCEPTIONS: Readonly<Record<string, Repository>> = {
+  'ledger/content/item-types': 'mc-kernel',
+  'ledger/content/recipes': 'mc-kernel',
+  'ledger/performance/test-suite-count': 'mc-compose',
+  'ledger/perf/fr-1.1': 'mc-compose',
+  'ledger/perf/fr-2.2': 'mc-worldgen',
+  'ledger/perf/fr-4.2': 'mc-worldgen',
+}
+
 const numbered = (count: number, build: (index: number) => string): ReadonlyArray<string> =>
   Array.from({ length: count }, (_unused, index) => build(index + 1))
 
@@ -524,7 +624,7 @@ const under = (...prefixes: ReadonlyArray<string>) => (id: string): boolean => p
 
 /**
  * The first matching rule decides, so a specific ID comes before its namespace.
- * An ID that no rule matches (the ledger, the content counts other than
+ * An ID that no rule matches (the content counts other than
  * `content/texture-tiles`, and any audio check the table does not name) has no
  * fixed publisher in 55 §3.1 and is accepted from any source in `SOURCES`.
  *
@@ -534,6 +634,8 @@ const under = (...prefixes: ReadonlyArray<string>) => (id: string): boolean => p
  * performance results accept it as well.
  */
 const PUBLISHER_RULES: ReadonlyArray<PublisherRule> = [
+  ...Object.entries(LEDGER_EXCEPTIONS).map(([id, repo]) => ({ matches: exactly([id]), publishers: [{ repo: fullName(repo), workflow: 'ci' }] })),
+  { matches: under('ledger/'), publishers: [host('ci')] },
   { matches: exactly(['journey/full']), publishers: [host('release')] },
   // D-11: the catalog is mc-host-web's nightly, the audit items are its CI, the texture tiles are mc-render's CI.
   { matches: under('catalog/'), publishers: [host('nightly')] },

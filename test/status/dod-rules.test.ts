@@ -337,6 +337,71 @@ describe('evaluateDods', () => {
   })
 
   describe('DoD-1', () => {
+    it('requires both the host ledger and every package CI for each ordinary row', () => {
+      const host = run([check('ledger/content/biomes')], { repo: 'nerima-games/mc-host-web', workflow: 'ci' })
+      const kernel = run([check('ci/mc-kernel/main')])
+      const worldgen = run([check('ci/mc-worldgen/main', { verdict: 'fail' })])
+      const result = resultOf(evaluateDods(input([host, kernel, worldgen])), 1)
+      expect(result.total).toBe(94)
+      expect(result.counts.fail).toBe(11)
+      expect(result.counts.missing).toBe(83)
+      expect(result.issues).toContainEqual({ code: 'check', id: 'ci/mc-worldgen/main', verdict: 'fail' })
+    })
+
+    it('rejects an unauthorized publisher and a stale host commit', () => {
+      const id = 'ledger/content/biomes'
+      const wrong = run([check(id)], { repo: 'nerima-games/mc-kernel', workflow: 'ci' })
+      const stale = run([check(id)], { repo: 'nerima-games/mc-host-web', workflow: 'ci', commit: OTHER_COMMIT })
+      const packages = [run([check('ci/mc-kernel/main'), check('ci/mc-worldgen/main')])]
+      const wrongResult = resultOf(evaluateDods(input([wrong, ...packages])), 1)
+      expect(wrongResult.issues).toContainEqual({ code: 'unauthorized-publisher', id, repo: wrong.repo, workflow: wrong.workflow })
+      expect(wrongResult.issues).toContainEqual({ code: 'absent', id })
+      const staleResult = resultOf(evaluateDods(input([stale, ...packages])), 1)
+      expect(staleResult.counts.stale).toBe(1)
+    })
+
+    it.each(['pass', 'fail', 'missing', 'unmeasurable'] as const)('uses the exception verdict %s', (verdict) => {
+      const id = 'ledger/performance/test-suite-count'
+      const result = resultOf(evaluateDods(input([run([check(id, { verdict })])])), 1)
+      expect(result.counts[verdict]).toBe(verdict === 'missing' ? 94 : 1)
+      expect(result.total).toBe(94)
+    })
+
+    it.each([
+      ['content/item-types', 'mc-kernel'],
+      ['content/recipes', 'mc-kernel'],
+      ['perf/fr-1.1', 'mc-compose'],
+      ['perf/fr-2.2', 'mc-worldgen'],
+      ['perf/fr-4.2', 'mc-worldgen'],
+      ['performance/test-suite-count', 'mc-compose'],
+    ])('accepts the exception %s only from %s CI without host or package CI', (row, repo) => {
+      const id = `ledger/${row}`
+      const accepted = run([check(id)], { repo: `nerima-games/${repo}`, workflow: 'ci' })
+      const rejected = run([check(id)], { repo: 'nerima-games/mc-host-web', workflow: 'ci' })
+      const good = resultOf(evaluateDods(input([accepted])), 1)
+      const bad = resultOf(evaluateDods(input([rejected])), 1)
+      expect(good.counts.pass).toBe(1)
+      expect(good.total).toBe(94)
+      expect(bad.counts.pass).toBe(0)
+      expect(bad.issues).toContainEqual({ code: 'absent', id })
+    })
+
+    it('marks an ordinary row stale when a package CI ran on an old commit', () => {
+      const host = run([check('ledger/crafting/anvil')])
+      const ci = run([check('ci/mc-server/main')])
+      const oldCi = currency({ ciHeads: { ...currency().ciHeads, 'nerima-games/mc-server': OTHER_COMMIT } })
+      const result = resultOf(evaluateDods(input([host, ci], { currency: oldCi })), 1)
+      expect(result.counts.stale).toBe(1)
+      expect(result.total).toBe(94)
+      expect(result.issues).toContainEqual({ code: 'check', id: 'ci/mc-server/main', verdict: 'stale' })
+    })
+
+    it('counts the unreported test-suite exception as missing', () => {
+      const result = resultOf(evaluateDods(input([])), 1)
+      expect(result.total).toBe(94)
+      expect(result.issues).toContainEqual({ code: 'absent', id: 'ledger/performance/test-suite-count' })
+    })
+
     it('does not count the rows that are out of scope', () => {
       const runs = [
         ...allPassingRuns(),

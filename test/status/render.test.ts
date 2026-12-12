@@ -47,6 +47,15 @@ describe('escapeHtml', () => {
 })
 
 describe('renderHtml', () => {
+  it('renders the DoD-1 heading and the calculated 94-row breakdown', () => {
+    const dods = DOD_IDS.map((dod) => dod === 1
+      ? { ...dodResult(1), counts: { pass: 3, fail: 1, missing: 88, unmeasurable: 1, stale: 1 }, total: 94 }
+      : dodResult(dod))
+    const html = renderHtml(report({ dods }))
+    expect(html).toContain('対象の台帳 94 行')
+    expect(html).toContain('合格 3 / 不合格 1 / 未取得 88 / 測れない 1 / 古い 1')
+  })
+
   it('draws all thirteen cards even when the report has nothing', () => {
     const html = renderHtml(report())
     expect(html.match(/data-dod="/g)).toHaveLength(13)

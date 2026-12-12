@@ -109,18 +109,18 @@ type Check = {
 
 | リポジトリ | ジョブ | 出す check |
 |---|---|---|
-| mc-host-web | ci（PR・main） | `ux/*`（速いもの）、`screen/*`、`audit/*`（status-4）。`live/*` は出さない |
+| mc-host-web | ci（PR・main） | 通常行の `ledger/*`、`ux/*`（速いもの）、`screen/*`、`audit/*`（status-4）。`live/*` は出さない |
 | mc-host-web | nightly | `ux/*`、`journey/*`（区間版）、`feature/*`、`perf/P*`、`perf/R1〜R4`、`audio/recording/*`、`catalog/*` |
 | mc-host-web | release | `journey/full`（DoD-4 の通し）、`perf/R5`・`R6`（2 時間）、全部の再実行 |
 | mc-host-web | deploy | `live/*`（煙テスト・P17） |
-| 各パッケージ | ci | `ledger/*`（自分の台帳行のテストの有無と結果）、`content/*`（mc-kernel の登録数） |
+| 各パッケージ | ci | I-41 の担当行の `ledger/*`、`content/*`（mc-kernel の登録数） |
 | mc-render | ci | 上に加えて `content/texture-tiles` |
 | mc-audio | ci | `audio/bgm/*`・`audio/event/*`・`audio/license/*` |
 | mx-gameplay | progression（手動の添付） | `progression/*`（1 万シードと 20 回のボット） |
 | mc-compose | ci・nightly | `compose/C01〜C09`、`ci/*`（全リポジトリの最新 CI と共通の適合 action の結果を API で読む。DoD-6） |
 | mc-server、mc-noise、mc-dev-meta | なし | `status/v1` のファイルは出さない。DoD-6 の `ci/*` だけが、集約の API 読み取りで載る（D-11） |
 
-結果の持ち主は `scripts/status/registry.ts` の `PUBLISHER_RULES` が強制する。`catalog/*` は mc-host-web の nightly、`audit/*` は mc-host-web の ci、`content/texture-tiles` は mc-render の ci だけが出せる。ほかの持ち主の結果は無視し、DoD のカードに「許可されていない出し手」として出す。持ち主を決めていない `ledger/*` と、`content/texture-tiles` 以外の `content/*` は、どの取得元からでも受け付ける。
+結果の持ち主は `scripts/status/registry.ts` の `PUBLISHER_RULES` が強制する。通常行の `ledger/*` は mc-host-web の ci、I-41 の 6 行は担当リポジトリの ci が出す。`performance/test-suite-count` の担当は mc-compose で、収集処理は L2-CI で実装する。`catalog/*` は mc-host-web の nightly、`audit/*` は mc-host-web の ci、`content/texture-tiles` は mc-render の ci だけが出せる。許可されていない出し手の結果は無視し、DoD のカードに表示する。`content/texture-tiles` 以外の `content/*` は、どの取得元からでも受け付ける。
 
 ### 3.2 結果を出す共通の action（`status-publish`）
 
@@ -195,7 +195,7 @@ action が埋める値は、`repo`（`GITHUB_REPOSITORY`）、`runId`、`runUrl`
 
 | DoD | 合格の条件（check から計算） | 主な check |
 |---|---|---|
-| DoD-1 | 範囲内の `ledger/*` がすべて `pass`（実装済み・パッケージのテストと host の E2E がある）。ただし、`content/item-types`、`content/recipes`、`perf/fr-1.1`、`perf/fr-2.2`、`perf/fr-4.2`、`performance/test-suite-count` の 6 行はパッケージのテストと状況サイトで代える（I-41） | `ledger/*` |
+| DoD-1 | 対象 94 行を 1 行ずつ数える。通常行は host の `ledger/*` と対応する全 package の `ci/<repo>/main` が現在の `pass` のとき合格。I-41 の 6 行は担当の `ledger/*` が現在の `pass` のとき合格。欠損や古い結果は合格に数えない | `ledger/*`、`ci/*` |
 | DoD-2 | `content/*`（登録数と ID の照合）がすべて `pass` | `content/*` |
 | DoD-3 | `catalog/S01〜S17` に `missing` 0、重大・中の不合格 0 | `catalog/*` |
 | DoD-4 | `journey/full` が `pass`、その run の `stateChangingQaCommands` = 0、動画がある | `journey/full` |
@@ -223,7 +223,7 @@ action が埋める値は、`repo`（`GITHUB_REPOSITORY`）、`runId`、`runUrl`
 |---|---|---|
 | 結論の帯 | DoD の合格数。全部合格なら緑、1 つでも不合格なら赤、それ以外は橙 | 「リリース条件 13 のうち {n} を満たしています」／全部なら「リリース条件をすべて満たしています（v{version}）」 |
 | 帯の 2 行目 | 不合格と古いの数 | 「不合格 {f} · 古い {s} · 未実装 {m}」 |
-| DoD の格子（13 枚） | 各カード: 判定の記号・DoD 番号・短い名前・代表の値・「詳しく →」（該当ページ） | 名前: DoD-1「台帳 98 行」、DoD-2「登録数と ID」、DoD-3「検証カタログ」、DoD-4「エンドまで通しで遊ぶ」、DoD-5「性能」、DoD-6「全リポジトリの CI」、DoD-7「2 時間」、DoD-8「公開 URL で遊べる」、DoD-9「受け入れ」、DoD-10「音」、DoD-11「UX 12 シナリオ」、DoD-12「進行の目標」、DoD-13「見た目と手触り」 |
+| DoD の格子（13 枚） | 各カード: 判定の記号・DoD 番号・短い名前・代表の値・「詳しく →」（該当ページ） | 名前: DoD-1「対象の台帳 94 行」、DoD-2「登録数と ID」、DoD-3「検証カタログ」、DoD-4「エンドまで通しで遊ぶ」、DoD-5「性能」、DoD-6「全リポジトリの CI」、DoD-7「2 時間」、DoD-8「公開 URL で遊べる」、DoD-9「受け入れ」、DoD-10「音」、DoD-11「UX 12 シナリオ」、DoD-12「進行の目標」、DoD-13「見た目と手触り」 |
 | 最近変わったこと | 前回の集約と比べて判定が変わった check（最大 20 件。新しく不合格を先に） | 「不合格になった: {title}」「合格になった: {title}」「古くなった: {title}」「不合格のまま: {title}」（左に判定の記号、右に所有パッケージ） |
 | リポジトリの CI | 各リポジトリの main の最新 run（判定・時刻・リンク）、共通 action の結果 | 列: 「リポジトリ / 最新の main / 共通の検査 / 時刻」 |
 | 公開 | 公開中の版、煙テスト、S01 までの時間（光回線相当・モバイル相当） | 「公開中 v{version} · 煙テスト {verdict} · タイトルまで {a} 秒 / {b} 秒」 |

@@ -25,6 +25,7 @@
 import {
   DOD_IDS,
   DOD_REQUIREMENTS,
+  LEDGER_PACKAGES,
   ORGANIZATION,
   classifyCheck,
   isPublishedBy,
@@ -246,21 +247,36 @@ const evaluateChecks = (dod: DodId, sifted: Sifted, currency: Currency): DodResu
   const counts = emptyCounts()
   const issues: DodIssue[] = []
 
-  for (const entry of contributing) {
+  const record = (id: string): DodVerdict => {
+    const entry = latest.get(id)
+    if (entry === undefined) {
+      issues.push({ code: 'absent', id })
+      return 'missing'
+    }
     const verdict = displayedVerdict(entry, currency)
-    counts[verdict] += 1
     if (verdict !== 'pass') {
       issues.push(
         entry.check.reason === undefined
-          ? { code: 'check', id: entry.check.id, verdict }
-          : { code: 'check', id: entry.check.id, verdict, reason: entry.check.reason },
+          ? { code: 'check', id, verdict }
+          : { code: 'check', id, verdict, reason: entry.check.reason },
       )
     }
+    return verdict
   }
-  for (const id of requirement.requiredIds) {
-    if (!latest.has(id)) {
-      counts.missing += 1
-      issues.push({ code: 'absent', id })
+
+  if (dod === 1) {
+    for (const id of requirement.requiredIds) {
+      const verdicts = [record(id)]
+      for (const repo of LEDGER_PACKAGES[id.slice('ledger/'.length)] ?? []) {
+        verdicts.push(record(`ci/${repo}/main`))
+      }
+      const verdict = verdicts.reduce((a, b) => SEVERITY[a] >= SEVERITY[b] ? a : b)
+      counts[verdict] += 1
+    }
+  } else {
+    for (const entry of contributing) counts[record(entry.check.id)] += 1
+    for (const id of requirement.requiredIds) {
+      if (!latest.has(id)) counts[record(id)] += 1
     }
   }
   for (const item of requirement.coverage) {
