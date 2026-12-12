@@ -20,7 +20,7 @@ import {
   type DodVerdict,
   type ReleaseAcceptance,
 } from '../../scripts/status/dod-rules'
-import { DOD_IDS, DOD_REQUIREMENTS, SCREEN_STATES, classifyCheck, type DodId } from '../../scripts/status/registry'
+import { AUDIT_CHECK_IDS, DOD_IDS, DOD_REQUIREMENTS, SCREEN_STATES, classifyCheck, type DodId } from '../../scripts/status/registry'
 import type { Check, StatusRun } from '../../scripts/status/schema'
 import {
   COMMIT,
@@ -451,12 +451,14 @@ describe('evaluateDods', () => {
       expect(result.counts.missing).toBeGreaterThan(Object.keys(SCREEN_STATES).length)
     })
 
-    it('requires the audit coverage separately', () => {
-      const result = resultOf(evaluateDods(input(withCheck('audit/sample-0', undefined))), 13)
-
-      expect(result.verdict).toBe('missing')
-      expect(result.counts.missing).toBe(1)
-      expect(result.issues).toContainEqual({ code: 'coverage', prefix: 'audit/', found: 0, min: 1 })
+    it('requires all 41 audit checks individually', () => {
+      expect(AUDIT_CHECK_IDS).toHaveLength(41)
+      for (const id of AUDIT_CHECK_IDS) {
+        const result = resultOf(evaluateDods(input(withCheck(id, undefined))), 13)
+        expect(result.verdict, id).toBe('missing')
+        expect(result.counts.missing, id).toBe(1)
+        expect(result.issues, id).toContainEqual({ code: 'absent', id })
+      }
     })
 
     it('accepts an extra state of one screen and still requires the listed ones', () => {

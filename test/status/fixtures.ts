@@ -90,7 +90,7 @@ export const run = (checks: ReadonlyArray<Check>, overrides: Partial<StatusRun> 
 
 /**
  * Check IDs that satisfy `dod`'s presence rules: every required ID plus enough
- * members for each coverage requirement (at least one audit item).
+ * members for each coverage requirement.
  */
 export const idsSatisfying = (dod: DodId): ReadonlyArray<string> => {
   const requirement = DOD_REQUIREMENTS[dod]

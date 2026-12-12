@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from '@effect/vitest'
 import {
+  AUDIT_CHECK_IDS,
   CATALOG_CHECK_IDS,
   DOD_IDS,
   DOD_REQUIREMENTS,
@@ -24,8 +25,9 @@ import {
   isRunFromSource,
   type DodId,
 } from '../../scripts/status/registry'
+import { evaluateDods } from '../../scripts/status/dod-rules'
 import { CHECK_GROUPS } from '../../scripts/status/schema'
-import { check } from './fixtures'
+import { check, currency, run } from './fixtures'
 
 const COMPLETION_CRITERIA = new URL('../../docs/execution/completion-criteria.md', import.meta.url)
 
@@ -103,12 +105,29 @@ describe('DOD_REQUIREMENTS', () => {
       10: 8,
       11: 12,
       12: 10,
-      13: SCREEN_CHECK_IDS.length,
+      13: 409,
     }
 
     for (const dod of DOD_IDS) expect(DOD_REQUIREMENTS[dod].requiredIds, `DoD-${dod}`).toHaveLength(counts[dod])
     expect(CATALOG_CHECK_IDS).toContain('catalog/S02c')
     expect(CATALOG_CHECK_IDS).toContain('catalog/S17')
+  })
+})
+
+describe('DoD-13 audit requirements', () => {
+  it('counts every audit item separately when results are absent or partially reported', () => {
+    expect(AUDIT_CHECK_IDS).toHaveLength(41)
+    expect(new Set(AUDIT_CHECK_IDS).size).toBe(41)
+    expect(SCREEN_CHECK_IDS).toHaveLength(368)
+
+    const empty = evaluateDods({ runs: [], currency: currency() }).find((result) => result.dod === 13)
+    expect(empty?.counts.missing).toBe(409)
+    for (const id of AUDIT_CHECK_IDS) {
+      expect(empty?.issues).toContainEqual({ code: 'absent', id })
+      const partial = evaluateDods({ runs: [run([check(id)])], currency: currency() }).find((result) => result.dod === 13)
+      expect(partial?.counts.missing, id).toBe(408)
+      expect(partial?.issues, id).not.toContainEqual({ code: 'absent', id })
+    }
   })
 })
 
