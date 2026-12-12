@@ -116,7 +116,7 @@ type Check = {
 | 各パッケージ | ci | `ledger/*`（自分の台帳行のテストの有無と結果）、`content/*`（mc-kernel の登録数） |
 | mc-render | ci | 上に加えて `content/texture-tiles` |
 | mc-audio | ci | `audio/bgm/*`・`audio/event/*`・`audio/license/*` |
-| mc-sim | nightly | `progression/*`（1 万シード）、20 回のボット |
+| mx-gameplay | progression（手動の添付） | `progression/*`（1 万シードと 20 回のボット） |
 | mc-compose | ci・nightly | `compose/C01〜C09`、`ci/*`（全リポジトリの最新 CI と共通の適合 action の結果を API で読む。DoD-6） |
 | mc-server、mc-noise、mc-dev-meta | なし | `status/v1` のファイルは出さない。DoD-6 の `ci/*` だけが、集約の API 読み取りで載る（D-11） |
 
@@ -159,7 +159,7 @@ concurrency:
 
 action が埋める値は、`repo`（`GITHUB_REPOSITORY`）、`runId`、`runUrl`、`commit`（`GITHUB_SHA`）、`finishedAt`（step の実行時刻）。`checks` の中身は呼び出し側の責任で、action は配列であることしか確かめない。スキーマの検証は集約が行い、合わないファイルは「読めなかった結果」欄に出る。
 
-**結果のファイル名の規則**: `{workflow}.json`、取得元は `https://github.com/nerima-games/{repo}/releases/download/status-v1/{workflow}.json`。registry の `SOURCES` がこの URL を持ち、`registry.test.ts` が規則との一致を確かめる。mc-host-web の T0 の手作業の添付だけは例外で、prerelease `status-t0` の `status-v1.json`（計画 §9.3）。
+**結果のファイル名の規則**: `{workflow}.json`、取得元は `https://github.com/nerima-games/{repo}/releases/download/status-v1/{workflow}.json`。registry の `SOURCES` がこの URL を持ち、`registry.test.ts` が規則との一致を確かめる。手作業の添付は例外で、mc-host-web の T0 は prerelease `status-t0` の `status-v1.json`（計画 §9.3）、mx-gameplay の progression は prerelease `status-progression` の `status-v1.json` とする。
 
 結果が古くならないよう、結果を出すジョブには main の push に加えて毎日の `schedule` を付ける。main が動かないリポジトリでも、`commit` が main と一致したまま測った時刻が更新される（§4.2 の 48 時間）。
 

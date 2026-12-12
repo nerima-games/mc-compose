@@ -191,7 +191,7 @@ describe('SOURCES', () => {
 
   it('serves every source as an asset of its repository rolling prerelease, named after the workflow (D-09)', () => {
     for (const source of SOURCES) {
-      if (source.workflow === 't0') continue
+      if (source.workflow === 't0' || source.workflow === 'progression') continue
       expect(source.location, `${source.repo}#${source.workflow}`).toEqual({
         kind: 'release',
         url: `https://github.com/${source.repo}/releases/download/${RELEASE_STATUS_TAG}/${source.workflow}.json`,
@@ -280,7 +280,7 @@ describe('publishersOf', () => {
   it('fixes the publisher of the checks that feed a DoD whose spec table names one', () => {
     expect(publishersOf('live/smoke')).toEqual([host('deploy')])
     expect(publishersOf('audio/bgm/night')).toEqual([{ repo: `${ORGANIZATION}/mc-audio`, workflow: 'ci' }])
-    expect(publishersOf('progression/first-iron')).toEqual([{ repo: `${ORGANIZATION}/mc-sim`, workflow: 'nightly' }])
+    expect(publishersOf('progression/first-iron')).toEqual([{ repo: `${ORGANIZATION}/mx-gameplay`, workflow: 'progression' }])
     expect(publishersOf('ci/mc-kernel/main')?.every((publisher) => publisher.repo === `${ORGANIZATION}/mc-compose`)).toBe(true)
     expect(publishersOf('perf/R1')).toContainEqual(host('t0'))
   })

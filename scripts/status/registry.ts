@@ -92,8 +92,8 @@ const statusSource = (repository: string, workflow: string): StatusSource =>
  *
  * Every repository attaches `<workflow>.json` to its rolling prerelease
  * `status-v1` (D-09). mc-host-web's T0 measurements are attached by hand to
- * its rolling prerelease `status-t0` (plan §9.3), so that source is the one
- * asset that is not under `status-v1`.
+ * its rolling prerelease `status-t0` (plan §9.3); mx-gameplay's manual
+ * progression results are attached to `status-progression`.
  */
 export const SOURCES: ReadonlyArray<StatusSource> = [
   statusSource('mc-compose', 'ci'),
@@ -104,6 +104,7 @@ export const SOURCES: ReadonlyArray<StatusSource> = [
   statusSource('mc-host-web', 'deploy'),
   releaseSource('mc-host-web', 't0', 'status-t0', 'status-v1.json'),
   statusSource('mx-gameplay', 'ci'),
+  releaseSource('mx-gameplay', 'progression', 'status-progression', 'status-v1.json'),
   statusSource('mx-multiplayer', 'ci'),
   statusSource('mx-redstone', 'ci'),
   statusSource('mx-ui', 'ci'),
@@ -499,7 +500,7 @@ const PUBLISHER_RULES: ReadonlyArray<PublisherRule> = [
   { matches: under('live/'), publishers: [host('deploy')] },
   { matches: under('audio/recording/'), publishers: [host('nightly'), host('release')] },
   { matches: under('audio/bgm/', 'audio/event/', 'audio/license/'), publishers: [{ repo: fullName('mc-audio'), workflow: 'ci' }] },
-  { matches: under('progression/'), publishers: [{ repo: fullName('mc-sim'), workflow: 'nightly' }] },
+  { matches: under('progression/'), publishers: [{ repo: fullName('mx-gameplay'), workflow: 'progression' }] },
   // `status-site` is the aggregator itself: it synthesizes `ci/*` and `compose/*`
   // from the GitHub API, so it is the one publisher with no file in `SOURCES`.
   { matches: under('ci/', 'compose/'), publishers: [{ repo: fullName('mc-compose'), workflow: 'ci' }, { repo: fullName('mc-compose'), workflow: 'nightly' }, { repo: fullName('mc-compose'), workflow: 'status-site' }] },
