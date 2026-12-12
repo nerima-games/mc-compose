@@ -37,7 +37,7 @@ const VERDICT_DISPLAY: Readonly<Record<DodVerdict, VerdictDisplay>> = {
 
 /** docs/ux/55 §5.1: the short name of each DoD, in order. */
 const DOD_NAMES: Readonly<Record<DodId, string>> = {
-  1: '台帳 98 行',
+  1: '対象の台帳 94 行',
   2: '登録数と ID',
   3: '検証カタログ',
   4: 'エンドまで通しで遊ぶ',

@@ -11,6 +11,7 @@ import {
   DOD_REQUIREMENTS,
   LEDGER_IDS,
   LEDGER_OUT_OF_SCOPE_IDS,
+  LEDGER_PACKAGES,
   ORGANIZATION,
   REPOSITORIES,
   SCREEN_CHECK_IDS,
@@ -45,6 +46,30 @@ describe('LEDGER_IDS', () => {
   it('has no duplicates and names only IDs that exist', () => {
     expect(new Set(LEDGER_IDS).size).toBe(LEDGER_IDS.length)
     for (const id of LEDGER_OUT_OF_SCOPE_IDS) expect(LEDGER_IDS).toContain(id)
+  })
+})
+
+describe('DoD-1 publishers and packages', () => {
+  it('covers all 88 ordinary rows and assigns all six exceptions to their CI', () => {
+    const exceptions: Record<string, string> = {
+      'content/item-types': 'mc-kernel',
+      'content/recipes': 'mc-kernel',
+      'perf/fr-1.1': 'mc-compose',
+      'perf/fr-2.2': 'mc-worldgen',
+      'perf/fr-4.2': 'mc-worldgen',
+      'performance/test-suite-count': 'mc-compose',
+    }
+    const ordinary = LEDGER_IDS.filter((id) => !LEDGER_OUT_OF_SCOPE_IDS.includes(id) && !(id in exceptions))
+    expect(ordinary).toHaveLength(88)
+    expect(Object.keys(LEDGER_PACKAGES).sort()).toEqual([...ordinary].sort())
+    for (const id of ordinary) {
+      expect(LEDGER_PACKAGES[id]?.length, id).toBeGreaterThan(0)
+      expect(publishersOf(`ledger/${id}`)).toEqual([{ repo: `${ORGANIZATION}/mc-host-web`, workflow: 'ci' }])
+    }
+    for (const [id, repo] of Object.entries(exceptions)) {
+      expect(publishersOf(`ledger/${id}`)).toEqual([{ repo: `${ORGANIZATION}/${repo}`, workflow: 'ci' }])
+      expect(isPublishedBy(`ledger/${id}`, { repo: `${ORGANIZATION}/mc-host-web`, workflow: 'ci' })).toBe(false)
+    }
   })
 })
 
@@ -356,7 +381,7 @@ describe('publishersOf', () => {
   })
 
   it('leaves the publisher open where 55 §3.1 names none', () => {
-    for (const id of ['ledger/perf/fr-2.2', 'content/blocks', 'audio/oscillator/main-path']) {
+    for (const id of ['content/blocks', 'audio/oscillator/main-path']) {
       expect(publishersOf(id), id).toBeUndefined()
       expect(isPublishedBy(id, { repo: `${ORGANIZATION}/mc-kernel`, workflow: 'ci' }), id).toBe(true)
     }
