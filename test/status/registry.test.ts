@@ -116,8 +116,50 @@ describe('DOD_REQUIREMENTS', () => {
 
 describe('DoD-13 audit requirements', () => {
   it('counts every audit item separately when results are absent or partially reported', () => {
-    expect(AUDIT_CHECK_IDS).toHaveLength(41)
-    expect(new Set(AUDIT_CHECK_IDS).size).toBe(41)
+    const expected = [
+      'audit/RN1/layered-materials',
+      'audit/RN2/animated-textures',
+      'audit/RN3/entity-animation',
+      'audit/RN3/entity-lighting',
+      'audit/RN4/sky',
+      'audit/RN4/block-outline',
+      'audit/RN4/first-person-hand',
+      'audit/RN4/break-cracks',
+      'audit/RN4/damage-feedback',
+      'audit/RN5/texture-filtering',
+      'audit/RN7/item-entities',
+      'audit/RN7/slot-icons',
+      'audit/RN8/particles',
+      'audit/RN8/post-processing',
+      'audit/RN8/weather',
+      'audit/RN9/entity-models',
+      'audit/UI1/display-names',
+      'audit/UI1/creative-catalog',
+      'audit/UI1/recipe-book',
+      'audit/UI2/hud-icons',
+      'audit/UI2/death-screen',
+      'audit/UI2/time-and-hit',
+      'audit/UI3/world-creation',
+      'audit/UI3/title-screen',
+      'audit/UI3/key-labels',
+      'audit/UI3/chat-singleplayer',
+      'audit/UI3/loading-screen',
+      'audit/UI4/localization',
+      'audit/UI4/keyboard-navigation',
+      'audit/UI4/accessibility-settings',
+      'audit/HW2/ui-mounted',
+      'audit/HW2/gamepad',
+      'audit/HW2/debug-and-screenshot',
+      'audit/HW3/click-to-start',
+      'audit/HW3/basic-controls',
+      'audit/HW3/touch-controls',
+      'audit/HW5/no-debug-chrome',
+      'audit/HW5/branding',
+      'audit/HW5/title-background',
+      'audit/K1/block-models',
+      'audit/W0-ART/terrain-atlas',
+    ]
+    expect([...AUDIT_CHECK_IDS].sort()).toEqual(expected.sort())
     expect(SCREEN_CHECK_IDS).toHaveLength(368)
 
     const empty = evaluateDods({ runs: [], currency: currency() }).find((result) => result.dod === 13)
