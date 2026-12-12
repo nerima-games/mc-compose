@@ -337,6 +337,37 @@ describe('evaluateDods', () => {
   })
 
   describe('DoD-1', () => {
+    it('reports each missing or failed package CI issue once', () => {
+      const empty = resultOf(evaluateDods(input([])), 1)
+      const missing = empty.issues.filter((issue) => issue.code === 'absent' && issue.id === 'ci/mc-worldgen/main')
+      expect(missing).toHaveLength(1)
+      expect(empty.issues).toHaveLength(109)
+
+      const failed = resultOf(evaluateDods(input([run([check('ci/mc-worldgen/main', { verdict: 'fail' })])])), 1)
+      const failures = failed.issues.filter((issue) => issue.code === 'check' && issue.id === 'ci/mc-worldgen/main')
+      expect(failures).toHaveLength(1)
+      expect(failed.counts.fail).toBe(11)
+      expect(failed.total).toBe(94)
+    })
+
+    it('marks only the row depending on a missing package CI as missing', () => {
+      const runs = withCheck('ci/mc-compose/main', undefined)
+      const result = resultOf(evaluateDods(input(runs)), 1)
+      expect(result.counts).toEqual({ pass: 93, fail: 0, missing: 1, unmeasurable: 0, stale: 0 })
+      expect(result.issues).toEqual([{ code: 'absent', id: 'ci/mc-compose/main' }])
+      expect(runs.flatMap((item) => item.checks).find((item) => item.id === 'ledger/gap/modding')?.verdict).toBe('pass')
+    })
+
+    it('requires both package CIs when only one is missing', () => {
+      const runs = withCheck('ci/mc-kernel/main', undefined)
+      const checks = runs.flatMap((item) => item.checks)
+      expect(checks.find((item) => item.id === 'ledger/content/biomes')?.verdict).toBe('pass')
+      expect(checks.find((item) => item.id === 'ci/mc-worldgen/main')?.verdict).toBe('pass')
+      const result = resultOf(evaluateDods(input(runs)), 1)
+      expect(result.counts).toEqual({ pass: 90, fail: 0, missing: 4, unmeasurable: 0, stale: 0 })
+      expect(result.issues).toEqual([{ code: 'absent', id: 'ci/mc-kernel/main' }])
+    })
+
     it('requires both the host ledger and every package CI for each ordinary row', () => {
       const host = run([check('ledger/content/biomes')], { repo: 'nerima-games/mc-host-web', workflow: 'ci' })
       const kernel = run([check('ci/mc-kernel/main')])

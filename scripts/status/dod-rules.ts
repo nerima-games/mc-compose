@@ -247,10 +247,14 @@ const evaluateChecks = (dod: DodId, sifted: Sifted, currency: Currency): DodResu
   const counts = emptyCounts()
   const issues: DodIssue[] = []
 
+  const recorded = new Map<string, DodVerdict>()
   const record = (id: string): DodVerdict => {
+    const previous = recorded.get(id)
+    if (previous !== undefined) return previous
     const entry = latest.get(id)
     if (entry === undefined) {
       issues.push({ code: 'absent', id })
+      recorded.set(id, 'missing')
       return 'missing'
     }
     const verdict = displayedVerdict(entry, currency)
@@ -261,6 +265,7 @@ const evaluateChecks = (dod: DodId, sifted: Sifted, currency: Currency): DodResu
           : { code: 'check', id, verdict, reason: entry.check.reason },
       )
     }
+    recorded.set(id, verdict)
     return verdict
   }
 
