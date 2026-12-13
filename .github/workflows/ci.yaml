@@ -74,6 +74,9 @@ jobs:
         if: always()
         run: nix develop --command pnpm test:coverage --reporter=default --reporter=json --outputFile.json=test-results/status-vitest.json
 
+      - name: Audit dependencies
+        run: nix develop --command pnpm audit
+
       - name: Write status checks
         if: always() && github.ref == 'refs/heads/main'
         run: nix develop --command pnpm exec tsx scripts/status/suite-count-cli.ts
@@ -86,9 +89,6 @@ jobs:
           path: status-checks.json
           if-no-files-found: error
           retention-days: 1
-
-      - name: Audit dependencies
-        run: nix develop --command pnpm audit
 
       - name: Upload coverage report
         if: always()

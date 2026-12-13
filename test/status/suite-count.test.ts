@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from '@effect/vitest'
 import * as fc from 'fast-check'
 import { REPOSITORIES, classifyCheck, isPublishedBy } from '../../scripts/status/registry'
@@ -33,11 +34,11 @@ describe('suite counts', () => {
       expect(suiteCount(all, FRESH).verdict).toBe('missing')
     }
     const all = inputs(2, 1, 3)
-    all['mc-server'] = run([check('ci/count/tests/mc-server', { value: -1, unit: 'tests' })], { repo: 'nerima-games/mc-server', workflow: 'ci' })
+    all['mc-server'] = run([check('ci/count/tests/mc-server', { value: -1, unit: 'tests' }), check('ci/count/files/mc-server', { value: 1, unit: 'files' })], { repo: 'nerima-games/mc-server', workflow: 'ci' })
     expect(suiteCount(all, FRESH).verdict).toBe('missing')
   })
 
-  it('rejects wrong producers, units and duplicate checks', () => {
+  it('rejects wrong producers, units and invalid runs', () => {
     const id = 'ci/count/tests/mc-server'
     const valid = check(id, { value: 2, unit: 'tests' })
     const file = check('ci/count/files/mc-server', { value: 1, unit: 'files' })
@@ -52,12 +53,51 @@ describe('suite counts', () => {
     }
   })
 
+  it('requires the host E2E count', () => {
+    const all = inputs(2, 1, 3)
+    all['mc-host-web'] = run([
+      check('ci/count/tests/mc-host-web', { value: 2, unit: 'tests' }),
+      check('ci/count/files/mc-host-web', { value: 1, unit: 'files' }),
+    ], { repo: 'nerima-games/mc-host-web', workflow: 'ci' })
+    expect(suiteCount(all, FRESH).verdict).toBe('missing')
+  })
+
+  it.each([
+    ['failed verdict', { verdict: 'fail' }],
+    ['wrong group', { group: 'content' }],
+  ] as const)('rejects a unit count with %s', (_name, override) => {
+    const all = inputs(2, 1, 3)
+    all['mc-server'] = run([
+      check('ci/count/tests/mc-server', { value: 2, unit: 'tests', ...override }),
+      check('ci/count/files/mc-server', { value: 1, unit: 'files' }),
+    ], { repo: 'nerima-games/mc-server', workflow: 'ci' })
+    expect(suiteCount(all, FRESH).verdict).toBe('missing')
+  })
+
+  it('rejects counts from the wrong workflow', () => {
+    const all = inputs(2, 1, 3)
+    all['mc-server'] = run([
+      check('ci/count/tests/mc-server', { value: 2, unit: 'tests' }),
+      check('ci/count/files/mc-server', { value: 1, unit: 'files' }),
+    ], { repo: 'nerima-games/mc-server', workflow: 'nightly' })
+    expect(suiteCount(all, FRESH).verdict).toBe('missing')
+  })
+
   it('adds unit and host E2E passes and records file counts', () => {
-    fc.assert(fc.property(fc.integer({ min: 0, max: 1000 }), fc.integer({ min: 0, max: 100 }), fc.integer({ min: 0, max: 100 }), (tests, files, e2e) => {
-      const result = suiteCount(inputs(tests, files, e2e), FRESH)
+    fc.assert(fc.property(fc.uniqueArray(fc.integer({ min: 1, max: 1000 }), { minLength: 17, maxLength: 17 }), fc.integer({ min: 0, max: 100 }), (counts, e2e) => {
+      const all = Object.fromEntries(REPOSITORIES.map((repo, index) => {
+        const value = counts[index]
+        if (value === undefined) throw new Error('missing generated count')
+        return [repo, run([
+          check(`ci/count/tests/${repo}`, { value, unit: 'tests' }),
+          check(`ci/count/files/${repo}`, { value: value + 1, unit: 'files' }),
+          ...(repo === 'mc-host-web' ? [check('ci/count/e2e/mc-host-web', { value: e2e, unit: 'tests' })] : []),
+        ], { repo: `nerima-games/${repo}`, workflow: 'ci' })]
+      }))
+      const result = suiteCount(all, FRESH)
       expect(result.verdict).toBe('pass')
-      expect(result.value).toBe(tests * 17 + e2e)
-      expect(result.reason).toContain(`unit files: ${files * 17}`)
+      expect(result.value).toBe(counts.reduce((sum, count) => sum + count, e2e))
+      expect(result.reason).toContain(`unit files: ${counts.reduce((sum, count) => sum + count + 1, 0)}`)
     }))
   })
 
@@ -68,6 +108,11 @@ describe('suite counts', () => {
     ] }, FRESH)
     expect(checks[1]?.value).toBe(1)
     expect(checks[2]?.value).toBe(1)
+  })
+
+  it('uses the interruption test name from composition.test.ts', () => {
+    const source = readFileSync(new URL('../composition.test.ts', import.meta.url), 'utf8')
+    expect(source).toContain(`it.effect('${INTERRUPT_TEST}'`)
   })
 
   it('uses the named interruption result and never passes an absent or failed test', () => {

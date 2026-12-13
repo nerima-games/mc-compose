@@ -15,7 +15,9 @@ await Promise.all(REPOSITORIES.filter((repo) => repo !== 'mc-compose').map(async
   try {
     const { stdout } = await curl('curl', ['--fail', '--silent', '--show-error', '--location', '--max-time', '20', url], { maxBuffer: 2_000_000 })
     inputs[repo] = JSON.parse(stdout)
-  } catch {
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error)
+    console.error(`Could not read ${repo}: ${message.replaceAll(/\s+/g, ' ')}`)
     inputs[repo] = undefined
   }
 }))

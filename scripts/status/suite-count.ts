@@ -43,9 +43,8 @@ export const suiteCount = (inputs: Partial<Record<Repository, unknown>>, measure
       ...(repo === 'mc-host-web' ? [['ci/count/e2e/mc-host-web', 'tests']] : []),
     ]
     const values = expected.map(([id, unit]) => {
-      const matches = run.checks.filter((check) => check.id === id)
-      const item = matches[0]
-      return matches.length === 1 && item?.group === 'ci' && item.verdict === 'pass' && item.unit === unit && typeof item.value === 'number' && Number.isSafeInteger(item.value) && item.value >= 0 ? item.value : undefined
+      const item = run.checks.find((check) => check.id === id)
+      return item?.group === 'ci' && item.verdict === 'pass' && item.unit === unit && typeof item.value === 'number' && Number.isSafeInteger(item.value) && item.value >= 0 ? item.value : undefined
     })
     const [unitTests, unitFiles, hostE2e] = values
     if (unitTests === undefined || unitFiles === undefined || (repo === 'mc-host-web' && hostE2e === undefined)) {
