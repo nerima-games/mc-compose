@@ -3,7 +3,7 @@
 import { describe, expect, it } from '@effect/vitest'
 import { makeUiFrameState, uiStages } from '@nerima-games/mx-ui'
 import * as fc from 'fast-check'
-import { Context, Effect, Layer, Ref, Schema } from 'effect'
+import { Context, Deferred, Effect, Fiber, Layer, Ref, Schema } from 'effect'
 import {
   collectStages,
   composeGame,
@@ -129,6 +129,26 @@ describe('composeGame', () => {
 
       yield* game.runFrameWith(FRAME_SERVICES)(dt(0.016))
       expect(yield* Ref.get(log)).toStrictEqual(['input:sample', 'sim:tick', 'ui:hud'])
+    }),
+  )
+
+  it.effect('stops later stages when a stage is interrupted', () =>
+    Effect.gen(function* () {
+      const log = yield* Ref.make<ReadonlyArray<string>>([])
+      const entered = yield* Deferred.make<void>()
+      const game = composed([moduleOf('m', [
+        recording(log, 'before'),
+        { id: id('middle'), after: [id('before')], run: () => Effect.gen(function* () {
+          yield* Ref.update(log, (previous) => [...previous, 'middle'])
+          yield* Deferred.succeed(entered, undefined)
+          return yield* Effect.never
+        }) },
+        recording(log, 'after', [id('middle')]),
+      ])])
+      const fiber = yield* Effect.forkChild(game.runFrameWith(FRAME_SERVICES)(dt(0.016)))
+      yield* Deferred.await(entered)
+      yield* Fiber.interrupt(fiber)
+      expect(yield* Ref.get(log)).toStrictEqual(['before', 'middle'])
     }),
   )
 
