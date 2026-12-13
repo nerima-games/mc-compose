@@ -37,7 +37,7 @@ DoD-9 の受け入れの判断は、2026-11-22 に利用者がオーケストレ
 | **V02** | 導線 | `/mc-compose/journeys/` | UX#1〜12、主導線 J1〜J16、40 の 54 行と追加分。段階ごとの値・目標・動画・画像 |
 | **V03** | 画面 | `/mc-compose/screens/` | S01〜S34 の全状態 × ja/en × 1280×720 / 844×390 の撮影。基準との差分、a11y、文字のあふれ、内部 ID、要素数 |
 | **V04** | 性能 | `/mc-compose/perf/` | R1〜R6、P01〜P17、C01〜C09 の現状と推移（80 §12.2 をこのページに統合） |
-| **V05** | 規則と内容 | `/mc-compose/parity/` | 台帳 98 行（DoD-1）、登録数と ID の照合（DoD-2）、検証カタログ S01〜S17（DoD-3） |
+| **V05** | 規則と内容 | `/mc-compose/parity/` | 台帳 98 行（DoD-1 の対象は 94 行）、登録数と ID の照合（DoD-2）、検証カタログ S01〜S17（DoD-3） |
 | **V06** | 音 | `/mc-compose/audio/` | FR-A01〜A05、BGM 8 場面、出典とライセンス、録音の解析（DoD-10） |
 | **V07** | 進行 | `/mc-compose/progression/` | 1 万シードと 20 回のボットの結果を進行目標と比べる（DoD-12） |
 
@@ -110,8 +110,9 @@ type Check = {
 | リポジトリ | ジョブ | 出す check |
 |---|---|---|
 | mc-host-web | ci（PR・main） | 通常行の `ledger/*`、`ux/*`（速いもの）、`screen/*`、`audit/*`（status-4）。`live/*` は出さない |
-| mc-host-web | nightly | `ux/*`、`journey/*`（区間版）、`feature/*`、`perf/P*`、`perf/R1〜R4`、`audio/recording/*`、`catalog/*` |
-| mc-host-web | release | `journey/full`（DoD-4 の通し）、`perf/R5`・`R6`（2 時間）、全部の再実行 |
+| mc-host-web | nightly | `ux/*`、`journey/*`（区間版）、`feature/*`、`perf/P*`、`audio/recording/*`、`catalog/*` |
+| mc-host-web | release | `journey/full`（DoD-4 の通し）、全部の再実行 |
+| mc-host-web | t0（手動の添付） | `perf/R1〜R6`（操作者の Mac の Metal。R5・R6 は夜間の 2 時間の測定） |
 | mc-host-web | deploy | `live/*`（煙テスト・P17） |
 | 各パッケージ | ci | I-41 の担当行の `ledger/*`、`content/*`（mc-kernel の登録数） |
 | mc-render | ci | 上に加えて `content/texture-tiles` |
@@ -120,7 +121,7 @@ type Check = {
 | mc-compose | ci・nightly | `compose/C01〜C09`、`ci/*`（全リポジトリの最新 CI と共通の適合 action の結果を API で読む。DoD-6） |
 | mc-server、mc-noise、mc-dev-meta | なし | `status/v1` のファイルは出さない。DoD-6 の `ci/*` だけが、集約の API 読み取りで載る（D-11） |
 
-結果の持ち主は `scripts/status/registry.ts` の `PUBLISHER_RULES` が強制する。通常行の `ledger/*` は mc-host-web の ci、I-41 の 6 行は担当リポジトリの ci が出す。`performance/test-suite-count` の担当は mc-compose で、収集処理は L2-CI で実装する。`catalog/*` は mc-host-web の nightly、`audit/*` は mc-host-web の ci、`content/texture-tiles` は mc-render の ci だけが出せる。許可されていない出し手の結果は無視し、DoD のカードに表示する。`content/texture-tiles` 以外の `content/*` は、どの取得元からでも受け付ける。
+結果の持ち主は `scripts/status/registry.ts` の `PUBLISHER_RULES` が強制する。通常行の `ledger/*` は mc-host-web の ci、I-41 の 6 行は担当リポジトリの ci が出す。`performance/test-suite-count` の担当は mc-compose で、収集処理は L2-CI で実装する。`catalog/*` は mc-host-web の nightly、`audit/*` は mc-host-web の ci、`perf/R1〜R6` は mc-host-web の t0 だけ、`content/texture-tiles` は mc-render の ci だけが出せる。許可されていない出し手の結果は無視し、DoD のカードに表示する。`content/texture-tiles` 以外の `content/*` は、どの取得元からでも受け付ける。
 
 ### 3.2 結果を出す共通の action（`status-publish`）
 
