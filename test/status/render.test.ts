@@ -222,6 +222,16 @@ describe('journey/full video link', () => {
     const html = renderHtml(report({ dods: dod4('pass'), runs: [newer, older] }))
     expect(html).toContain('status-v1/v2%20%22x%22.webm')
     expect(html).not.toContain('status-v1/journey-full.webm')
+    expect(html).toContain('通しプレイの動画（v2 &quot;x&quot;.webm）')
+  })
+
+  it('escapes markup and entities in the path in both the href and the label', () => {
+    const path = `a&b'<i>.webm`
+    const runs = [run([check('journey/full', { evidence: [{ kind: 'video', path }] })], HOST_RELEASE)]
+    const html = renderHtml(report({ dods: dod4('pass'), runs }))
+    expect(html).toContain(`status-v1/a&amp;b&#39;%3Ci%3E.webm"`)
+    expect(html).toContain('通しプレイの動画（a&amp;b&#39;&lt;i&gt;.webm）')
+    expect(html).not.toContain('<i>')
   })
 
   it('draws the link only on the DoD-4 card', () => {
