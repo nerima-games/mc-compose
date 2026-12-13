@@ -12,8 +12,8 @@ now live in [mc-server](https://github.com/nerima-games/mc-server) ([PR #1](http
 
 | Status | Rows |
 |---|---:|
-| implemented | 25 |
-| partial | 61 |
+| implemented | 27 |
+| partial | 59 |
 | missing | 5 |
 | runtime-only | 7 |
 | unaudited | 0 |
@@ -25,8 +25,8 @@ now live in [mc-server](https://github.com/nerima-games/mc-server) ([PR #1](http
 | Ledger ID | Audit status | # | Package/repository | Version | Evidence file:line | Plan v2 unit(s) |
 |---|---|---:|---|---|---|---|
 | `content/block-types` | implemented | `1` | mc-kernel | latest tag (version not specified in report) | `src/domain/block/block-type-data.ts:6` | V |
-| `content/item-types` | partial | `2` | mc-kernel | latest tag (version not specified in report) | `src/domain/item/item-type-data.ts:6-452`; 23 reference IDs are absent before PR #91 and assigned to K2; see [the full item ID crosswalk](./reference-content-ids.md#item-ids) | K2 |
-| `content/recipes` | partial | `3` | mc-kernel | latest tag (version not specified in report) | `recipe-vanilla-data.ts:23` | K2, SM2 |
+| `content/item-types` | implemented | `2` | mc-kernel | latest tag (version not specified in report) | `src/domain/item/item-type-data.ts:6-452`; 23 reference IDs were absent before PR #91 and are assigned to K2; `test/reference-item-crosswalk.test.ts` compares the item IDs with the reference, and the status job publishes the row; see [the full item ID crosswalk](./reference-content-ids.md#item-ids) | K2 |
+| `content/recipes` | implemented | `3` | mc-kernel | latest tag (version not specified in report) | `recipe-vanilla-data.ts:23`; `test/vanilla-26-3.test.ts` compares every smelting and brewing recipe the kernel holds with the 26.3 golden (inputs, outputs, experience, cooking time). The kernel holds a subset of the golden: crafting 124 of 2042, smelting 32 of 73, brewing 8 of 279 (`docs/conformance.md` in mc-kernel) | K2, SM2 |
 | `content/enchantments` | partial | `4` | mx-gameplay | latest tag (version not specified in report) | `src/domain/enchantment.ts:20-27` | GP8 |
 | `content/mob-types` | partial | `5` | mx-gameplay | latest tag (version not specified in report) | `mob-ecosystem.ts:9-35` | GP4, RN9 |
 | `content/biomes` | implemented | `6` | mc-worldgen | latest tag (version not specified in report) | `src/domain/biome.ts:40-54` | WG2 |
