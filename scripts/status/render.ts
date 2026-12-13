@@ -19,7 +19,7 @@
 import { Result } from 'effect'
 import type { Report } from './aggregate'
 import type { DodIssue, DodResult, DodVerdict } from './dod-rules'
-import { DOD_IDS, type DodId } from './registry'
+import { DOD_IDS, RELEASE_STATUS_TAG, isPublishedBy, type DodId } from './registry'
 import { decodeStatusRun } from './schema'
 
 const MC_COMPOSE_REPO = 'nerima-games/mc-compose'
@@ -149,6 +149,31 @@ const renderCaption = (caption: string): string | undefined => {
 
 type EvidenceItem = { readonly key: string; readonly html: string }
 
+const JOURNEY_FULL_ID = 'journey/full'
+
+/**
+ * The recording of the latest `journey/full` pass, as a download link on the
+ * host's rolling `status-v1` prerelease (55 §3: evidence is attached there).
+ * Only the registry's publisher for the check may speak for it, so a run from
+ * another source cannot plant a link.
+ */
+const journeyVideoLink = (report: Report): string | undefined => {
+  let best: { readonly measuredAt: number; readonly repo: string; readonly path: string } | undefined
+  for (const run of report.runs) {
+    if (!isPublishedBy(JOURNEY_FULL_ID, run)) continue
+    for (const check of run.checks) {
+      if (check.id !== JOURNEY_FULL_ID || check.verdict !== 'pass') continue
+      const video = check.evidence.find((item) => item.kind === 'video')
+      const measuredAt = Date.parse(check.measuredAt)
+      if (video === undefined || !Number.isFinite(measuredAt)) continue
+      if (best === undefined || measuredAt > best.measuredAt) best = { measuredAt, repo: run.repo, path: video.path }
+    }
+  }
+  if (best === undefined) return undefined
+  const href = `https://github.com/${best.repo}/releases/download/${RELEASE_STATUS_TAG}/${encodeURI(best.path)}`
+  return `<a href="${escapeHtml(href)}" rel="noopener">通しプレイの動画（${escapeHtml(best.path)}）</a>`
+}
+
 const evidenceItems = (report: Report, result: DodResult): ReadonlyArray<EvidenceItem> => {
   const items: EvidenceItem[] = []
   const seen = new Set<string>()
@@ -156,6 +181,10 @@ const evidenceItems = (report: Report, result: DodResult): ReadonlyArray<Evidenc
     if (seen.has(key)) return
     seen.add(key)
     items.push({ key, html })
+  }
+  if (result.dod === 4 && result.verdict === 'pass') {
+    const video = journeyVideoLink(report)
+    if (video !== undefined) push('journey-video', video)
   }
   for (const id of issueCheckIds(result.issues)) {
     for (const run of report.runs) {

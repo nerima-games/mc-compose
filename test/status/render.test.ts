@@ -9,7 +9,7 @@ import type { Report } from '../../scripts/status/aggregate'
 import type { DodResult, DodVerdict } from '../../scripts/status/dod-rules'
 import { DOD_IDS, type DodId } from '../../scripts/status/registry'
 import { escapeHtml, renderHtml, validateReport } from '../../scripts/status/render'
-import { check, currency, run } from './fixtures'
+import { check, currency, journeyVideo, run } from './fixtures'
 
 const EMPTY_COUNTS: Record<DodVerdict, number> = { pass: 0, fail: 0, missing: 0, unmeasurable: 0, stale: 0 }
 
@@ -174,6 +174,60 @@ describe('renderHtml', () => {
     const html = renderHtml(report())
     expect(html).toContain('未取得')
     expect(html).not.toContain('未実装')
+  })
+})
+
+describe('journey/full video link', () => {
+  const HOST_RELEASE = { repo: 'nerima-games/mc-host-web', workflow: 'release' }
+  const videoHref = 'https://github.com/nerima-games/mc-host-web/releases/download/status-v1/journey-full.webm'
+  const dod4 = (verdict: DodVerdict) => [dodResult(4, verdict)]
+
+  it('links the recording on the DoD-4 card when journey/full passes', () => {
+    const runs = [run([check('journey/full', { evidence: [journeyVideo] })], HOST_RELEASE)]
+    const html = renderHtml(report({ dods: dod4('pass'), runs }))
+    expect(html).toContain(`<a href="${videoHref}" rel="noopener">`)
+  })
+
+  it('shows no link when journey/full is not a pass', () => {
+    const runs = [run([check('journey/full', { verdict: 'fail', reason: 'x', evidence: [journeyVideo] })], HOST_RELEASE)]
+    const html = renderHtml(report({ dods: dod4('fail'), runs }))
+    expect(html).not.toContain('journey-full.webm')
+  })
+
+  it('shows no link when the card is not a pass even if an older run passed', () => {
+    const runs = [run([check('journey/full', { evidence: [journeyVideo] })], HOST_RELEASE)]
+    const html = renderHtml(report({ dods: dod4('stale'), runs }))
+    expect(html).not.toContain('journey-full.webm')
+  })
+
+  it('ignores a journey/full result from a source the registry does not allow', () => {
+    const runs = [run([check('journey/full', { evidence: [journeyVideo] })], { repo: 'nerima-games/mc-render', workflow: 'ci' })]
+    const html = renderHtml(report({ dods: dod4('pass'), runs }))
+    expect(html).not.toContain('journey-full.webm')
+  })
+
+  it('shows no link when the passing check has no video or an unreadable time', () => {
+    const noVideo = run([check('journey/full')], HOST_RELEASE)
+    const badTime = run([check('journey/full', { evidence: [journeyVideo], measuredAt: 'not a time' })], HOST_RELEASE)
+    const html = renderHtml(report({ dods: dod4('pass'), runs: [noVideo, badTime] }))
+    expect(html).not.toContain('journey-full.webm')
+  })
+
+  it('links the newest passing recording and escapes the path', () => {
+    const older = run([check('journey/full', { evidence: [journeyVideo], measuredAt: '2026-11-30T00:00:00Z' })], HOST_RELEASE)
+    const newer = run(
+      [check('journey/full', { evidence: [{ kind: 'video', path: 'v2 "x".webm' }], measuredAt: '2026-12-01T00:00:00Z' })],
+      HOST_RELEASE,
+    )
+    const html = renderHtml(report({ dods: dod4('pass'), runs: [newer, older] }))
+    expect(html).toContain('status-v1/v2%20%22x%22.webm')
+    expect(html).not.toContain('status-v1/journey-full.webm')
+  })
+
+  it('draws the link only on the DoD-4 card', () => {
+    const runs = [run([check('journey/full', { evidence: [journeyVideo] })], HOST_RELEASE)]
+    const html = renderHtml(report({ dods: [dodResult(1, 'pass')], runs }))
+    expect(html).not.toContain('journey-full.webm')
   })
 })
 
