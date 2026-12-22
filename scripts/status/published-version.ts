@@ -10,7 +10,7 @@
 import { ORGANIZATION } from './registry'
 import { VERSION_PATTERN } from './schema'
 
-export const PUBLISHED_VERSION_URL = `https://${ORGANIZATION}.github.io/mc-host-web/version.json`
+export const PUBLISHED_VERSION_URL: string = `https://${ORGANIZATION}.github.io/mc-host-web/version.json`
 
 export type PublishedVersion =
   | { readonly version: string }
