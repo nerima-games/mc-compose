@@ -134,9 +134,10 @@ type Check = {
 - `checks-file`: そのジョブが測った `Check`（§3）の配列を書いた JSON ファイル。各 `id` は `registry.ts` に登録した ID にする。
 
 ```yaml
-# ワークフローの最上位。main の同じワークフローの run が並ばないようにする。cancel-in-progress は付けない
+# ワークフローの最上位。main の同じワークフローの run が並ばないようにする。cancel-in-progress は pull request の古い run の取り消しにだけ使う
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # ジョブの最後の step
 - uses: nerima-games/mc-compose/.github/actions/status-publish@<commit sha>
