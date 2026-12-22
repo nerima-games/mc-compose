@@ -363,6 +363,13 @@ describe('publishersOf', () => {
     expect(publishersOf('journey/J7')).not.toContainEqual(host('deploy'))
   })
 
+  it('restricts R1 through R6 to T0 while retaining the other performance publishers', () => {
+    for (const id of ['perf/R1', 'perf/R2', 'perf/R3', 'perf/R4', 'perf/R5', 'perf/R6']) {
+      expect(publishersOf(id), id).toEqual([host('t0')])
+    }
+    expect(publishersOf('perf/other')).toEqual([host('nightly'), host('release'), host('t0')])
+  })
+
   it('fixes the publisher of the checks that feed a DoD whose spec table names one', () => {
     expect(publishersOf('live/smoke')).toEqual([host('deploy')])
     expect(publishersOf('audio/bgm/night')).toEqual([{ repo: `${ORGANIZATION}/mc-audio`, workflow: 'ci' }])

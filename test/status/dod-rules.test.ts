@@ -285,6 +285,19 @@ describe('evaluateDods', () => {
   describe('results published by the wrong source', () => {
     const audioRun = (checks: ReadonlyArray<Check>): StatusRun => run(checks, { repo: 'nerima-games/mc-audio', workflow: 'ci', runId: 21 })
 
+    it('counts T0 performance results and reports nightly and release results as ignored', () => {
+      for (const [id, dod] of [['perf/R1', 5], ['perf/R2', 5], ['perf/R3', 5], ['perf/R4', 5], ['perf/R5', 5], ['perf/R6', 7]] as const) {
+        const rejected = ['nightly', 'release'].map((workflow) => run([check(id)], { workflow }))
+        const missing = resultOf(evaluateDods(input([...withCheck(id, undefined), ...rejected])), dod)
+        expect(missing.verdict, id).toBe('missing')
+        for (const workflow of ['nightly', 'release']) {
+          expect(missing.issues).toContainEqual({ code: 'unauthorized-publisher', id, repo: 'nerima-games/mc-host-web', workflow })
+        }
+        const accepted = resultOf(evaluateDods(input([...withCheck(id, undefined), ...rejected, run([check(id)], { workflow: 't0' })])), dod)
+        expect(accepted.verdict, id).toBe('pass')
+      }
+    })
+
     it('does not count journey/full from mc-audio, and says it was ignored', () => {
       const runs = [...withCheck('journey/full', undefined), audioRun([check('journey/full', { evidence: [journeyVideo] })])]
       const result = resultOf(evaluateDods(input(runs)), 4)
