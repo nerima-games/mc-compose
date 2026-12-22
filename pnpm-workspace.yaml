@@ -5,7 +5,9 @@ overrides:
   source-map-js: 1.2.2
   smol-toml: 1.9.0
   launch-editor: 2.14.2
-  '@vitest/mocker': 5.0.5
+  '@vitest/mocker': 5.1.2
+  vite: 8.3.7
+  semver: 7.8.6
   # Resolve one copy of these packages so their branded types agree across dependencies.
   '@nerima-games/mc-worldgen': 0.9.3
   '@nerima-games/mc-sim': 0.13.0
