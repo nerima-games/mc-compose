@@ -9,7 +9,8 @@
  *   - the main commit of every repository, which the staleness comparison needs
  *     (a `ci/*` check against the head of its CI run, any other result against
  *     the commit it was measured on);
- *   - Environment `release` of mc-host-web and its approvals (DoD-9).
+ *   - Environment `release` of mc-host-web and its approvals (DoD-9);
+ *   - `version.json` of the public site, which `live/*` results have to match.
  *
  * A repository's entry in `mainCommits` is missing when its main commit cannot
  * be read, which makes its results `stale` rather than a wrong `pass`. The
@@ -19,6 +20,7 @@ import { Result } from 'effect'
 import { fetchAcceptanceFrom } from './acceptance'
 import { aggregate, type AggregatePorts, type CiOutcome, type FetchedRun, type Report } from './aggregate'
 import { CI_WORKFLOW_FILES, conformanceResultFromJobs, mainResultFromRun, type GithubJob, type GithubRun } from './github'
+import { fetchPublishedVersionFrom } from './published-version'
 import { ORGANIZATION, REPOSITORIES, isRunFromSource, type Repository, type StatusSource } from './registry'
 import { decodeStatusRun } from './schema'
 
@@ -124,7 +126,10 @@ const main = async (): Promise<void> => {
     }),
   )
 
-  const result = await aggregate(ports, { mainCommits, publishedVersion: undefined })
+  const published = await fetchPublishedVersionFrom((url) => fetch(url))
+  if (published.version === undefined) process.stderr.write(`::warning::published version unavailable: ${published.reason}\n`)
+
+  const result = await aggregate(ports, { mainCommits, publishedVersion: published.version })
   const report: Report = {
     generatedAt: new Date(result.currency.now).toISOString(),
     currency: result.currency,

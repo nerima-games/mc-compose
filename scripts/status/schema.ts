@@ -118,7 +118,7 @@ const PATH_PATTERN = /^[A-Za-z0-9._~@+=,/-]+$/
 const REPO_PATTERN = /^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9][A-Za-z0-9._-]*$/
 const WORKFLOW_PATTERN = /^[a-z0-9][a-z0-9-]*$/
 const COMMIT_PATTERN = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/
-const VERSION_PATTERN = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.+-]+)?$/
+export const VERSION_PATTERN =/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.+-]+)?$/
 const ISO_8601_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/
 
 /** A path the site may append to its own URL: no leading slash, no empty, `.` or `..` segment. */
