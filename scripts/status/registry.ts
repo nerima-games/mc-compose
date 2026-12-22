@@ -648,7 +648,7 @@ const PUBLISHER_RULES: ReadonlyArray<PublisherRule> = [
   { matches: under('catalog/'), publishers: [host('nightly')] },
   { matches: under('audit/'), publishers: [host('ci')] },
   { matches: exactly(['content/texture-tiles']), publishers: [{ repo: fullName('mc-render'), workflow: 'ci' }] },
-  { matches: exactly([...PERF_DOD5_CHECK_IDS, ...PERF_DOD7_CHECK_IDS]), publishers: [host('nightly'), host('release'), host('t0')] },
+  { matches: exactly([...PERF_DOD5_CHECK_IDS, ...PERF_DOD7_CHECK_IDS]), publishers: [host('t0')] },
   { matches: under('journey/', 'feature/', 'ux/', 'screen/'), publishers: [host('ci'), host('nightly'), host('release')] },
   { matches: under('perf/'), publishers: [host('nightly'), host('release'), host('t0')] },
   { matches: under('live/'), publishers: [host('deploy')] },
