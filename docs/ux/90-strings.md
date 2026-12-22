@@ -535,6 +535,7 @@
 | `held.compassLabel` | 初期地点は{dir} | World spawn is to the {dir} |
 | `held.compassSpinning` | コンパスが回り続けています | The compass is spinning |
 | `held.clockLabel` | 時計: {phase} | Clock: {phase} |
+| `held.clockSpinning` | 時計が回り続けています | The clock is spinning |
 | `held.clock.day` / `.dusk` / `.night` / `.dawn` | 昼 / 夕方 / 夜 / 明け方 | Day / Dusk / Night / Dawn |
 | `held.dir.n` / `.ne` / `.e` / `.se` / `.s` / `.sw` / `.w` / `.nw` / `.front` / `.back` / `.left` / `.right` | 北 / 北東 / 東 / 南東 / 南 / 南西 / 西 / 北西 / 前 / 後ろ / 左 / 右 | north / northeast / east / southeast / south / southwest / west / northwest / ahead / behind / left / right |
 
@@ -739,6 +740,7 @@
 | `touch.stick` | 移動スティック | Movement stick |
 | `touch.jump` | ジャンプ | Jump |
 | `touch.sneak` | しゃがむ | Sneak |
+| `touch.use` | 使う | Use |
 | `touch.inventory` | 持ち物 | Inventory |
 | `touch.pause` | 一時停止 | Pause |
 | `touch.help` | 右半分をドラッグで見回す · 短くタップで置く/使う · 長押しで掘る | Drag the right half to look · Tap to place/use · Hold to mine |
