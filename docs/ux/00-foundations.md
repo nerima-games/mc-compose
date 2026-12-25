@@ -395,7 +395,7 @@ Locked --pointerlockchange(unlocked)（ReleasingForUi 以外）--> Unlocked + Pa
 | 音声の自動再生制限 | 「クリックして開始」（S04）・タイトルの最初のクリックで `AudioContext.resume()`。タイトル BGM は最初の操作まで鳴らさない（「クリックで音が出ます」を右下に小さく） |
 | `visibilitychange` | hidden でシングルは一時停止、音を 0 にフェード。visible で自動再開しない（クリック待ち） |
 | `beforeunload` | 未保存の変更がある（最後の保存以降に変更あり、または S13 実行中）ときだけ確認を出す |
-| 同じワールドを複数タブで開く | `navigator.locks.request('world:<WorldId>', { ifAvailable: true })`。取れなければ S03 の行に「別のタブで開かれています」、S04 に進ませない |
+| 同じワールドを複数タブで開く | S03 では、ほかのタブが開いているワールドを `navigator.locks.query()` で調べ、行に「別のタブで開かれています」を出して S04 に進ませない。ワールドの URL を直接開いたときも含め、始める前に `navigator.locks.request('world:<WorldId>', { signal: AbortSignal.timeout(3_000) }, …)` でロックを取る。再読み込みの直後は前のページのロックが残っていることがあるので、最大 3 秒待つ。3 秒で取れなければ、ゲームを始めずに S01 へ戻し、同じ文言を出す。ロックの名前に付ける接頭辞は [85](./85-github-pages.md) §3 |
 | 保存の永続化 | 初めてワールドを作ったときに `navigator.storage.persist()` を 1 回要求。拒否されたら S03 の容量表示の横に「ブラウザが容量不足のとき消される可能性があります」 |
 | 保存容量 | `navigator.storage.estimate()` を S03 に表示。残りが 10% 未満なら S14 と同じ橙で予告 |
 | WebGL のコンテキスト喪失 | `webglcontextlost` → シングルは一時停止＋「画面を復元しています」、`webglcontextrestored` で再構築。復元できなければ S30 `crash` |
