@@ -26,6 +26,7 @@
 | **X12** | **卵は範囲外のまま**（ニワトリは卵を産まない） | 範囲の明確化 | — | — |
 | **X13** | **ターゲットブロックとつたは範囲外** | 範囲の明確化 | — | — |
 | **X14** | **牛乳を追加する（搾る、飲んで効果を消す）** | 拡張 | mc-kernel, mc-render, mx-ui, mx-gameplay, mc-server, mc-host-web | 検証カタログの J-10 |
+| **X15** | **breach、channeling、density、impaling、loyalty、lunge、multishot、piercing、quick_charge、riptide、wind_burst は範囲外** | 範囲の明確化 | — | — |
 | Q4 | ボーナスチェストを作る | 拡張 | mc-worldgen, mx-ui | — |
 | Q5 | ゲームパッドのボタンを割り当て直せるようにする | 参照（U4 の拡張） | mc-render, mx-ui | U4 |
 | Q6 | タッチで作業 UI まで操作できるようにする | 拡張 | mx-ui, mc-render | S29 |
@@ -222,6 +223,24 @@
 | 絵 | 枠に出る牛乳入りバケツの絵 |
 
 検証カタログ（`../execution/verification-catalog.md`）の J-10 は、繁殖・毛刈り・牛乳のすべてで合否を決める。
+
+---
+
+## X15 付与先の無いエンチャント
+
+次の 11 種類は範囲外とする（2026-12-26）。このゲームには、これらのエンチャントを付ける武器が無いため、実装と検証の対象にしない。
+
+- `breach`
+- `channeling`
+- `density`
+- `impaling`
+- `loyalty`
+- `lunge`
+- `multishot`
+- `piercing`
+- `quick_charge`
+- `riptide`
+- `wind_burst`
 
 ---
 
