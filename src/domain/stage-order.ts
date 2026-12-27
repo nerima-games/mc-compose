@@ -448,13 +448,11 @@ const addSkeletonChainEdges = (
 ): void => {
   const byPhase = groupByPhase(registered, skeleton)
   const populated = [...byPhase.entries()].sort(([left], [right]) => left - right)
-  let previous: ReadonlyArray<StageId> | undefined = undefined
+  let previous: ReadonlyArray<StageId> = []
   for (const [, current] of populated) {
-    if (typeof previous !== 'undefined') {
-      for (const before of previous) {
-        for (const after of current) {
-          addEdge(graph, before, after)
-        }
+    for (const before of previous) {
+      for (const after of current) {
+        addEdge(graph, before, after)
       }
     }
     previous = current
