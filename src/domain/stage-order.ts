@@ -318,11 +318,7 @@ const processFrame = (
 const walk = (start: GraphNode, state: CycleSearchState): ReadonlyArray<StageId> | undefined => {
   const stack: Array<StackFrame> = [{ entering: true, node: start }]
 
-  while (stack.length > EMPTY_LENGTH) {
-    const frame = stack.pop()
-    if (typeof frame === 'undefined') {
-      throw new Error('Stage cycle search stack unexpectedly empty')
-    }
+  for (let frame = stack.pop(); typeof frame !== 'undefined'; frame = stack.pop()) {
     const cycle = processFrame(frame, state, stack)
     if (typeof cycle !== 'undefined') {
       return cycle
@@ -387,10 +383,7 @@ const initializeGraph = (registered: ReadonlySet<StageId>): MutableGraph => {
 const addEdge = (graph: MutableGraph, before: StageId, after: StageId): void => {
   const source = graph.get(before)
   const target = graph.get(after)
-  if (typeof source === 'undefined' || typeof target === 'undefined') {
-    throw new Error('Stage graph contains an unregistered edge endpoint')
-  }
-  if (source.successors.has(target) || before === after) {
+  if (typeof source === 'undefined' || typeof target === 'undefined' || source.successors.has(target) || before === after) {
     return
   }
   source.successors.add(target)
@@ -455,7 +448,7 @@ const addSkeletonChainEdges = (
 ): void => {
   const byPhase = groupByPhase(registered, skeleton)
   const populated = [...byPhase.entries()].sort(([left], [right]) => left - right)
-  let previous: ReadonlyArray<StageId> | undefined
+  let previous: ReadonlyArray<StageId> | undefined = undefined
   for (const [, current] of populated) {
     if (typeof previous !== 'undefined') {
       for (const before of previous) {
@@ -495,11 +488,7 @@ const releaseSuccessors = (next: GraphNode, queue: ReadyQueue): void => {
 /** Pop the ready queue until it is empty, releasing each node's successors. */
 const drainReady = (queue: ReadyQueue): ReadonlyArray<StageId> => {
   const order: Array<StageId> = []
-  while (queue.items.length > EMPTY_LENGTH) {
-    const next = queue.items.shift()
-    if (typeof next === 'undefined') {
-      throw new Error('Stage ready queue unexpectedly empty')
-    }
+  for (let next = queue.items.shift(); typeof next !== 'undefined'; next = queue.items.shift()) {
     order.push(next.id)
     releaseSuccessors(next, queue)
   }
