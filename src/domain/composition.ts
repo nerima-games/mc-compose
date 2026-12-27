@@ -650,8 +650,8 @@ const collectSaveSlices = (
 const composeSuccessfulGame = <const Modules extends ModuleList>(
   modules: Modules,
   plan: StageOrderPlan,
+  stages: ReadonlyArray<StageRegistration>,
 ): ComposedGame<Modules> => {
-  const stages = collectStages(modules)
   // The resolver confirms these stage ids are unique and plan.order is their permutation.
   const ordered = [...stages].sort((left, right) => plan.order.indexOf(left.id) - plan.order.indexOf(right.id))
   const qaNamespaces = collectQaNamespaces(modules)
@@ -712,6 +712,6 @@ export const composeGame = <const Modules extends ModuleList>(
     if (Result.isFailure(order)) {
       return Effect.fail(order.failure)
     }
-    return Effect.succeed(composeSuccessfulGame(modules, order.success))
+    return Effect.succeed(composeSuccessfulGame(modules, order.success, stages))
   })
 }

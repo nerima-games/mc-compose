@@ -344,13 +344,10 @@ const findCycle = (
   // Kahn's algorithm leaves cycle members and nodes that lead to a cycle in
   // This set. A residual node can still be downstream from the cycle, so try
   // Each candidate until DFS reaches one rather than assuming the first one.
-  for (const node of nodes) {
-    const cycle = walk(node, state)
-    if (typeof cycle !== 'undefined') {
-      return cycle
-    }
-  }
-  return []
+  return nodes.reduce<ReadonlyArray<StageId>>(
+    (found, node) => (found.length > EMPTY_LENGTH ? found : (walk(node, state) ?? found)),
+    [],
+  )
 }
 
 /** --- 1. Registrations must be unique ------------------------------------- */
@@ -553,12 +550,10 @@ export const resolveStageOrder = (
 
     const compare = compareStages(skeleton)
     const order = kahnOrder(graph, compare)
-    const cycle = findStageCycle(order, graph, compare)
-
     if (order.length !== registered.size) {
       return Result.fail({
         _tag: 'StageCycle' as const,
-        cycle,
+        cycle: findStageCycle(order, graph, compare),
       })
     }
 
