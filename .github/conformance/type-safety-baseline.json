@@ -1,0 +1,8 @@
+[
+  {
+    "count": 1,
+    "file": "src/domain/composition.ts",
+    "ruleId": "type-safety-as-assertion-ts",
+    "text": "merged as Layer.Layer<ModuleOutput<Modules>, ModuleError<Modules>, ModuleLayerRequirements<Modules>>"
+  }
+]
