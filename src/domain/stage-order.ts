@@ -345,7 +345,12 @@ const findCycle = (
   // This set. A residual node can still be downstream from the cycle, so try
   // Each candidate until DFS reaches one rather than assuming the first one.
   return nodes.reduce<ReadonlyArray<StageId>>(
-    (found, node) => (found.length > EMPTY_LENGTH ? found : (walk(node, state) ?? found)),
+    (found, node) => {
+      if (found.length > EMPTY_LENGTH) {
+        return found
+      }
+      return walk(node, state) ?? found
+    },
     [],
   )
 }
