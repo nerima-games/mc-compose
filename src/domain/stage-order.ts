@@ -333,7 +333,7 @@ const walk = (start: GraphNode, state: CycleSearchState): ReadonlyArray<StageId>
  */
 const findCycle = (
   nodes: ReadonlyArray<GraphNode>,
-): ReadonlyArray<StageId> | undefined => {
+): ReadonlyArray<StageId> => {
   const state: CycleSearchState = {
     done: new Set<StageId>(),
     onPath: new Set<StageId>(),
@@ -350,7 +350,7 @@ const findCycle = (
       return cycle
     }
   }
-  return
+  return []
 }
 
 /** --- 1. Registrations must be unique ------------------------------------- */
@@ -509,7 +509,7 @@ const findStageCycle = (
   order: ReadonlyArray<StageId>,
   graph: MutableGraph,
   compare: Comparator,
-): ReadonlyArray<StageId> | undefined => {
+): ReadonlyArray<StageId> => {
   const placed = new Set(order)
   const stuck = [...graph.values()]
     .filter((node) => !placed.has(node.id))
@@ -553,11 +553,12 @@ export const resolveStageOrder = (
 
     const compare = compareStages(skeleton)
     const order = kahnOrder(graph, compare)
+    const cycle = findStageCycle(order, graph, compare)
 
     if (order.length !== registered.size) {
       return Result.fail({
         _tag: 'StageCycle' as const,
-        cycle: findStageCycle(order, graph, compare) ?? [],
+        cycle,
       })
     }
 
