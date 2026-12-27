@@ -654,7 +654,13 @@ const composeSuccessfulGame = <const Modules extends ModuleList>(
   const stages = collectStages(modules)
   const byId = new Map(stages.map((stage) => [stage.id, stage] as const))
   // The resolver confirms these stage ids are unique and plan.order is their permutation.
-  const ordered = plan.order.map((id) => byId.get(id)!)
+  const ordered = plan.order.map((id) => {
+    const stage = byId.get(id)
+    if (typeof stage === 'undefined') {
+      throw new Error(`Stage plan references an unregistered stage: ${id}`)
+    }
+    return stage
+  })
   const qaNamespaces = collectQaNamespaces(modules)
   const saveSlices = collectSaveSlices(modules)
   const mergedLayers: Layer.Layer<

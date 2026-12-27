@@ -61,7 +61,6 @@ const EMPTY_LENGTH = 0
 const NOT_FOUND = -1
 const STRING_START = 0
 const COLON_LENGTH = 1
-const INDEX_STEP = 1
 const NO_INDEGREE = 0
 const INDEGREE_STEP = 1
 const COMPARE_LESS = -1
@@ -258,37 +257,32 @@ const compareStages =
     return COMPARE_GREATER
   }
 
-type StackFrame = { readonly node: StageId; readonly entering: boolean }
+type GraphNode = { readonly id: StageId; readonly successors: Set<GraphNode>; indegree: number }
+type StackFrame = { readonly node: GraphNode; readonly entering: boolean }
 
 /** Mutable working state shared by every step of one `findCycle` search. */
 type CycleSearchState = {
   readonly done: Set<StageId>
-  readonly edges: ReadonlyMap<StageId, ReadonlySet<StageId>>
   readonly onPath: Set<StageId>
   readonly path: Array<StageId>
   readonly remaining: ReadonlySet<StageId>
 }
 
 /** Handle backtracking out of `node` (the `!entering` stack frame). */
-const exitNode = (node: StageId, state: CycleSearchState): void => {
-  state.onPath.delete(node)
-  state.done.add(node)
+const exitNode = (node: GraphNode, state: CycleSearchState): void => {
+  state.onPath.delete(node.id)
+  state.done.add(node.id)
   state.path.pop()
 }
 
 /** Mark `node` entered and push its unvisited successors for later entry. */
-const enterNode = (node: StageId, state: CycleSearchState, stack: Array<StackFrame>): void => {
-  state.onPath.add(node)
-  state.path.push(node)
+const enterNode = (node: GraphNode, state: CycleSearchState, stack: Array<StackFrame>): void => {
+  state.onPath.add(node.id)
+  state.path.push(node.id)
   stack.push({ entering: false, node })
 
-  // Non-null: `state.edges` is `graph.successors`, seeded by
-  // `initializeGraph` with an entry for every id in `registered`, and `node`
-  // Here is always such an id (it starts as a member of `nodes`, which is a
-  // Subset of `registered`, and is otherwise drawn from `edges.get(...)`
-  // Values, which are themselves always registered ids).
-  for (const next of state.edges.get(node)!) {
-    if (state.remaining.has(next) && !state.done.has(next)) {
+  for (const next of node.successors) {
+    if (state.remaining.has(next.id) && !state.done.has(next.id)) {
       stack.push({ entering: true, node: next })
     }
   }
@@ -306,11 +300,11 @@ const processFrame = (
     exitNode(node, state)
     return
   }
-  if (state.done.has(node)) {
+  if (state.done.has(node.id)) {
     return
   }
-  if (state.onPath.has(node)) {
-    return [...state.path.slice(state.path.indexOf(node)), node]
+  if (state.onPath.has(node.id)) {
+    return [...state.path.slice(state.path.indexOf(node.id)), node.id]
   }
   enterNode(node, state, stack)
   return
@@ -321,14 +315,14 @@ const processFrame = (
  * here would put the depth limit of the *host* between a developer and an error
  * message, which is a bad trade for zero benefit.
  */
-const walk = (start: StageId, state: CycleSearchState): ReadonlyArray<StageId> | undefined => {
+const walk = (start: GraphNode, state: CycleSearchState): ReadonlyArray<StageId> | undefined => {
   const stack: Array<StackFrame> = [{ entering: true, node: start }]
 
   while (stack.length > EMPTY_LENGTH) {
-    // Non-null: `stack` is local to this function, only ever populated by
-    // `push`ing `StackFrame` values (never `undefined`), and the loop guard
-    // Above guarantees `stack.length > 0` before every `pop()`.
-    const frame = stack.pop()!
+    const frame = stack.pop()
+    if (typeof frame === 'undefined') {
+      throw new Error('Stage cycle search stack unexpectedly empty')
+    }
     const cycle = processFrame(frame, state, stack)
     if (typeof cycle !== 'undefined') {
       return cycle
@@ -342,31 +336,25 @@ const walk = (start: StageId, state: CycleSearchState): ReadonlyArray<StageId> |
  * Find one cycle among the nodes that a topological sort could not place.
  */
 const findCycle = (
-  nodes: ReadonlyArray<StageId>,
-  edges: ReadonlyMap<StageId, ReadonlySet<StageId>>,
+  nodes: ReadonlyArray<GraphNode>,
 ): ReadonlyArray<StageId> => {
   const state: CycleSearchState = {
     done: new Set<StageId>(),
-    edges,
     onPath: new Set<StageId>(),
     path: [],
-    remaining: new Set(nodes),
+    remaining: new Set(nodes.map(({ id }) => id)),
   }
 
   // Kahn's algorithm leaves cycle members and nodes that lead to a cycle in
   // This set. A residual node can still be downstream from the cycle, so try
   // Each candidate until DFS reaches one rather than assuming the first one.
-  // Non-null: `findStageCycle` calls this only when Kahn's order leaves at
-  // At least one registered node unplaced.
-  const first = nodes[STRING_START]!
-  let cycle = walk(first, state)
-  for (const node of nodes.slice(INDEX_STEP)) {
+  for (const node of nodes) {
+    const cycle = walk(node, state)
     if (typeof cycle !== 'undefined') {
-      break
+      return cycle
     }
-    cycle = walk(node, state)
   }
-  return cycle!
+  throw new Error('Unordered stages did not contain a cycle')
 }
 
 /** --- 1. Registrations must be unique ------------------------------------- */
@@ -384,34 +372,29 @@ const collectRegistered = (
 }
 
 /** The `successors`/`indegree` graph that steps 2-4 build and consume. */
-type MutableGraph = {
-  readonly successors: Map<StageId, Set<StageId>>
-  readonly indegree: Map<StageId, number>
-}
+type MutableGraph = Map<StageId, GraphNode>
 
 /** Every registered stage, with no edges and no incoming edges yet. */
 const initializeGraph = (registered: ReadonlySet<StageId>): MutableGraph => {
-  const successors = new Map<StageId, Set<StageId>>()
-  const indegree = new Map<StageId, number>()
+  const graph: MutableGraph = new Map()
   for (const id of registered) {
-    successors.set(id, new Set<StageId>())
-    indegree.set(id, NO_INDEGREE)
+    graph.set(id, { id, indegree: NO_INDEGREE, successors: new Set<GraphNode>() })
   }
-  return { indegree, successors }
+  return graph
 }
 
-/** Record `before -> after`, unless it is already present, a self-edge, or `before` is unregistered. */
+/** Record `before -> after`, unless it is already present or a self-edge. */
 const addEdge = (graph: MutableGraph, before: StageId, after: StageId): void => {
-  const outgoing = graph.successors.get(before)
-  if (typeof outgoing === 'undefined' || outgoing.has(after) || before === after) {
+  const source = graph.get(before)
+  const target = graph.get(after)
+  if (typeof source === 'undefined' || typeof target === 'undefined') {
+    throw new Error('Stage graph contains an unregistered edge endpoint')
+  }
+  if (source.successors.has(target) || before === after) {
     return
   }
-  outgoing.add(after)
-  // Non-null: `after` is always a registered id (either `constraint.id`,
-  // Itself one of `registered`, or a skeleton-phase member of `registered`),
-  // And `initializeGraph` seeds `graph.indegree` with an entry for every
-  // Registered id before any edge is added.
-  graph.indegree.set(after, graph.indegree.get(after)! + INDEGREE_STEP)
+  source.successors.add(target)
+  target.indegree += INDEGREE_STEP
 }
 
 /** --- 2. Edges from declared `after`, dangling ones set aside -------------- */
@@ -471,18 +454,17 @@ const addSkeletonChainEdges = (
   graph: MutableGraph,
 ): void => {
   const byPhase = groupByPhase(registered, skeleton)
-  // Non-null throughout below. `byPhase.get(index)` is looked up only for an
-  // `index` just drawn from `byPhase.keys()`, so the entry always exists.
-  // `populated[index - INDEX_STEP]`/`populated[index]` are indexed by a loop
-  // Bound (`1 <= index < populated.length`) that keeps both in range.
-  const populated = [...byPhase.keys()].sort((left, right) => left - right).map((index) => byPhase.get(index)!)
-
-  for (let index = 1; index < populated.length; index += INDEX_STEP) {
-    for (const before of populated[index - INDEX_STEP]!) {
-      for (const after of populated[index]!) {
-        addEdge(graph, before, after)
+  const populated = [...byPhase.entries()].sort(([left], [right]) => left - right)
+  let previous: ReadonlyArray<StageId> | undefined
+  for (const [, current] of populated) {
+    if (typeof previous !== 'undefined') {
+      for (const before of previous) {
+        for (const after of current) {
+          addEdge(graph, before, after)
+        }
       }
     }
+    previous = current
   }
 }
 
@@ -492,75 +474,60 @@ type Comparator = (left: StageId, right: StageId) => number
 /** The Kahn ready queue: the ids currently at indegree zero, kept sorted. */
 type ReadyQueue = {
   readonly compare: Comparator
-  readonly items: Array<StageId>
+  readonly items: Array<GraphNode>
 }
 
 /** Decrement the indegree of `next`'s successors, queuing any that reach zero. */
-const releaseSuccessors = (next: StageId, graph: MutableGraph, queue: ReadyQueue): void => {
-  const unlocked: Array<StageId> = []
-  // Non-null throughout below: `next` and every `successor` it yields are
-  // Always registered ids (successors are only ever added between registered
-  // Ids — see `addEdge`), and `initializeGraph` seeds both
-  // `graph.successors` and `graph.indegree` with an entry for every
-  // Registered id up front.
-  for (const successor of graph.successors.get(next)!) {
-    const remaining = graph.indegree.get(successor)! - INDEGREE_STEP
-    graph.indegree.set(successor, remaining)
-    if (remaining === NO_INDEGREE) {
+const releaseSuccessors = (next: GraphNode, queue: ReadyQueue): void => {
+  const unlocked: Array<GraphNode> = []
+  for (const successor of next.successors) {
+    successor.indegree -= INDEGREE_STEP
+    if (successor.indegree === NO_INDEGREE) {
       unlocked.push(successor)
     }
   }
   if (unlocked.length > EMPTY_LENGTH) {
     queue.items.push(...unlocked)
-    queue.items.sort(queue.compare)
+    queue.items.sort((left, right) => queue.compare(left.id, right.id))
   }
 }
 
 /** Pop the ready queue until it is empty, releasing each node's successors. */
-const drainReady = (graph: MutableGraph, queue: ReadyQueue): ReadonlyArray<StageId> => {
+const drainReady = (queue: ReadyQueue): ReadonlyArray<StageId> => {
   const order: Array<StageId> = []
   while (queue.items.length > EMPTY_LENGTH) {
-    // Non-null: `queue.items` is local to `kahnOrder`'s call into this
-    // Function, only ever populated by `push`ing `StageId` values, and the
-    // Loop guard above guarantees `queue.items.length > 0` before every
-    // `shift()`.
-    const next = queue.items.shift()!
-    order.push(next)
-    releaseSuccessors(next, graph, queue)
+    const next = queue.items.shift()
+    if (typeof next === 'undefined') {
+      throw new Error('Stage ready queue unexpectedly empty')
+    }
+    order.push(next.id)
+    releaseSuccessors(next, queue)
   }
   return order
 }
 
 /** --- 4. Kahn, with a deterministically ordered ready set ------------------ */
 const kahnOrder = (
-  registered: ReadonlySet<StageId>,
   graph: MutableGraph,
   compare: Comparator,
 ): ReadonlyArray<StageId> => {
-  const items = [...registered]
-    // Non-null: `id` is drawn from `registered`, and `initializeGraph` seeds
-    // `graph.indegree` with an entry for every registered id before this
-    // Ever runs.
-    .filter((id) => graph.indegree.get(id)! === NO_INDEGREE)
-    .sort(compare)
-  return drainReady(graph, { compare, items })
-}
-
-/** What `registered` minus `compare` was ordering, bundled for `findStageCycle`. */
-type Ordering = {
-  readonly compare: Comparator
-  readonly registered: ReadonlySet<StageId>
+  const items = [...graph.values()]
+    .filter((node) => node.indegree === NO_INDEGREE)
+    .sort((left, right) => compare(left.id, right.id))
+  return drainReady({ compare, items })
 }
 
 /** --- 5. Anything left over is in a cycle ---------------------------------- */
 const findStageCycle = (
   order: ReadonlyArray<StageId>,
   graph: MutableGraph,
-  ordering: Ordering,
+  compare: Comparator,
 ): ReadonlyArray<StageId> => {
   const placed = new Set(order)
-  const stuck = [...ordering.registered].filter((id) => !placed.has(id)).sort(ordering.compare)
-  return findCycle(stuck, graph.successors)
+  const stuck = [...graph.values()]
+    .filter((node) => !placed.has(node.id))
+    .sort((left, right) => compare(left.id, right.id))
+  return findCycle(stuck)
 }
 
 /**
@@ -598,12 +565,12 @@ export const resolveStageOrder = (
     addSkeletonChainEdges(registered, skeleton, graph)
 
     const compare = compareStages(skeleton)
-    const order = kahnOrder(registered, graph, compare)
+    const order = kahnOrder(graph, compare)
 
     if (order.length !== registered.size) {
       return Result.fail({
         _tag: 'StageCycle' as const,
-        cycle: findStageCycle(order, graph, { compare, registered }),
+        cycle: findStageCycle(order, graph, compare),
       })
     }
 
