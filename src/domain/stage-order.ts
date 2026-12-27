@@ -554,11 +554,10 @@ export const resolveStageOrder = (
     const compare = compareStages(skeleton)
     const order = kahnOrder(graph, compare)
 
-    const cycle = findStageCycle(order, graph, compare)
-    if (typeof cycle !== 'undefined') {
+    if (order.length !== registered.size) {
       return Result.fail({
         _tag: 'StageCycle' as const,
-        cycle,
+        cycle: findStageCycle(order, graph, compare) ?? [],
       })
     }
 
